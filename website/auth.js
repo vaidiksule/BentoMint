@@ -123,9 +123,8 @@ async function initiateCheckout() {
         return;
     }
 
-    // Replace with your actual Polar.sh checkout URL
-    // You can find this in your Polar.sh dashboard under Products
-    const POLAR_CHECKOUT_URL = "https://polar.sh/vaidiksule/products/bentomint-pro"; // Example URL
+    // Use the direct Polar.sh checkout link with your product ID
+    const POLAR_CHECKOUT_URL = "https://polar.sh/checkout/8bcad3d1-656b-4617-bfa2-e5eb204676cb";
 
     // Pass the user's email to Polar so the webhook can match it
     const checkoutUrl = new URL(POLAR_CHECKOUT_URL);

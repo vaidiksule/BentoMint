@@ -1,13 +1,56 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
     try {
+        const webhookSecret = Deno.env.get('POLAR_WEBHOOK_SECRET')
+        const body = await req.text()
+
+        // 1. Verify Webhook Signature (Manual implementation to avoid bundling issues)
+        if (webhookSecret) {
+            const webhookId = req.headers.get('webhook-id')
+            const webhookTimestamp = req.headers.get('webhook-timestamp')
+            const webhookSignature = req.headers.get('webhook-signature')
+
+            if (!webhookId || !webhookTimestamp || !webhookSignature) {
+                return new Response(JSON.stringify({ error: 'Missing headers' }), { status: 401 })
+            }
+
+            // Standard Webhooks signature verification
+            const msg = `${webhookId}.${webhookTimestamp}.${body}`
+            const encoder = new TextEncoder()
+            const key = await crypto.subtle.importKey(
+                'raw',
+                encoder.encode(webhookSecret),
+                { name: 'HMAC', hash: 'SHA-256' },
+                false,
+                ['sign']
+            )
+            const signatureBuffer = await crypto.subtle.sign(
+                'HMAC',
+                key,
+                encoder.encode(msg)
+            )
+
+            // Convert signature to base64
+            const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signatureBuffer)))
+
+            // Polar signatures might have multiple versions comma separated, or just the base64
+            // Checking if the signature matches any of the provided ones
+            const signatures = webhookSignature.split(' ').map(s => s.split(',')[1] || s)
+            const isValid = signatures.some(s => s === signatureBase64)
+
+            if (!isValid) {
+                console.error('Webhook verification failed')
+                return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 401 })
+            }
+        }
+
         const supabase = createClient(
             Deno.env.get('SUPABASE_URL') ?? '',
             Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
         )
 
-        const payload = await req.json()
+        const payload = JSON.parse(body)
         console.log('Received webhook:', payload)
 
         const { type, data } = payload
@@ -45,9 +88,10 @@ Deno.serve(async (req) => {
             headers: { 'Content-Type': 'application/json' },
             status: 200,
         })
-    } catch (error) {
-        console.error('Webhook error:', error.message)
-        return new Response(JSON.stringify({ error: error.message }), {
+    } catch (err) {
+        const e = err as Error
+        console.error('Webhook error:', e.message)
+        return new Response(JSON.stringify({ error: e.message }), {
             headers: { 'Content-Type': 'application/json' },
             status: 400,
         })
