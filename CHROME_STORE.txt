@@ -1,0 +1,27 @@
+CHROME WEB STORE SUBMISSION NOTES
+
+1. Justification for Permissions
+   - activeTab: Required to inject the content script and capture the visible tab of the user's current page.
+   - scripting: Used to modify the page CSS (hide scrollbars) during capture to ensure clean screenshots.
+   - storage: Used to temporarily store the captured image chunks and user preferences (settings, auth tokens).
+   - <all_urls>: Required to allow the extension to capture and process any website the user visits.
+
+2. Privacy Policy Requirements
+   - Since this extension captures page content, the privacy policy must state that:
+     - Data is processed locally within the browser (initially).
+     - Captured images are temporarily stored in local storage for editing.
+     - No browsing history is tracked or sent to external servers.
+     - Auth tokens are stored securely.
+
+3. Remote Code Execution
+   - This extension fully complies with MV3.
+   - No `eval()` or remote script injection is used.
+   - All logic is contained within the package (background.js, content.js, editor.js).
+
+4. Memory Management
+   - The extension uses `chrome.tabs.captureVisibleTab` and stitches images on-demand.
+   - Large captures are handled carefully, but very long pages (top 1% height) might hit browser memory limits. A safety max-height check (20,000px) is implemented in editor.js.
+
+5. Validation Steps
+   - Tested on dynamic scrolling sites (Twitter/X, etc).
+   - Verified that `activeTab` grants permission only when invoked.

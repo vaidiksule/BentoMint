@@ -1,0 +1,61 @@
+document.getElementById('captureBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('captureBtn');
+    const status = document.getElementById('statusMessage');
+    const statusText = document.getElementById('statusText');
+
+    // Block restricted URLs
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+
+    if (!tab) {
+        statusText.textContent = 'No active tab found.';
+        status.style.display = 'block';
+        return;
+    }
+
+    const blocked = ['chrome://', 'chrome-extension://', 'devtools://', 'edge://', 'about:', 'chrome-search://'];
+    if (blocked.some(p => tab.url && tab.url.startsWith(p))) {
+        statusText.textContent = 'Cannot capture this page.';
+        status.style.display = 'block';
+        btn.innerText = 'Cannot Capture';
+        btn.disabled = true;
+        return;
+    }
+
+    // UI Feedback — keep popup open with status
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.innerText = 'Capturing...';
+    status.style.display = 'block';
+    statusText.textContent = 'Scrolling and capturing...';
+
+    console.log("Capturing tab:", tab.id, tab.url);
+
+    // Inject content script
+    chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ['scripts/content.js']
+    }, () => {
+        if (chrome.runtime.lastError) {
+            console.error("Injection failed:", chrome.runtime.lastError.message);
+            statusText.textContent = 'Error: ' + chrome.runtime.lastError.message;
+            btn.innerText = 'Retry';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            return;
+        }
+
+        // Send capture command — popup stays open
+        chrome.tabs.sendMessage(tab.id, { type: "START_CAPTURE" });
+        statusText.textContent = 'Capturing page... please wait';
+    });
+});
+
+// Listen for editor opening — that means capture finished
+chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type === 'OPEN_EDITOR') {
+        const statusText = document.getElementById('statusText');
+        if (statusText) statusText.textContent = 'Done! Opening editor...';
+        // Close popup after a short delay to let user see the "Done" message
+        setTimeout(() => window.close(), 800);
+    }
+});
