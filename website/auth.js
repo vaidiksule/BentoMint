@@ -35,7 +35,7 @@ async function signInWithGoogle() {
     const { error } = await sb.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: window.location.origin + window.location.pathname
+            redirectTo: window.location.href // This will now point to bentomint.dev or localhost dynamically
         }
     });
 
