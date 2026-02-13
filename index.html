@@ -1,16 +1,235 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta http-equiv="refresh" content="0; url=./website/index.html">
-    <script type="text/javascript">
-        window.location.href = "./website/index.html";
-    </script>
-    <title>BentoMint Redirect</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BentoMint — Full screenshots with beautiful split layouts</title>
+    <meta name="description"
+        content="Turn any webpage into a portfolio-ready masterpiece with BentoMint's intelligent split layouts and beautiful frames.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+    <link rel="icon" href="assets/favicon_io/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="auth.js" defer></script>
 </head>
 
 <body>
-    If you are not redirected, <a href="./website/index.html">click here</a>.
+    <div class="grain-overlay"></div>
+    <div class="gradient-bg"></div>
+
+    <nav class="navbar-wrapper">
+        <div class="navbar">
+            <div class="logo">
+                <i data-lucide="layout-panel-left"></i>
+                <span>BentoMint</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="https://x.com" target="_blank">Changelog</a>
+            </div>
+            <div class="nav-actions">
+                <div id="auth-section" class="auth-ui">
+                    <!-- Loaded via auth.js -->
+                    <button id="btn-signin" class="btn-ghost">Sign In</button>
+                </div>
+                <button class="btn-primary">
+                    <i data-lucide="chrome"></i>
+                    Add to Chrome
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Full screenshots <br><span class="italic">with beautiful split layouts</span></h1>
+                <p>Turn any webpage into a portfolio-ready masterpiece.<br>Make them stop scrolling.</p>
+                <div class="hero-cta">
+                    <button class="btn-large">
+                        <i data-lucide="chrome"></i>
+                        Add to Chrome
+                    </button>
+                </div>
+            </div>
+            <div class="hero-mockup">
+                <div class="mockup-container">
+                    <img src="assets/images/interface-preview.png" alt="BentoMint Interface" class="mockup-image">
+                    <div class="mockup-glow"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-sticky">
+            <div class="features-container">
+                <div class="features-text-col">
+                    <div class="feature-block" data-feature="1">
+                        <div class="feature-icon">
+                            <i data-lucide="camera"></i>
+                        </div>
+                        <h2>Full-Page Capture</h2>
+                        <p>Capture entire webpages with a single click. No more stitching screenshots manually.</p>
+                    </div>
+
+                    <div class="feature-block" data-feature="2">
+                        <div class="feature-icon">
+                            <i data-lucide="layout"></i>
+                        </div>
+                        <h2>Auto Split Layouts</h2>
+                        <p>Automatically split your screenshot into stunning multi-panel layouts. Perfect for LinkedIn
+                            and Twitter.</p>
+                    </div>
+
+                    <div class="feature-block" data-feature="3">
+                        <div class="feature-icon">
+                            <i data-lucide="maximize"></i>
+                        </div>
+                        <h2>8K Resolution Export</h2>
+                        <p>Export your creations in ultra-high resolution. Crisp, clear, and ready for any print or
+                            digital format.</p>
+                    </div>
+                </div>
+
+                <div class="features-visual-col">
+                    <div class="sticky-visual-wrap">
+                        <div class="visual-item active" id="img-feature-1">
+                            <div class="visual-inner">
+                                <img src="assets/images/feature-img1.png" alt="Full Page">
+                            </div>
+                        </div>
+                        <div class="visual-item" id="img-feature-2">
+                            <div class="visual-inner">
+                                <img src="assets/images/feature-img2.png" alt="Layouts">
+                            </div>
+                        </div>
+                        <div class="visual-item" id="img-feature-3">
+                            <div class="visual-inner">
+                                <img src="assets/images/feature-img3.png" alt="8K Resolution">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="layout-showcase">
+            <h2>Split Layouts</h2>
+            <div class="layouts-grid">
+                <div class="layout-card">
+                    <div class="layout-preview l-single"></div>
+                    <span>Single</span>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-preview l-horizontal"></div>
+                    <span>Horizontal</span>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-preview l-vertical"></div>
+                    <span>Vertical</span>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-preview l-grid"></div>
+                    <span>Grid</span>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-preview l-bento"></div>
+                    <span>Bento</span>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-preview l-mosaic"></div>
+                    <span>Mosaic</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing">
+            <div class="pricing-header">
+                <h2>Simple One-time Pricing</h2>
+                <p>No subscriptions. Use it forever.</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <h3>FREE</h3>
+                    <div class="price">$0</div>
+                    <ul>
+                        <li><i data-lucide="check"></i> All Split Layouts</li>
+                        <li><i data-lucide="check"></i> Limited Backgrounds</li>
+                        <li><i data-lucide="check"></i> 720p Export</li>
+                        <li><i data-lucide="check"></i> With Watermark</li>
+                    </ul>
+                    <button id="btn-free" class="btn-secondary btn-signin-trigger">Sign In to Start</button>
+                </div>
+                <div class="price-card pro">
+                    <div class="badge">LIFETIME</div>
+                    <h3>PRO</h3>
+                    <div class="price">$11</div>
+                    <p class="one-time">One-time payment</p>
+                    <ul>
+                        <li><i data-lucide="check"></i> Everything in Free</li>
+                        <li><i data-lucide="check"></i> 40+ Premium Backgrounds</li>
+                        <li><i data-lucide="check"></i> 4K & 8K Resolution Export</li>
+                        <li><i data-lucide="check"></i> No Watermark</li>
+                        <li><i data-lucide="check"></i> Lifetime Updates</li>
+                    </ul>
+                    <button id="btn-pro" class="btn-primary" onclick="initiateCheckout()">Unlock Lifetime
+                        Access</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i data-lucide="layout-panel-left"></i>
+                <span>BentoMint</span>
+            </div>
+            <p>&copy; 2026 BentoMint. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Sticky Feature Scroll Logic
+        const observerOptions = {
+            root: null,
+            rootMargin: '-40% 0px -40% 0px', // Smaller trigger window in the middle
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const featureId = entry.target.getAttribute('data-feature');
+
+                    // Update active text block
+                    document.querySelectorAll('.feature-block').forEach(b => b.classList.remove('active'));
+                    entry.target.classList.add('active');
+
+                    // Update active image
+                    document.querySelectorAll('.visual-item').forEach(img => {
+                        img.classList.remove('active');
+                    });
+                    const activeImg = document.getElementById(`img-feature-${featureId}`);
+                    if (activeImg) activeImg.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-block').forEach(block => {
+            observer.observe(block);
+        });
+    </script>
 </body>
 
 </html>

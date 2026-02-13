@@ -1,0 +1,170 @@
+// website/auth.js
+// Supabase Configuration
+const SUPABASE_URL = "https://uzslnyfrezqxnqtlwbpn.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6c2xueWZyZXpxeG5xdGx3YnBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA4MjI2MjcsImV4cCI6MjA4NjM5ODYyN30.QQU-lbEvkmvMrSEzhnGp4vDRRrMuCTCxixrJMA6Ongs";
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Auth UI Logic
+const authSection = document.getElementById("auth-section");
+
+async function updateAuthUI() {
+    const { data: { session } } = await sb.auth.getSession();
+    const btnFree = document.getElementById("btn-free");
+    const btnPro = document.getElementById("btn-pro");
+
+    if (session) {
+        const user = session.user;
+        const avatarUrl = user.user_metadata.avatar_url || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop";
+
+        authSection.innerHTML = `
+            <div class="user-profile" id="user-profile-trigger">
+                <img src="${avatarUrl}" alt="${user.email}" class="user-avatar">
+                <div class="auth-dropdown" id="auth-dropdown">
+                    <div class="dropdown-item" id="btn-signout">
+                        <i data-lucide="log-out"></i>
+                        <span>Log out</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Fetch User Plan
+        const { data: profile } = await sb.from('profiles').select('plan_type').eq('id', user.id).single();
+        const plan = profile?.plan_type || 'free';
+
+        // Update Pricing Buttons
+        if (btnFree) {
+            btnFree.innerText = plan === 'free' ? "Current Plan" : "Included";
+            btnFree.disabled = plan === 'free';
+            btnFree.classList.remove('btn-signin-trigger');
+        }
+        if (btnPro) {
+            if (plan === 'pro') {
+                btnPro.innerText = "Current Plan (Lifetime)";
+                btnPro.disabled = true;
+                btnPro.onclick = null;
+            } else {
+                btnPro.innerText = "Unlock Lifetime Access";
+                btnPro.disabled = false;
+            }
+        }
+
+        // Initialize icons for the dropdown
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+
+        const trigger = document.getElementById("user-profile-trigger");
+        const dropdown = document.getElementById("auth-dropdown");
+
+        trigger.onclick = (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("show");
+        };
+
+        document.getElementById("btn-signout").onclick = (e) => {
+            e.stopPropagation();
+            signOut();
+        };
+
+        // Static listener for closing dropdowns
+        if (!window._authDropdownListenerAdded) {
+            document.addEventListener('click', () => {
+                const openDropdowns = document.querySelectorAll('.auth-dropdown.show');
+                openDropdowns.forEach(d => d.classList.remove('show'));
+            });
+            window._authDropdownListenerAdded = true;
+        }
+    } else {
+        authSection.innerHTML = `
+            <button id="btn-signin" class="btn-ghost">Sign In</button>
+        `;
+        document.getElementById("btn-signin").onclick = signInWithGoogle;
+
+        // Reset Pricing Buttons
+        if (btnFree) {
+            btnFree.innerText = "Sign In to Start";
+            btnFree.disabled = false;
+            btnFree.classList.add('btn-signin-trigger');
+        }
+        if (btnPro) {
+            btnPro.innerText = "Unlock Lifetime Access";
+            btnPro.disabled = false;
+            btnPro.onclick = initiateCheckout;
+        }
+    }
+}
+
+async function signInWithGoogle() {
+    const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: window.location.origin + window.location.pathname
+        }
+    });
+
+    if (error) {
+        console.error("Error signing in:", error.message);
+        alert("Login failed. Check console for details.");
+    }
+}
+
+async function signOut() {
+    const { error } = await sb.auth.signOut();
+    if (error) console.error("Error signing out:", error.message);
+    updateAuthUI();
+}
+
+// Initial session check
+updateAuthUI().then(() => {
+    // Proactively check and broadcast current session
+    sb.auth.getSession().then(({ data: { session } }) => {
+        if (session) broadcastSession(session);
+    });
+});
+
+function broadcastSession(session) {
+    console.log("Broadcasting session to extension:", !!session);
+    window.postMessage({
+        type: "BENTOMINT_SESSION",
+        session: session
+    }, "*");
+}
+
+// Listen for auth changes
+sb.auth.onAuthStateChange((event, session) => {
+    updateAuthUI();
+    broadcastSession(session);
+
+    // Clean up URL hash after successful login
+    if (event === 'SIGNED_IN' && window.location.hash) {
+        history.replaceState(null, null, window.location.pathname);
+    }
+});
+
+// Trigger sign-in from pricing
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('btn-signin-trigger')) {
+        signInWithGoogle();
+    }
+});
+
+// Polar.sh Integration
+async function initiateCheckout() {
+    const { data: { session } } = await sb.auth.getSession();
+
+    if (!session) {
+        alert("Please sign in first so we can link your purchase to your account.");
+        signInWithGoogle();
+        return;
+    }
+
+    // Use the direct Polar.sh checkout link with your product ID
+    const POLAR_CHECKOUT_URL = "https://polar.sh/checkout/8bcad3d1-656b-4617-bfa2-e5eb204676cb";
+
+    // Pass the user's email to Polar so the webhook can match it
+    const checkoutUrl = new URL(POLAR_CHECKOUT_URL);
+    checkoutUrl.searchParams.set('customer_email', session.user.email);
+
+    window.location.href = checkoutUrl.toString();
+}
