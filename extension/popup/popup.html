@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>BentoMint</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../scripts/vendor/lucide.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --glass-bg: rgba(20, 20, 20, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+        }
+
+
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-primary);
+        }
+
+        p.desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin: 0 0 32px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Loading State */
+        button.loading {
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        body {
+            width: 380px;
+            min-height: 250px;
+            margin: 0;
+            padding: 24px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-gate {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .auth-gate .logo {
+            margin-bottom: 16px;
+        }
+
+        .auth-gate h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: white;
+        }
+
+        .auth-gate button {
+            margin-top: 12px;
+        }
+
+        #mainUI {
+            display: block;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="authGate" class="auth-gate" style="display: none;">
+        <div class="logo">
+            <i data-lucide="layout-panel-left"></i>
+            <span>BentoMint</span>
+        </div>
+        <h3>Login Required</h3>
+        <p class="desc">Please sign in on the website to start capturing.</p>
+        <button id="goToAuth">Go to Website</button>
+    </div>
+
+    <div id="mainUI">
+        <div class="header">
+            <div class="logo">
+                <i data-lucide="layout-panel-left"></i>
+                <span>BentoMint</span>
+            </div>
+        </div>
+
+        <p class="desc">
+            Capture and style beautiful promo images for your product directly from your browser.
+        </p>
+
+        <button id="captureBtn">
+            Capture Full Page
+        </button>
+    </div>
+
+    <div id="statusMessage"
+        style="display: none; margin-top: 20px; text-align: center; color: var(--text-secondary); font-size: 13px;">
+        <span class="spinner"
+            style="display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s linear infinite; margin-right: 8px; vertical-align: middle;"></span>
+        <span id="statusText">Capturing page...</span>
+    </div>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script src="../scripts/auth.js"></script>
+    <script src="popup.js"></script>
+
+</body>
+
+</html>

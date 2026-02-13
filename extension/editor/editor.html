@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BentoMint Editor</title>
+    <link rel="stylesheet" href="editor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../scripts/vendor/lucide.min.js"></script>
+</head>
+
+<body>
+    <div class="editor-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i data-lucide="layout-panel-left"></i>
+                <span>BentoMint</span>
+            </div>
+            <!-- Sidebar Tabs -->
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="layout">Layout</button>
+                <button class="tab-btn" data-tab="background">Background</button>
+            </div>
+
+            <!-- TAB: LAYOUT -->
+            <div id="tab-layout" class="tab-content active">
+
+                <!-- Layout Grid -->
+                <div class="control-section">
+                    <label>Layout</label>
+                    <div class="grid-options layout-grid">
+                        <button class="grid-btn active" data-layout="single" title="Single">
+                            <div class="layout-icon icon-single"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="double-h" title="Split Horizontal">
+                            <div class="layout-icon icon-double-h"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="double-v" title="Split Vertical">
+                            <div class="layout-icon icon-double-v"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="grid-2x2" title="Grid 2×2">
+                            <div class="layout-icon icon-grid"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="left-focus" title="Bento Left">
+                            <div class="layout-icon icon-left-focus"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="right-focus" title="Bento Right">
+                            <div class="layout-icon icon-right-focus"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="bento-mixed" title="Bento Mixed">
+                            <div class="layout-icon icon-bento-mixed"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="hero-grid" title="Hero + Grid">
+                            <div class="layout-icon icon-hero-grid"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="center-focus" title="Center Focus">
+                            <div class="layout-icon icon-center-focus"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="triple-cols" title="Triple Columns">
+                            <div class="layout-icon icon-triple-cols"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="grid-mosaic" title="Mosaic">
+                            <div class="layout-icon icon-mosaic"></div>
+                        </button>
+                        <button class="grid-btn" data-layout="scroll" title="Scroll">
+                            <div class="layout-icon icon-scroll"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Size -->
+                <div class="control-section">
+                    <label>Canvas Size</label>
+                    <select id="canvasSizeInput">
+                        <option value="1:1">Square (1:1)</option>
+                        <option value="4:5">Portrait (4:5)</option>
+                        <option value="16:9" selected>Landscape (16:9)</option>
+                        <option value="9:16">Story (9:16)</option>
+                        <option value="1.91:1">LinkedIn (1.91:1)</option>
+                    </select>
+                </div>
+
+                <!-- Browser Frame -->
+                <div class="control-section">
+                    <label>Browser Frame</label>
+                    <div class="grid-options browser-grid">
+                        <button class="grid-btn" data-frame="safari-light">
+                            <div class="preview-frame safari-light">
+                                <div class="dots"></div>
+                            </div>
+                            <span>Light</span>
+                        </button>
+                        <button class="grid-btn" data-frame="safari-dark">
+                            <div class="preview-frame safari-dark">
+                                <div class="dots"></div>
+                            </div>
+                            <span>Dark</span>
+                        </button>
+                        <button class="grid-btn" data-frame="chrome-dark">
+                            <div class="preview-frame chrome-dark">
+                                <div class="tab"></div>
+                            </div>
+                            <span>Chrome</span>
+                        </button>
+                        <button class="grid-btn active" data-frame="none">
+                            <div class="preview-frame none"></div>
+                            <span>None</span>
+                        </button>
+                    </div>
+                    <div id="frameSizeGroup" class="slider-group" style="display: none; margin-top: 8px;">
+                        <span>Frame Size</span>
+                        <input type="range" id="frameScaleInput" min="0.5" max="1.5" step="0.1" value="1.0">
+                    </div>
+                </div>
+
+                <!-- Style -->
+                <div class="control-section">
+                    <label>Style</label>
+                    <div class="grid-options style-grid">
+                        <button class="grid-btn active" data-style="default">
+                            <div class="preview-style default"></div>
+                            <span>Default</span>
+                        </button>
+                        <button class="grid-btn" data-style="glass">
+                            <div class="preview-style glass"></div>
+                            <span>Glass</span>
+                        </button>
+                        <button class="grid-btn" data-style="glow">
+                            <div class="preview-style glow"></div>
+                            <span>Glow</span>
+                        </button>
+                        <button class="grid-btn" data-style="flat">
+                            <div class="preview-style flat"></div>
+                            <span>Flat</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Spacing Controls -->
+                <div class="control-section">
+                    <label>Spacing</label>
+                    <div class="slider-group">
+                        <span>Padding</span>
+                        <input type="range" id="paddingInput" min="0" max="120" value="60">
+                    </div>
+                    <div class="slider-group">
+                        <span>Roundness</span>
+                        <input type="range" id="radiusInput" min="0" max="40" value="16">
+                    </div>
+                    <div class="slider-group">
+                        <span>Shadow</span>
+                        <input type="range" id="shadowInput" min="0" max="100" value="50">
+                    </div>
+                </div>
+
+                <!-- Watermark -->
+                <div class="control-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="watermark" checked>
+                        <span>Show Watermark</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- TAB: BACKGROUND -->
+            <div id="tab-background" class="tab-content">
+                <div class="control-section">
+                    <label>Solid & Gradients</label>
+                    <div class="color-grid" id="gradientGrid">
+                        <!-- <button class="color-btn grid-bg-btn" data-bg="grid" title="Grid"></button> -->
+                        <button class="color-btn" style="background: linear-gradient(135deg, #6366f1, #a855f7)"
+                            data-bg="linear-gradient(135deg, #6366f1, #a855f7)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #3b82f6, #2dd4bf)"
+                            data-bg="linear-gradient(135deg, #3b82f6, #2dd4bf)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #f43f5e, #f59e0b)"
+                            data-bg="linear-gradient(135deg, #f43f5e, #f59e0b)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #10b981, #059669)"
+                            data-bg="linear-gradient(135deg, #10b981, #059669)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #8b5cf6, #ec4899)"
+                            data-bg="linear-gradient(135deg, #8b5cf6, #ec4899)"></button>
+                        <button class="color-btn" style="background: linear-gradient(135deg, #f97316, #ef4444)"
+                            data-bg="linear-gradient(135deg, #f97316, #ef4444)"></button>
+                        <button class="color-btn" style="background: #18181b" data-bg="#18181b"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Gradient Backgrounds</label>
+                    <div class="color-grid" id="gradientBgGrid">
+                        <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-1.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-1.jpg"></button>
+                        <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-2.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-2.jpg"></button>
+                        <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-3.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-3.jpg"></button>
+                        <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-4.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-4.jpg"></button>
+                        <button class="image-btn active"
+                            style="background-image: url('../assets/backgrounds/gradientBg-5.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-5.jpg"></button>
+                        <!-- <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-6.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-6.jpg"></button>
+                        <button class="image-btn"
+                            style="background-image: url('../assets/backgrounds/gradientBg-7.jpg')" data-bg-type="image"
+                            data-bg-url="../assets/backgrounds/gradientBg-7.jpg"></button> -->
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Cosmos</label>
+                    <div class="color-grid" id="cosmosBgGrid">
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-1.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-1.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-2.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-2.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-3.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-3.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-4.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-4.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-5.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-5.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-6.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-6.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/cosmosBg-7.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/cosmosBg-7.jpg"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Nature</label>
+                    <div class="color-grid" id="natureBgGrid">
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-1.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-1.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-2.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-2.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-3.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-3.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-4.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-4.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-5.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-5.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-6.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-6.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-7.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-7.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/natureBg-8.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/natureBg-8.jpg"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Pattern</label>
+                    <div class="color-grid" id="patternBgGrid">
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-1.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-1.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-2.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-2.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-3.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-3.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-4.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-4.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-5.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-5.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/patternBg-6.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/patternBg-6.jpg"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Texture</label>
+                    <div class="color-grid" id="textureBgGrid">
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-1.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-1.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-2.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-2.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-4.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-4.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-5.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-5.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-6.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-6.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-7.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-7.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-8.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-8.jpg"></button>
+                        <button class="image-btn" style="background-image: url('../assets/backgrounds/textureBg-9.jpg')"
+                            data-bg-type="image" data-bg-url="../assets/backgrounds/textureBg-9.jpg"></button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <label>Custom Color</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="bgColor" value="#6366f1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="export-actions">
+                <div class="export-options">
+                    <select id="exportFormat">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPEG</option>
+                    </select>
+                    <select id="exportResolution">
+                        <option value="2x">1080p (2×)</option>
+                        <option value="4x">4K (4×)</option>
+                    </select>
+                </div>
+                <button id="exportPng" class="primary-btn">Export Image</button>
+            </div>
+        </aside>
+
+        <!-- CANVAS AREA -->
+        <main class="canvas-area">
+            <!-- Zoom Toolbar -->
+            <div class="zoom-toolbar">
+                <button id="zoomOut" class="zoom-btn" title="Zoom Out">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <line x1="3" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <span id="zoomLabel" class="zoom-label">100%</span>
+                <button id="zoomIn" class="zoom-btn" title="Zoom In">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <line x1="3" y1="8" x2="13" y2="8" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <line x1="8" y1="3" x2="8" y2="13" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button id="zoomReset" class="zoom-btn" title="Reset Zoom"
+                    style="margin-left: 4px; font-size: 11px; width: auto; padding: 0 10px;">
+                    Fit
+                </button>
+            </div>
+
+            <div id="canvasContainer" class="canvas-container">
+                <!-- Canvases will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../scripts/api.js"></script>
+    <script src="../scripts/auth.js"></script>
+    <script src="editor.js"></script>
+
+</body>
+
+</html>
