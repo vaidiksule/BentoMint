@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../scripts/vendor/lucide.min.js"></script>
     <style>
         :root {
             --bg-primary: #050505;
@@ -19,15 +19,7 @@
             --text-secondary: #a1a1aa;
         }
 
-        body {
-            width: 380px;
-            margin: 0;
-            padding: 24px;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            box-sizing: border-box;
-        }
+
 
         .header {
             display: flex;
@@ -93,24 +85,77 @@
             opacity: 0.8;
             pointer-events: none;
         }
+
+        body {
+            width: 380px;
+            min-height: 250px;
+            margin: 0;
+            padding: 24px;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-gate {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .auth-gate .logo {
+            margin-bottom: 16px;
+        }
+
+        .auth-gate h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: white;
+        }
+
+        .auth-gate button {
+            margin-top: 12px;
+        }
+
+        #mainUI {
+            display: block;
+            width: 100%;
+        }
     </style>
 </head>
 
 <body>
-    <div class="header">
+    <div id="authGate" class="auth-gate" style="display: none;">
         <div class="logo">
             <i data-lucide="layout-panel-left"></i>
             <span>BentoMint</span>
         </div>
+        <h3>Login Required</h3>
+        <p class="desc">Please sign in on the website to start capturing.</p>
+        <button id="goToAuth">Go to Website</button>
     </div>
 
-    <p class="desc">
-        Capture and style beautiful promo images for your product directly from your browser.
-    </p>
+    <div id="mainUI">
+        <div class="header">
+            <div class="logo">
+                <i data-lucide="layout-panel-left"></i>
+                <span>BentoMint</span>
+            </div>
+        </div>
 
-    <button id="captureBtn">
-        Capture Full Page
-    </button>
+        <p class="desc">
+            Capture and style beautiful promo images for your product directly from your browser.
+        </p>
+
+        <button id="captureBtn">
+            Capture Full Page
+        </button>
+    </div>
 
     <div id="statusMessage"
         style="display: none; margin-top: 20px; text-align: center; color: var(--text-secondary); font-size: 13px;">
@@ -127,10 +172,9 @@
         }
     </style>
 
+    <script src="../scripts/auth.js"></script>
     <script src="popup.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
+
 </body>
 
 </html>

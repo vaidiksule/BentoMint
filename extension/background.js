@@ -23,6 +23,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       chrome.tabs.create({ url: chrome.runtime.getURL("editor/editor.html") });
     });
   }
+
+  if (message.type === "SYNC_SESSION") {
+    chrome.storage.local.set({ sb_session: message.session }, () => {
+      console.log("Session synced to extension storage");
+    });
+  }
 });
 
 // Installation event

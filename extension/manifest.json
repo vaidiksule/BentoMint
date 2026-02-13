@@ -49,6 +49,7 @@
                 "editor/editor.css",
                 "scripts/api.js",
                 "scripts/auth.js",
+                "scripts/vendor/lucide.min.js",
                 "editor/editor.js",
                 "assets/backgrounds/*"
             ],
@@ -56,5 +57,8 @@
                 "<all_urls>"
             ]
         }
-    ]
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://uzslnyfrezqxnqtlwbpn.supabase.co"
+    }
 }

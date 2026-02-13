@@ -52,11 +52,30 @@ async function signOut() {
 }
 
 // Initial session check
-updateAuthUI();
+updateAuthUI().then(() => {
+    // Proactively check and broadcast current session
+    sb.auth.getSession().then(({ data: { session } }) => {
+        if (session) broadcastSession(session);
+    });
+});
+
+function broadcastSession(session) {
+    console.log("Broadcasting session to extension:", !!session);
+    window.postMessage({
+        type: "BENTOMINT_SESSION",
+        session: session
+    }, "*");
+}
 
 // Listen for auth changes
-sb.auth.onAuthStateChange(() => {
+sb.auth.onAuthStateChange((event, session) => {
     updateAuthUI();
+    broadcastSession(session);
+
+    // Clean up URL hash after successful login
+    if (event === 'SIGNED_IN' && window.location.hash) {
+        history.replaceState(null, null, window.location.pathname);
+    }
 });
 
 // Trigger sign-in from pricing

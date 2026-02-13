@@ -177,9 +177,22 @@ function isVisible(el) {
     return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0' && el.offsetHeight > 0;
 }
 
+// --- Auth Bridge ---
+// Listen for messages from the website (BentoMint.dev)
+window.addEventListener("message", (event) => {
+    // Only trust messages from our own window
+    if (event.source !== window) return;
+
+    if (event.data.type === "BENTOMINT_SESSION") {
+        console.log("Auth Bridge: Session received from website");
+        chrome.runtime.sendMessage({
+            type: "SYNC_SESSION",
+            session: event.data.session
+        });
+    }
+});
+
 // Listen for messages from popup
-// Remove existing listener to be safe? No, just check if we added it.
-// Actually, re-injecting adds a new listener. Best to set a flag on window.
 if (!window.hasBentoMintListener) {
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (message.type === "START_CAPTURE") {

@@ -1,7 +1,5 @@
 // editor.js - Core logic for BentoMint Editor
 
-const RENDER_SCALE = 2; // 2x resolution for crisp Retina exports
-
 class BentoMintEditor {
     constructor() {
         // SINGLE source of truth for all state
@@ -47,7 +45,9 @@ class BentoMintEditor {
 
             // Misc
             showWatermark: true,
+            userPlan: 'free',
         };
+        this.renderScale = 1;
 
         this.init();
     }
@@ -55,6 +55,23 @@ class BentoMintEditor {
     async init() {
         this.container = document.getElementById('canvasContainer');
         this.bindEvents();
+
+        // Check user plan
+        const plan = await BentoAuth.getUserPlan();
+        this.state.userPlan = plan;
+        this.renderScale = (plan === 'pro') ? 2 : 1;
+
+        if (this.state.userPlan === 'free') {
+            this.state.showWatermark = true;
+            this.state.exportResolution = '1x';
+            // Disable watermark toggle UI if it exists
+            const watermarkToggle = document.getElementById('showWatermark');
+            if (watermarkToggle) {
+                watermarkToggle.disabled = true;
+                watermarkToggle.parentElement.style.opacity = '0.5';
+                watermarkToggle.parentElement.title = 'Upgrade to PRO to remove watermark';
+            }
+        }
 
         // Load default background image
         try {
@@ -69,6 +86,11 @@ class BentoMintEditor {
         if (data && data.capturedData) {
             await this.processCaptures(data.capturedData);
             this.render();
+        }
+
+        // Initialize Lucide icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
         }
     }
 
@@ -321,9 +343,9 @@ class BentoMintEditor {
 
         const rect = canvas.getBoundingClientRect();
         // Calculate the scale between CSS pixels and our logical render pixels (e.g. 1920)
-        // canvas.width is logicW * RENDER_SCALE
-        const logicW = canvas.width / RENDER_SCALE;
-        const logicH = canvas.height / RENDER_SCALE;
+        // canvas.width is logicW * this.renderScale
+        const logicW = canvas.width / this.renderScale;
+        const logicH = canvas.height / this.renderScale;
 
         const scaleX = logicW / rect.width;
         const scaleY = logicH / rect.height;
@@ -674,11 +696,11 @@ class BentoMintEditor {
 
     createSlide(index, w, h, drawOps, sourceImg, resScale) {
         const canvas = document.createElement('canvas');
-        canvas.width = w * RENDER_SCALE;
-        canvas.height = h * RENDER_SCALE;
+        canvas.width = w * this.renderScale;
+        canvas.height = h * this.renderScale;
 
         const ctx = canvas.getContext('2d');
-        ctx.scale(RENDER_SCALE, RENDER_SCALE);
+        ctx.scale(this.renderScale, this.renderScale);
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
@@ -692,10 +714,10 @@ class BentoMintEditor {
             const contentW = op.dw;
             const contentH = Math.max(1, op.dh - headerH);
 
-            // CRITICAL: Slice canvas at RENDER_SCALE for quality
+            // CRITICAL: Slice canvas at this.renderScale for quality
             const slice = document.createElement('canvas');
-            slice.width = contentW * RENDER_SCALE;
-            slice.height = contentH * RENDER_SCALE;
+            slice.width = contentW * this.renderScale;
+            slice.height = contentH * this.renderScale;
             const sCtx = slice.getContext('2d');
             sCtx.imageSmoothingEnabled = true;
             sCtx.imageSmoothingQuality = 'high';
@@ -706,7 +728,7 @@ class BentoMintEditor {
             const sh = Math.min(op.sh, sourceImg.height - sy);
 
             if (sw > 0 && sh > 0) {
-                sCtx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, contentW * RENDER_SCALE, contentH * RENDER_SCALE);
+                sCtx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, contentW * this.renderScale, contentH * this.renderScale);
                 this.drawWindow(op.dx, op.dy, op.dw, op.dh, slice, ctx, op.id);
             }
         }
@@ -1083,10 +1105,10 @@ class BentoMintEditor {
         const exportCanvases = [];
         slides.forEach((ops, index) => {
             const canvas = document.createElement('canvas');
-            canvas.width = OUT_W * RENDER_SCALE;
-            canvas.height = OUT_H * RENDER_SCALE;
+            canvas.width = OUT_W * this.renderScale;
+            canvas.height = OUT_H * this.renderScale;
             const ctx = canvas.getContext('2d');
-            ctx.scale(RENDER_SCALE, RENDER_SCALE);
+            ctx.scale(this.renderScale, this.renderScale);
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
 
@@ -1096,8 +1118,8 @@ class BentoMintEditor {
                 const contentW = op.dw;
                 const contentH = Math.max(1, op.dh - headerH);
                 const slice = document.createElement('canvas');
-                slice.width = contentW * RENDER_SCALE;
-                slice.height = contentH * RENDER_SCALE;
+                slice.width = contentW * this.renderScale;
+                slice.height = contentH * this.renderScale;
                 const sCtx = slice.getContext('2d');
                 sCtx.imageSmoothingEnabled = true;
                 sCtx.imageSmoothingQuality = 'high';
@@ -1106,7 +1128,7 @@ class BentoMintEditor {
                 const sw = Math.min(op.sw, img.width - sx);
                 const sh = Math.min(op.sh, img.height - sy);
                 if (sw > 0 && sh > 0) {
-                    sCtx.drawImage(img, sx, sy, sw, sh, 0, 0, contentW * RENDER_SCALE, contentH * RENDER_SCALE);
+                    sCtx.drawImage(img, sx, sy, sw, sh, 0, 0, contentW * this.renderScale, contentH * this.renderScale);
                     this.drawWindow(op.dx, op.dy, op.dw, op.dh, slice, ctx);
                 }
             }

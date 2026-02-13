@@ -1,3 +1,26 @@
+document.addEventListener('DOMContentLoaded', async () => {
+    // 1. Check Auth Status
+    const session = await BentoAuth.getSession();
+    const authGate = document.getElementById('authGate');
+    const mainUI = document.getElementById('mainUI');
+
+    if (!session) {
+        authGate.style.display = 'flex';
+        mainUI.style.display = 'none';
+
+        document.getElementById('goToAuth').addEventListener('click', () => {
+            chrome.tabs.create({ url: 'https://bentomint.dev' });
+        });
+
+        // Initialize Lucide for the gate
+        lucide.createIcons();
+        return;
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+});
+
 document.getElementById('captureBtn').addEventListener('click', async () => {
     const btn = document.getElementById('captureBtn');
     const status = document.getElementById('statusMessage');
