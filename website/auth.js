@@ -16,13 +16,41 @@ async function updateAuthUI() {
         const avatarUrl = user.user_metadata.avatar_url || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop";
 
         authSection.innerHTML = `
-            <div class="user-profile">
+            <div class="user-profile" id="user-profile-trigger">
                 <img src="${avatarUrl}" alt="${user.email}" class="user-avatar">
-                <button id="btn-signout" class="btn-signout">Sign Out</button>
+                <div class="auth-dropdown" id="auth-dropdown">
+                    <div class="dropdown-item" id="btn-signout">
+                        <i data-lucide="log-out"></i>
+                        <span>Log out</span>
+                    </div>
+                </div>
             </div>
         `;
 
-        document.getElementById("btn-signout").onclick = signOut;
+        // Initialize icons for the dropdown
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        const trigger = document.getElementById("user-profile-trigger");
+        const dropdown = document.getElementById("auth-dropdown");
+
+        trigger.onclick = (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle("show");
+        };
+
+        document.getElementById("btn-signout").onclick = (e) => {
+            e.stopPropagation();
+            signOut();
+        };
+
+        // Static listener for closing dropdowns
+        if (!window._authDropdownListenerAdded) {
+            document.addEventListener('click', () => {
+                const openDropdowns = document.querySelectorAll('.auth-dropdown.show');
+                openDropdowns.forEach(d => d.classList.remove('show'));
+            });
+            window._authDropdownListenerAdded = true;
+        }
     } else {
         authSection.innerHTML = `
             <button id="btn-signin" class="btn-ghost">Sign In</button>
@@ -35,7 +63,7 @@ async function signInWithGoogle() {
     const { error } = await sb.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: window.location.href // This will now point to bentomint.dev or localhost dynamically
+            redirectTo: window.location.origin + window.location.pathname
         }
     });
 
@@ -85,9 +113,23 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Polar.sh Integration (Placeholder)
+// Polar.sh Integration
 async function initiateCheckout() {
-    // You will replace this with your Polar.sh checkout link or SDK call
-    // Example: window.location.href = "https://polar.sh/your-product-link";
-    alert("Polar.sh checkout would initiate here. Please set your product link in auth.js");
+    const { data: { session } } = await sb.auth.getSession();
+
+    if (!session) {
+        alert("Please sign in first so we can link your purchase to your account.");
+        signInWithGoogle();
+        return;
+    }
+
+    // Replace with your actual Polar.sh checkout URL
+    // You can find this in your Polar.sh dashboard under Products
+    const POLAR_CHECKOUT_URL = "https://polar.sh/vaidiksule/products/bentomint-pro"; // Example URL
+
+    // Pass the user's email to Polar so the webhook can match it
+    const checkoutUrl = new URL(POLAR_CHECKOUT_URL);
+    checkoutUrl.searchParams.set('customer_email', session.user.email);
+
+    window.location.href = checkoutUrl.toString();
 }
