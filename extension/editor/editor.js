@@ -708,16 +708,26 @@ class BentoMintEditor {
         });
 
         // Sync Background Selection
-        if (this.state.backgroundType === 'image') {
-            document.querySelectorAll('.color-grid .image-btn').forEach(btn => {
+        document.querySelectorAll('.color-grid .image-btn').forEach(btn => {
+            // Apply PRO lock UI
+            if (btn.dataset.pro === 'true' && this.state.userPlan === 'free') {
+                btn.classList.add('pro-locked');
+            } else {
+                btn.classList.remove('pro-locked');
+            }
+
+            if (this.state.backgroundType === 'image') {
                 if (btn.dataset.bgUrl === this.state.backgroundUrl) {
                     btn.classList.add('active');
                 } else {
                     btn.classList.remove('active');
                 }
-            });
-            document.querySelectorAll('.color-grid .color-btn').forEach(btn => btn.classList.remove('active'));
-        } else {
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        if (this.state.backgroundType !== 'image') {
             document.querySelectorAll('.color-grid .color-btn').forEach(btn => {
                 if (btn.dataset.bg === this.state.background) {
                     btn.classList.add('active');
@@ -725,7 +735,6 @@ class BentoMintEditor {
                     btn.classList.remove('active');
                 }
             });
-            document.querySelectorAll('.color-grid .image-btn').forEach(btn => btn.classList.remove('active'));
         }
 
         // Sync Format Buttons
