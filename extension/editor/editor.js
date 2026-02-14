@@ -122,11 +122,30 @@ class BentoMintEditor {
         }
 
         // Restore saved state if exists
-        const savedState = await chrome.storage.local.get('editor_state');
-        if (savedState && savedState.editor_state) {
+        const saved = await chrome.storage.local.get(['editor_state', 'isNewCapture']);
+        const savedState = saved.editor_state;
+        const isNewCapture = saved.isNewCapture;
+
+        if (savedState) {
             // Merge saved state (except captures and userPlan)
-            const { masterImage, masterScale, sections, userPlan, ...rest } = savedState.editor_state;
+            const { masterImage, masterScale, sections, userPlan, ...rest } = savedState;
             Object.assign(this.state, rest);
+
+            // New capture = Fresh start for positioning/zoom
+            if (isNewCapture) {
+                console.log("New capture initiated. Resetting transient state...");
+                this.state.zoom = 1.0;
+                this.state.slotXOffsets = {};
+                this.state.slotYOffsets = {};
+                this.state.slotZooms = {};
+                this.state.slotScales = {};
+                this.state.activeAdjustmentSlot = null;
+                this.state.layout = 'single'; // Default to single layout
+                this.state.canvasRatio = '16:9';
+
+                // Clear the flag so reloads don't reset again
+                chrome.storage.local.remove('isNewCapture');
+            }
 
             // Final enforcement if Free
             if (this.state.userPlan === 'free') {

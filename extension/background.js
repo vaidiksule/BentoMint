@@ -19,7 +19,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "OPEN_EDITOR") {
     // Open the editor page with the captured data
     // We store the data in local storage to pass it to the new tab
-    chrome.storage.local.set({ capturedData: message.data }, () => {
+    chrome.storage.local.set({
+      capturedData: message.data,
+      isNewCapture: true
+    }, () => {
       chrome.tabs.create({ url: chrome.runtime.getURL("editor/editor.html") });
     });
   }
