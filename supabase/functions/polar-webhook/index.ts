@@ -7,62 +7,43 @@ Deno.serve(async (req: Request) => {
 
         // 1. Verify Webhook Signature
         if (webhookSecret) {
-            const webhookId = req.headers.get('webhook-id')
-            const webhookTimestamp = req.headers.get('webhook-timestamp')
-            const webhookSignature = req.headers.get('webhook-signature')
+            const webhookId = req.headers.get('webhook-id') || req.headers.get('x-webhook-id')
+            const webhookTimestamp = req.headers.get('webhook-timestamp') || req.headers.get('x-webhook-timestamp')
+            const webhookSignature = req.headers.get('webhook-signature') || req.headers.get('polar-signature') || req.headers.get('x-webhook-signature')
 
             if (!webhookId || !webhookTimestamp || !webhookSignature) {
-                console.error('Missing webhook headers')
+                console.error('Missing webhook headers. Received:', [...req.headers.keys()])
                 return new Response(JSON.stringify({ error: 'Missing headers' }), { status: 401 })
             }
 
-            // Cleanup secret prefix if present
             const cleanSecret = webhookSecret.includes('_') ? webhookSecret.split('_').pop()! : webhookSecret;
-
             const msg = `${webhookId}.${webhookTimestamp}.${body}`
             const encoder = new TextEncoder()
 
-            // Convert base64 secret to Uint8Array
-            let keyData;
+            // Try both: literal secret AND base64 decoded secret
+            const secretsToTry = [encoder.encode(cleanSecret)]
             try {
-                // Try decoding as base64 (standard for Polar/Svix)
                 const binaryString = atob(cleanSecret);
-                keyData = new Uint8Array(binaryString.length);
-                for (let i = 0; i < binaryString.length; i++) {
-                    keyData[i] = binaryString.charCodeAt(i);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+                secretsToTry.push(bytes)
+            } catch (e) { /* not base64 */ }
+
+            let authenticated = false;
+            for (const sToTry of secretsToTry) {
+                const key = await crypto.subtle.importKey('raw', sToTry, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+                const sigBuffer = await crypto.subtle.sign('HMAC', key, encoder.encode(msg))
+                const sigBase64 = btoa(String.fromCharCode(...new Uint8Array(sigBuffer)))
+
+                const receivedList = webhookSignature.split(' ').map(s => s.includes(',') ? s.split(',')[1] : s)
+                if (receivedList.some(s => s === sigBase64)) {
+                    authenticated = true;
+                    break;
                 }
-            } catch (e) {
-                // Fallback to plain string if not base64
-                keyData = encoder.encode(cleanSecret);
             }
 
-            const key = await crypto.subtle.importKey(
-                'raw',
-                keyData,
-                { name: 'HMAC', hash: 'SHA-256' },
-                false,
-                ['sign']
-            )
-
-            const signatureBuffer = await crypto.subtle.sign(
-                'HMAC',
-                key,
-                encoder.encode(msg)
-            )
-
-            const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signatureBuffer)))
-
-            // Polar sends: v1,base64_sig
-            const signatures = webhookSignature.split(' ').map(s => s.includes(',') ? s.split(',')[1] : s)
-            const isValid = signatures.some(s => s === signatureBase64)
-
-            if (!isValid) {
-                console.error('--- SIGNATURE ERROR ---')
-                console.error('Expected (Base64):', signatureBase64)
-                console.error('Received (List):', signatures)
-                console.error('Webhook ID:', webhookId)
-                // In production, you'd keep this 401. 
-                // For this ONE deploy, let's log it and return 401.
+            if (!authenticated) {
+                console.error('Signature Mismatch after trying all formats.')
                 return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 401 })
             }
         }
@@ -74,51 +55,39 @@ Deno.serve(async (req: Request) => {
 
         const payload = JSON.parse(body)
         const { type, data } = payload
-        console.log(`--- Event: ${type} ---`)
+        console.log(`--- Event Received: ${type} ---`)
 
         // Handle successful purchase events
         if (type === 'order.created' || type === 'checkout.session.completed' || type === 'benefit_grant.created') {
-            // Find identifiers in order or checkout data
-            const email = data.customer_email || data.email || data.customer?.email || (data.order?.customer_email)
-            const userId = data.reference_id || data.metadata?.user_id || data.customer?.external_id || (data.order?.customer?.external_id) || data.metadata?.client_reference_id
+            const email = data.customer_email || data.email || data.customer?.email || data.order?.customer_email
+            const userId = data.reference_id || data.metadata?.user_id || data.customer?.external_id || data.order?.customer?.external_id || data.metadata?.client_reference_id
 
-            console.log(`Found UserID: ${userId}, Email: ${email}`)
+            console.log(`Discovery -> User: ${userId}, Email: ${email}`)
 
             let targetUser = null
-
-            if (userId && userId.length > 20) { // Simple UUID check
+            if (userId) {
                 targetUser = { id: userId }
-                console.log(`Identified via ID: ${userId}`)
             } else if (email) {
-                console.log(`Searching via email: ${email}`)
-                const { data: { user }, error: userError } = await supabase.auth.admin.getUserByEmail(email)
-                if (!userError && user) {
-                    targetUser = user
-                } else {
-                    console.error('Supabase user search failed:', userError?.message)
-                }
+                const { data: { user } } = await supabase.auth.admin.getUserByEmail(email)
+                targetUser = user
             }
 
             if (targetUser) {
                 const { error: updateError } = await supabase
                     .from('profiles')
-                    .update({
-                        plan_type: 'pro',
-                        updated_at: new Date().toISOString()
-                    })
+                    .update({ plan_type: 'pro', updated_at: new Date().toISOString() })
                     .eq('id', targetUser.id)
 
                 if (updateError) throw updateError
-                console.log(`PRO UPGRADE SUCCESS: ${targetUser.id}`)
-                return new Response(JSON.stringify({ success: true, upgraded: targetUser.id }), { status: 200 })
+                console.log(`✅ UPGRADE COMPLETE: ${targetUser.id}`)
+                return new Response(JSON.stringify({ success: true }), { status: 200 })
             } else {
-                console.warn('COULD NOT IDENTIFY USER. Paylod was:', JSON.stringify(data))
+                console.warn('Could not identify user to upgrade.')
             }
         }
-
         return new Response(JSON.stringify({ received: true }), { status: 200 })
     } catch (err: any) {
-        console.error('WEBHOOK EXCEPTION:', err.message)
+        console.error('Webhook error:', err.message)
         return new Response(JSON.stringify({ error: err.message }), { status: 500 })
     }
 })
