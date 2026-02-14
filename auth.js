@@ -164,9 +164,8 @@ async function initiateCheckout() {
             return;
         }
 
-        // NOTE: This ID should be your 'Checkout Link' ID from Polar dashboard
-        // If you are using a Product ID, the URL might be different.
-        const POLAR_CHECKOUT_ID = "8bcad3d1-656b-4617-bfa2-e5eb204676cb";
+        // NOTE: This is your unique 'Checkout Link' ID
+        const POLAR_CHECKOUT_ID = "polar_cl_lr2VUdNW8DgKmgHaNsphpcoZrfTveaFrsAVOn1T4KZ6";
 
         // Using buy.polar.sh which is the standard for one-click checkout links
         const checkoutUrl = new URL(`https://buy.polar.sh/${POLAR_CHECKOUT_ID}`);
