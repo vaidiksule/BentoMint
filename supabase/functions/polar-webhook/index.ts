@@ -5,42 +5,64 @@ Deno.serve(async (req: Request) => {
         const webhookSecret = Deno.env.get('POLAR_WEBHOOK_SECRET')
         const body = await req.text()
 
-        // 1. Verify Webhook Signature (Manual implementation to avoid bundling issues)
+        // 1. Verify Webhook Signature
         if (webhookSecret) {
             const webhookId = req.headers.get('webhook-id')
             const webhookTimestamp = req.headers.get('webhook-timestamp')
             const webhookSignature = req.headers.get('webhook-signature')
 
             if (!webhookId || !webhookTimestamp || !webhookSignature) {
+                console.error('Missing webhook headers')
                 return new Response(JSON.stringify({ error: 'Missing headers' }), { status: 401 })
             }
 
-            // Standard Webhooks signature verification
+            // Cleanup secret prefix if present
+            const cleanSecret = webhookSecret.includes('_') ? webhookSecret.split('_').pop()! : webhookSecret;
+
             const msg = `${webhookId}.${webhookTimestamp}.${body}`
             const encoder = new TextEncoder()
+
+            // Convert base64 secret to Uint8Array
+            let keyData;
+            try {
+                // Try decoding as base64 (standard for Polar/Svix)
+                const binaryString = atob(cleanSecret);
+                keyData = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) {
+                    keyData[i] = binaryString.charCodeAt(i);
+                }
+            } catch (e) {
+                // Fallback to plain string if not base64
+                keyData = encoder.encode(cleanSecret);
+            }
+
             const key = await crypto.subtle.importKey(
                 'raw',
-                encoder.encode(webhookSecret),
+                keyData,
                 { name: 'HMAC', hash: 'SHA-256' },
                 false,
                 ['sign']
             )
+
             const signatureBuffer = await crypto.subtle.sign(
                 'HMAC',
                 key,
                 encoder.encode(msg)
             )
 
-            // Convert signature to base64
             const signatureBase64 = btoa(String.fromCharCode(...new Uint8Array(signatureBuffer)))
 
-            // Polar signatures might have multiple versions comma separated, or just the base64
-            // Checking if the signature matches any of the provided ones
-            const signatures = webhookSignature.split(' ').map(s => s.split(',')[1] || s)
+            // Polar sends: v1,base64_sig
+            const signatures = webhookSignature.split(' ').map(s => s.includes(',') ? s.split(',')[1] : s)
             const isValid = signatures.some(s => s === signatureBase64)
 
             if (!isValid) {
-                console.error('Webhook verification failed')
+                console.error('--- SIGNATURE ERROR ---')
+                console.error('Expected (Base64):', signatureBase64)
+                console.error('Received (List):', signatures)
+                console.error('Webhook ID:', webhookId)
+                // In production, you'd keep this 401. 
+                // For this ONE deploy, let's log it and return 401.
                 return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 401 })
             }
         }
@@ -51,63 +73,52 @@ Deno.serve(async (req: Request) => {
         )
 
         const payload = JSON.parse(body)
-        console.log('Received webhook:', payload)
-
         const { type, data } = payload
+        console.log(`--- Event: ${type} ---`)
 
-        // Handle both 'order.created' and 'checkout.session.completed' events
-        if (type === 'order.created' || type === 'checkout.session.completed') {
-            const email = data.customer_email || data.email || data.customer?.email
-            const userId = data.reference_id || data.metadata?.user_id
+        // Handle successful purchase events
+        if (type === 'order.created' || type === 'checkout.session.completed' || type === 'benefit_grant.created') {
+            // Find identifiers in order or checkout data
+            const email = data.customer_email || data.email || data.customer?.email || (data.order?.customer_email)
+            const userId = data.reference_id || data.metadata?.user_id || data.customer?.external_id || (data.order?.customer?.external_id) || data.metadata?.client_reference_id
 
-            if (!email && !userId) {
-                throw new Error('No email or user identifier found in payload')
-            }
+            console.log(`Found UserID: ${userId}, Email: ${email}`)
 
-            console.log(`Processing Pro upgrade for: ${userId || email}`)
+            let targetUser = null
 
-            // 1. Identify user (either by ID if reference_id was passed, or by email)
-            let userToUpgrade = null
-
-            if (userId) {
-                // If we have the reference_id, it's the exact Supabase User ID
-                userToUpgrade = { id: userId }
+            if (userId && userId.length > 20) { // Simple UUID check
+                targetUser = { id: userId }
+                console.log(`Identified via ID: ${userId}`)
             } else if (email) {
-                // Fallback to searching by email if reference_id is missing
+                console.log(`Searching via email: ${email}`)
                 const { data: { user }, error: userError } = await supabase.auth.admin.getUserByEmail(email)
-                if (userError) {
-                    console.error(`Error finding user by email ${email}:`, userError.message)
+                if (!userError && user) {
+                    targetUser = user
                 } else {
-                    userToUpgrade = user
+                    console.error('Supabase user search failed:', userError?.message)
                 }
             }
 
-            if (userToUpgrade) {
+            if (targetUser) {
                 const { error: updateError } = await supabase
                     .from('profiles')
                     .update({
                         plan_type: 'pro',
                         updated_at: new Date().toISOString()
                     })
-                    .eq('id', userToUpgrade.id)
+                    .eq('id', targetUser.id)
 
                 if (updateError) throw updateError
-                console.log(`Successfully upgraded user ${userToUpgrade.id} to Pro`)
+                console.log(`PRO UPGRADE SUCCESS: ${targetUser.id}`)
+                return new Response(JSON.stringify({ success: true, upgraded: targetUser.id }), { status: 200 })
             } else {
-                console.log(`Could not identify user to upgrade (Email: ${email}, ID: ${userId})`)
+                console.warn('COULD NOT IDENTIFY USER. Paylod was:', JSON.stringify(data))
             }
         }
 
-        return new Response(JSON.stringify({ received: true }), {
-            headers: { 'Content-Type': 'application/json' },
-            status: 200,
-        })
-    } catch (err) {
-        const e = err as Error
-        console.error('Webhook error:', e.message)
-        return new Response(JSON.stringify({ error: e.message }), {
-            headers: { 'Content-Type': 'application/json' },
-            status: 400,
-        })
+        return new Response(JSON.stringify({ received: true }), { status: 200 })
+    } catch (err: any) {
+        console.error('WEBHOOK EXCEPTION:', err.message)
+        return new Response(JSON.stringify({ error: err.message }), { status: 500 })
     }
 })

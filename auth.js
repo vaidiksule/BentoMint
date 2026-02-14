@@ -140,8 +140,15 @@ sb.auth.onAuthStateChange((event, session) => {
     updateAuthUI();
     broadcastSession(session);
 
-    // Clean up URL hash after successful login
-    if (event === 'SIGNED_IN' && window.location.hash) {
+    // Clean up URL hash or purchase params after successful login/purchase
+    if (window.location.search.includes('purchase=success')) {
+        console.log("Purchase success detected! Refreshing profile...");
+        // Wait a second for the webhook to finish before refreshing
+        setTimeout(() => {
+            updateAuthUI();
+            history.replaceState(null, null, window.location.pathname);
+        }, 2000);
+    } else if (event === 'SIGNED_IN' && window.location.hash) {
         history.replaceState(null, null, window.location.pathname);
     }
 });
