@@ -8,9 +8,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         authGate.style.display = 'flex';
         mainUI.style.display = 'none';
 
-        document.getElementById('goToAuth').addEventListener('click', () => {
-            chrome.tabs.create({ url: 'https://bentomint.dev' });
-        });
+        const authBtn = document.getElementById('goToAuth');
+        if (authBtn) {
+            authBtn.addEventListener('click', () => {
+                console.log("Redirecting to login...");
+                chrome.tabs.create({ url: 'https://bentomint.dev' });
+            });
+        }
 
         // Initialize Lucide for the gate
         lucide.createIcons();
@@ -47,9 +51,9 @@ document.getElementById('captureBtn').addEventListener('click', async () => {
     // UI Feedback — keep popup open with status
     btn.disabled = true;
     btn.style.opacity = '0.5';
-    btn.innerText = 'Capturing...';
-    status.style.display = 'block';
-    statusText.textContent = 'Scrolling and capturing...';
+    btn.innerHTML = '<span>Processing...</span>';
+    status.style.display = 'flex';
+    statusText.textContent = 'Analyzing page layout...';
 
     console.log("Capturing tab:", tab.id, tab.url);
 
@@ -69,7 +73,7 @@ document.getElementById('captureBtn').addEventListener('click', async () => {
 
         // Send capture command — popup stays open
         chrome.tabs.sendMessage(tab.id, { type: "START_CAPTURE" });
-        statusText.textContent = 'Capturing page... please wait';
+        statusText.textContent = 'Brewing your bento... please wait';
     });
 });
 
@@ -77,8 +81,8 @@ document.getElementById('captureBtn').addEventListener('click', async () => {
 chrome.runtime.onMessage.addListener((msg) => {
     if (msg.type === 'OPEN_EDITOR') {
         const statusText = document.getElementById('statusText');
-        if (statusText) statusText.textContent = 'Done! Opening editor...';
+        if (statusText) statusText.textContent = 'Ready! Launching editor...';
         // Close popup after a short delay to let user see the "Done" message
-        setTimeout(() => window.close(), 800);
+        setTimeout(() => window.close(), 1200);
     }
 });

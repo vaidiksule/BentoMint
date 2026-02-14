@@ -183,7 +183,7 @@ window.addEventListener("message", (event) => {
     // Only trust messages from our own window
     if (event.source !== window) return;
 
-    if (event.data.type === "BENTOMINT_SESSION") {
+    if (event.data && event.data.type === "BENTOMINT_SESSION") {
         console.log("Auth Bridge: Session received from website");
         chrome.runtime.sendMessage({
             type: "SYNC_SESSION",

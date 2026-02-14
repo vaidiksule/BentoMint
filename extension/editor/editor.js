@@ -18,7 +18,10 @@ class BentoMintEditor {
             // Style
             padding: 60,
             borderRadius: 16,
-            shadowIntensity: 50,
+            shadowBlur: 50,
+            shadowOpacity: 0.6,
+            shadowOffsetX: 0,
+            shadowOffsetY: 10,
 
             // Frame
             frameType: 'none',
@@ -29,6 +32,7 @@ class BentoMintEditor {
             backgroundType: 'image',
             background: 'linear-gradient(135deg, #3b82f6, #2dd4bf)',
             backgroundImage: null,
+            backgroundOpacity: 1.0,
 
             // Export
             exportFormat: 'png',
@@ -41,6 +45,7 @@ class BentoMintEditor {
             slotYOffsets: {}, // Map of slotIndex -> % offset (0 to 1) or pixels
             slotXOffsets: {},
             slotZooms: {},    // Map of slotIndex -> scale (1.0 = base fit)
+            slotScales: {},   // Map of slotIndex -> UI scale (1.0 = base size)
             activeAdjustmentSlot: null,
 
             // Misc
@@ -59,26 +64,106 @@ class BentoMintEditor {
         // Check user plan
         const plan = await BentoAuth.getUserPlan();
         this.state.userPlan = plan;
-        this.renderScale = (plan === 'pro') ? 2 : 1;
+
+        // UI Updates for Plan
+        const planIndicator = document.getElementById('planIndicator');
+        if (planIndicator) {
+            const badge = planIndicator.querySelector('.plan-badge');
+            const upgradeLink = document.getElementById('upgradeLink');
+
+            if (plan === 'pro') {
+                badge.innerText = 'PRO';
+                badge.style.background = 'rgba(99, 102, 241, 0.2)';
+                badge.style.color = '#818cf8';
+                badge.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+                upgradeLink.style.display = 'none';
+            } else {
+                badge.innerText = 'FREE';
+                upgradeLink.style.display = 'flex';
+            }
+        }
+
+        // Base scale for the screen (DPR) to ensure sharpness
+        const screenDpr = window.devicePixelRatio || 1;
+        this.renderScale = (plan === 'pro') ? Math.max(2, screenDpr) : screenDpr;
 
         if (this.state.userPlan === 'free') {
             this.state.showWatermark = true;
             this.state.exportResolution = '1x';
-            // Disable watermark toggle UI if it exists
-            const watermarkToggle = document.getElementById('showWatermark');
+            this.state.exportFormat = 'jpeg';
+
+            // Disable resolution selector higher than 1x
+            const resSelect = document.getElementById('exportResolution');
+            if (resSelect) {
+                Array.from(resSelect.options).forEach(opt => {
+                    if (opt.value !== '1x') {
+                        opt.disabled = true;
+                        if (!opt.text.includes('(PRO)')) opt.text += ' (PRO)';
+                    }
+                });
+            }
+
+            // Lock PNG for Free users
+            const pngBtn = document.querySelector('.format-btn[data-format="png"]');
+            if (pngBtn) {
+                pngBtn.disabled = true;
+                pngBtn.style.opacity = '0.5';
+                pngBtn.title = 'PRO Feature: PNG Export';
+            }
+
+            // Disable watermark toggle
+            const watermarkToggle = document.getElementById('watermark');
             if (watermarkToggle) {
                 watermarkToggle.disabled = true;
+                watermarkToggle.checked = true;
                 watermarkToggle.parentElement.style.opacity = '0.5';
                 watermarkToggle.parentElement.title = 'Upgrade to PRO to remove watermark';
             }
         }
 
-        // Load default background image
+        // Restore saved state if exists
+        const savedState = await chrome.storage.local.get('editor_state');
+        if (savedState && savedState.editor_state) {
+            // Merge saved state (except captures and userPlan)
+            const { masterImage, masterScale, sections, userPlan, ...rest } = savedState.editor_state;
+            Object.assign(this.state, rest);
+
+            // Final enforcement if Free
+            if (this.state.userPlan === 'free') {
+                this.state.showWatermark = true;
+                this.state.exportFormat = 'jpeg';
+                this.state.exportResolution = '1x';
+            }
+
+            // Load background image if it was saved
+            if (this.state.backgroundType === 'image' && this.state.backgroundUrl) {
+                try {
+                    const bgImg = await this.loadImage(this.state.backgroundUrl);
+                    this.state.backgroundImage = bgImg;
+                } catch (e) {
+                    console.warn('Saved bg image failed to load', e);
+                }
+            }
+
+            this.syncUItoState();
+            this.render();
+        } else {
+            // Load default background image only if no saved state
+            try {
+                const bgImg = await this.loadImage('../assets/backgrounds/gradientBg-1.jpg');
+                this.state.backgroundImage = bgImg;
+                this.state.backgroundType = 'image';
+                this.state.backgroundUrl = '../assets/backgrounds/gradientBg-1.jpg';
+            } catch (e) {
+                console.warn('Default bg image failed to load', e);
+            }
+        }
+
+        // Load logo for watermark
         try {
-            const bgImg = await this.loadImage('../assets/backgrounds/gradientBg-5.jpg');
-            this.state.backgroundImage = bgImg;
+            this.logoImg = await this.loadImage('../icons/icon128.png');
         } catch (e) {
-            console.warn('Default bg image failed to load', e);
+            console.warn('Logo failed to load', e);
         }
 
         // Load data from storage
@@ -92,17 +177,21 @@ class BentoMintEditor {
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
         }
+        this.syncUItoState();
     }
 
     bindEvents() {
         // --- Tabs ---
         document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                e.target.classList.add('active');
-                const tabId = `tab-${e.target.dataset.tab}`;
-                document.getElementById(tabId).classList.add('active');
+                btn.classList.add('active');
+                const tabId = `tab-${btn.dataset.tab}`;
+                const content = document.getElementById(tabId);
+                if (content) content.classList.add('active');
+                this.state.activeTab = btn.dataset.tab;
+                this.saveState();
             });
         });
 
@@ -110,6 +199,15 @@ class BentoMintEditor {
         document.querySelectorAll('.layout-grid .grid-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (btn.classList.contains('layout-disabled')) return;
+
+                // PRO locking logic
+                if (btn.dataset.pro === 'true' && this.state.userPlan === 'free') {
+                    this.showUpgradeModal();
+                    btn.classList.add('shake');
+                    setTimeout(() => btn.classList.remove('shake'), 400);
+                    return;
+                }
+
                 this.updateGridSelection('.layout-grid', btn);
                 this.state.layout = btn.dataset.layout;
                 this.render();
@@ -160,6 +258,12 @@ class BentoMintEditor {
         // --- Background Image Grid ---
         document.querySelectorAll('.color-grid .image-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
+                // Check if LOCKED for free users
+                if (btn.dataset.pro === 'true' && this.state.userPlan === 'free') {
+                    this.showUpgradeModal();
+                    return;
+                }
+
                 this.state.backgroundType = 'image';
                 const url = btn.dataset.bgUrl;
 
@@ -167,6 +271,10 @@ class BentoMintEditor {
                 document.querySelectorAll('.color-grid .color-btn').forEach(b => b.classList.remove('active'));
                 document.querySelectorAll('.color-grid .image-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+
+                this.state.backgroundType = 'image';
+                this.state.backgroundUrl = url;
+                this.saveState();
 
                 try {
                     const img = await this.loadImage(url);
@@ -178,6 +286,47 @@ class BentoMintEditor {
             });
         });
 
+        // --- Modals & Upgrades ---
+        const upgradeLink = document.getElementById('upgradeLink');
+        const upgradeModal = document.getElementById('upgradeModal');
+        const closeModal = document.getElementById('closeModal');
+        const upgradeSubmitBtn = document.getElementById('upgradeSubmitBtn');
+
+        if (upgradeLink) upgradeLink.onclick = () => chrome.tabs.create({ url: 'https://bentomint.dev/#pricing' });
+        if (closeModal) closeModal.onclick = () => upgradeModal.classList.remove('active');
+        if (upgradeModal) {
+            upgradeModal.addEventListener('click', (e) => {
+                if (e.target === upgradeModal) {
+                    upgradeModal.classList.remove('active');
+                }
+            });
+        }
+        if (upgradeSubmitBtn) {
+            upgradeSubmitBtn.addEventListener('click', () => {
+                console.log("Redirecting to pricing...");
+                chrome.tabs.create({ url: 'https://bentomint.dev/#pricing' });
+            });
+        }
+
+        // --- Resets (Double Click) ---
+        const opacityInput = document.getElementById('backgroundOpacityInput');
+        if (opacityInput) {
+            opacityInput.addEventListener('dblclick', () => {
+                opacityInput.value = 100;
+                this.state.backgroundOpacity = 1.0;
+                this.render();
+            });
+        }
+
+        const shadowInput = document.getElementById('shadowBlurInput');
+        if (shadowInput) {
+            shadowInput.addEventListener('dblclick', () => {
+                shadowInput.value = 50;
+                this.state.shadowBlur = 50;
+                this.render();
+            });
+        }
+
         // --- Sliders & Inputs ---
         document.getElementById('paddingInput').addEventListener('input', (e) => {
             this.state.padding = parseInt(e.target.value);
@@ -186,13 +335,44 @@ class BentoMintEditor {
 
         document.getElementById('radiusInput').addEventListener('input', (e) => {
             this.state.borderRadius = parseInt(e.target.value);
+            this.syncUItoState(); // To update active preset
             this.render();
         });
 
-        document.getElementById('shadowInput').addEventListener('input', (e) => {
-            this.state.shadowIntensity = parseInt(e.target.value);
+        document.querySelectorAll('.radius-grid .grid-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const r = parseInt(btn.dataset.radius);
+                this.state.borderRadius = r;
+                this.syncUItoState();
+                this.render();
+            });
+        });
+
+        document.getElementById('shadowBlurInput').addEventListener('input', (e) => {
+            this.state.shadowBlur = parseInt(e.target.value);
             this.render();
         });
+
+        document.getElementById('shadowOpacityInput').addEventListener('input', (e) => {
+            this.state.shadowOpacity = parseInt(e.target.value) / 100;
+            this.render();
+        });
+
+        const offsetX = document.getElementById('shadowOffsetX');
+        const offsetY = document.getElementById('shadowOffsetY');
+
+        offsetX.addEventListener('input', (e) => {
+            this.state.shadowOffsetX = parseInt(e.target.value) || 0;
+            this.render();
+        });
+        offsetY.addEventListener('input', (e) => {
+            this.state.shadowOffsetY = parseInt(e.target.value) || 0;
+            this.render();
+        });
+
+        // Setup scrubbers for X/Y
+        this.setupScrubber('shadowOffsetX', 'shadowOffsetX');
+        this.setupScrubber('shadowOffsetY', 'shadowOffsetY');
 
         document.getElementById('watermark').addEventListener('change', (e) => {
             this.state.showWatermark = e.target.checked;
@@ -202,13 +382,36 @@ class BentoMintEditor {
         document.getElementById('bgColor').addEventListener('input', (e) => {
             this.state.backgroundType = 'solid';
             this.state.background = e.target.value;
-
-            // Clear active state from other buttons
-            document.querySelectorAll('.color-grid .color-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.color-grid .image-btn').forEach(b => b.classList.remove('active'));
-
+            const textInput = document.getElementById('colorText');
+            if (textInput) textInput.value = e.target.value.toUpperCase();
             this.render();
         });
+
+        const colorText = document.getElementById('colorText');
+        if (colorText) {
+            colorText.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (/^#[0-9A-F]{6}$/i.test(val)) {
+                    this.state.backgroundType = 'solid';
+                    this.state.background = val;
+                    document.getElementById('bgColor').value = val;
+                    this.render();
+                }
+            });
+        }
+
+        const bgOpacityIn = document.getElementById('backgroundOpacityInput');
+        if (bgOpacityIn) {
+            bgOpacityIn.addEventListener('input', (e) => {
+                this.state.backgroundOpacity = parseInt(e.target.value) / 100;
+                this.render();
+            });
+            bgOpacityIn.addEventListener('dblclick', () => {
+                this.state.backgroundOpacity = 1.0;
+                bgOpacityIn.value = 100;
+                this.render();
+            });
+        }
 
         document.getElementById('frameScaleInput').addEventListener('input', (e) => {
             this.state.frameScale = parseFloat(e.target.value);
@@ -225,19 +428,28 @@ class BentoMintEditor {
         }
 
         // --- Export Format ---
-        const exportFormatSelect = document.getElementById('exportFormat');
-        if (exportFormatSelect) {
-            exportFormatSelect.addEventListener('change', (e) => {
-                this.state.exportFormat = e.target.value;
+        document.querySelectorAll('.format-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.disabled) {
+                    this.showUpgradeModal();
+                    return;
+                }
+                this.state.exportFormat = btn.dataset.format;
+                document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             });
-        }
+        });
 
         // --- Export Resolution ---
         const exportResSelect = document.getElementById('exportResolution');
         if (exportResSelect) {
             exportResSelect.addEventListener('change', (e) => {
+                if (e.target.value === '2x' && this.state.userPlan === 'free') {
+                    this.showUpgradeModal();
+                    e.target.value = '1x';
+                    return;
+                }
                 this.state.exportResolution = e.target.value;
-                // No re-render needed — resolution only applies at export
             });
         }
 
@@ -252,6 +464,20 @@ class BentoMintEditor {
         if (zoomOut) zoomOut.addEventListener('click', () => this.setZoom(this.state.zoom - 0.1));
         if (zoomReset) zoomReset.addEventListener('click', () => this.setZoom(1.0));
 
+        const resetBtn = document.getElementById('resetScaling');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                if (this.state.activeAdjustmentSlot) {
+                    const id = this.state.activeAdjustmentSlot;
+                    delete this.state.slotScales[id];
+                    delete this.state.slotXOffsets[id];
+                    delete this.state.slotYOffsets[id];
+                    delete this.state.slotZooms[id];
+                    this.render();
+                }
+            });
+        }
+
         // --- Slot Adjustment ---
         this.container.addEventListener('dblclick', (e) => {
             const slot = this.getSlotAtEvent(e);
@@ -261,26 +487,38 @@ class BentoMintEditor {
                     this.container.style.cursor = 'default';
                 } else {
                     this.state.activeAdjustmentSlot = slot.id;
-                    this.container.style.cursor = 'ns-resize';
+                    this.container.style.cursor = 'grab';
                 }
                 this.render();
             }
         });
 
         let isDragging = false;
+        let isResizing = false;
         let startX = 0, startY = 0;
         let startOffX = 0, startOffY = 0;
+        let startScale = 1.0;
 
         this.container.addEventListener('mousedown', (e) => {
             const slot = this.getSlotAtEvent(e);
 
             if (this.state.activeAdjustmentSlot) {
                 if (slot && slot.id === this.state.activeAdjustmentSlot) {
-                    isDragging = true;
-                    startX = e.clientX;
-                    startY = e.clientY;
-                    startOffX = this.state.slotXOffsets[slot.id] || 0;
-                    startOffY = this.state.slotYOffsets[slot.id] || 0;
+                    // PRO Check for resizing
+                    if (this.isResizeHandleHit(e, slot)) {
+                        isResizing = true;
+                        this.container.style.cursor = 'nwse-resize';
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startScale = this.state.slotScales[slot.id] || 1.0;
+                    } else {
+                        isDragging = true;
+                        this.container.style.cursor = 'grabbing';
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startOffX = this.state.slotXOffsets[slot.id] || 0;
+                        startOffY = this.state.slotYOffsets[slot.id] || 0;
+                    }
                     e.preventDefault();
                 } else {
                     // Clicked outside — deactivate
@@ -292,24 +530,45 @@ class BentoMintEditor {
         });
 
         window.addEventListener('mousemove', (e) => {
-            if (!isDragging || !this.state.activeAdjustmentSlot) return;
+            if (!this.state.activeAdjustmentSlot) return;
 
-            const dx = (e.clientX - startX) / this.state.zoom;
-            const dy = (e.clientY - startY) / this.state.zoom;
+            if (isDragging) {
+                const dx = (e.clientX - startX) / this.state.zoom * 1.2;
+                const dy = (e.clientY - startY) / this.state.zoom * 1.2;
 
-            const slot = this.state.currentSlots.find(s => s.id === this.state.activeAdjustmentSlot);
-            if (slot) {
-                // imgScale = logicW / sourceW
-                const imgScale = slot.op.dw / slot.op.sw;
+                const slot = this.state.currentSlots.find(s => s.id === this.state.activeAdjustmentSlot);
+                if (slot) {
+                    const imgScale = slot.op.dw / slot.op.sw;
+                    this.state.slotXOffsets[this.state.activeAdjustmentSlot] = startOffX - (dx / imgScale);
+                    this.state.slotYOffsets[this.state.activeAdjustmentSlot] = startOffY - (dy / imgScale);
+                    this.render();
+                }
+            } else if (isResizing) {
+                const dy = (e.clientY - startY) / this.state.zoom;
+                const dx = (e.clientX - startX) / this.state.zoom;
 
-                this.state.slotXOffsets[this.state.activeAdjustmentSlot] = startOffX - (dx / imgScale);
-                this.state.slotYOffsets[this.state.activeAdjustmentSlot] = startOffY - (dy / imgScale);
+                // Uniform scaling based on average movement (Lower sensitivity)
+                const delta = (dx + dy) / 1000;
+                let newScale = startScale + delta;
+
+                // Limit: 0.5x to 2.5x
+                newScale = Math.max(0.5, Math.min(2.5, newScale));
+
+                this.state.slotScales[this.state.activeAdjustmentSlot] = newScale;
                 this.render();
             }
         });
 
         window.addEventListener('mouseup', () => {
-            isDragging = false;
+            if (isDragging || isResizing) {
+                isDragging = false;
+                isResizing = false;
+                if (this.state.activeAdjustmentSlot) {
+                    this.container.style.cursor = 'grab';
+                } else {
+                    this.container.style.cursor = 'default';
+                }
+            }
         });
 
         // Zoom with wheel
@@ -320,7 +579,7 @@ class BentoMintEditor {
             if (slot && slot.id === this.state.activeAdjustmentSlot) {
                 e.preventDefault();
                 const delta = -e.deltaY;
-                const zoomSpeed = 0.001;
+                const zoomSpeed = 0.0025; // Increased from 0.001
                 const currentZoom = this.state.slotZooms[slot.id] || 1.0;
 
                 // Limit zoom: min 1.0 (no borders), max 5.0
@@ -332,6 +591,134 @@ class BentoMintEditor {
                 }
             }
         }, { passive: false });
+    }
+
+    showUpgradeModal() {
+        const modal = document.getElementById('upgradeModal');
+        if (modal) {
+            modal.classList.add('active');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+    }
+
+    syncUItoState() {
+        // Sync values to inputs based on current state
+        const controls = {
+            'padding': 'paddingInput',
+            'borderRadius': 'radiusInput',
+            'shadowBlur': 'shadowBlurInput',
+            'shadowOffsetX': 'shadowOffsetX',
+            'shadowOffsetY': 'shadowOffsetY',
+            'frameScale': 'frameScaleInput',
+            'backgroundOpacity': 'backgroundOpacityInput'
+        };
+
+        for (const [stateKey, elId] of Object.entries(controls)) {
+            const el = document.getElementById(elId);
+            if (el) {
+                let val = this.state[stateKey];
+                if (stateKey === 'backgroundOpacity') val *= 100;
+                if (stateKey === 'shadowOpacity') val *= 100;
+                el.value = val;
+            }
+        }
+
+        const shadowOpacityIn = document.getElementById('shadowOpacityInput');
+        if (shadowOpacityIn) shadowOpacityIn.value = this.state.shadowOpacity * 100;
+
+        // Radius presets
+        document.querySelectorAll('.radius-grid .grid-btn').forEach(btn => {
+            if (parseInt(btn.dataset.radius) === this.state.borderRadius) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        if (document.getElementById('canvasRatio')) document.getElementById('canvasRatio').value = this.state.canvasRatio;
+
+        // Sync Tab
+        if (this.state.activeTab) {
+            const tabBtn = document.querySelector(`.tab-btn[data-tab="${this.state.activeTab}"]`);
+            if (tabBtn) {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tabBtn.classList.add('active');
+                const tabContent = document.getElementById(`tab-${this.state.activeTab}`);
+                if (tabContent) tabContent.classList.add('active');
+            }
+        }
+
+        // Sync Layout Selection
+        // Sync Layout Selection
+        document.querySelectorAll('.layout-grid .grid-btn').forEach(btn => {
+            // Apply PRO lock UI
+            if (btn.dataset.pro === 'true' && this.state.userPlan === 'free') {
+                btn.classList.add('pro-locked');
+            } else {
+                btn.classList.remove('pro-locked');
+            }
+
+            if (btn.dataset.layout === this.state.layout) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Sync Browser Frame
+        document.querySelectorAll('.browser-grid .grid-btn').forEach(btn => {
+            if (btn.dataset.frame === this.state.frameType) {
+                btn.classList.add('active');
+                const frameSizeGroup = document.getElementById('frameSizeGroup');
+                if (frameSizeGroup) {
+                    frameSizeGroup.style.display = btn.dataset.frame === 'none' ? 'none' : 'flex';
+                }
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Sync Style Selection
+        document.querySelectorAll('.style-grid .grid-btn').forEach(btn => {
+            if (btn.dataset.style === this.state.frameStyle) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Sync Background Selection
+        if (this.state.backgroundType === 'image') {
+            document.querySelectorAll('.color-grid .image-btn').forEach(btn => {
+                if (btn.dataset.bgUrl === this.state.backgroundUrl) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.color-grid .color-btn').forEach(btn => btn.classList.remove('active'));
+        } else {
+            document.querySelectorAll('.color-grid .color-btn').forEach(btn => {
+                if (btn.dataset.bg === this.state.background) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.color-grid .image-btn').forEach(btn => btn.classList.remove('active'));
+        }
+
+        // Sync Format Buttons
+        document.querySelectorAll('.format-btn').forEach(btn => {
+            if (btn.dataset.format === this.state.exportFormat) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        if (document.getElementById('exportResolution')) document.getElementById('exportResolution').value = this.state.exportResolution;
     }
 
     getSlotAtEvent(e) {
@@ -353,11 +740,79 @@ class BentoMintEditor {
         const x = (e.clientX - rect.left) * scaleX;
         const y = (e.clientY - rect.top) * scaleY;
 
-        return this.state.currentSlots.find(s =>
+        // Check slots in REVERSE order so foreground elements are hit-tested first
+        return this.state.currentSlots.findLast(s =>
             s.slideIndex === slideIndex &&
             x >= s.x && x <= s.x + s.w &&
             y >= s.y && y <= s.y + s.h
         );
+    }
+
+    isResizeHandleHit(e, slot) {
+        if (!slot || this.state.userPlan !== 'pro') return false;
+
+        const canvas = e.target.closest('canvas');
+        if (!canvas) return false;
+
+        const rect = canvas.getBoundingClientRect();
+        const logicW = canvas.width / this.renderScale;
+        const scale = logicW / rect.width;
+
+        const x = (e.clientX - rect.left) * scale;
+        const y = (e.clientY - rect.top) * scale;
+
+        const hitArea = 35;
+
+        // Check all 4 corners
+        const corners = [
+            { cx: slot.x, cy: slot.y },              // Top Left
+            { cx: slot.x + slot.w, cy: slot.y },     // Top Right
+            { cx: slot.x, cy: slot.y + slot.h },     // Bot Left
+            { cx: slot.x + slot.w, cy: slot.y + slot.h } // Bot Right
+        ];
+
+        return corners.some(c => {
+            const dx = Math.abs(x - c.cx);
+            const dy = Math.abs(y - c.cy);
+            return dx < hitArea && dy < hitArea;
+        });
+    }
+
+    setupScrubber(labelId, stateKey) {
+        // Find the label span (X or Y) next to the input
+        const input = document.getElementById(labelId);
+        if (!input) return;
+        const label = input.previousElementSibling;
+        if (!label) return;
+
+        let isDragging = false;
+        let startX = 0;
+        let startVal = 0;
+
+        label.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startVal = this.state[stateKey];
+            document.body.style.cursor = 'ew-resize';
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const dx = Math.round((e.clientX - startX) / 2);
+            const newVal = startVal + dx;
+            input.value = newVal;
+            this.state[stateKey] = newVal;
+            this.render();
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                document.body.style.cursor = 'default';
+                this.saveState();
+            }
+        });
     }
 
     setZoom(z) {
@@ -369,7 +824,13 @@ class BentoMintEditor {
     }
 
     updateGridSelection(selector, activeBtn) {
-        document.querySelectorAll(`${selector} .grid-btn`).forEach(b => b.classList.remove('active'));
+        if (selector) {
+            document.querySelectorAll(`${selector} .grid-btn`).forEach(b => b.classList.remove('active'));
+        } else {
+            // If selector is null, find parent or siblings
+            const parent = activeBtn.parentElement;
+            if (parent) parent.querySelectorAll('.grid-btn, .image-btn').forEach(b => b.classList.remove('active'));
+        }
         activeBtn.classList.add('active');
     }
 
@@ -555,19 +1016,18 @@ class BentoMintEditor {
                 }
 
                 case 'center-focus': {
-                    // Center large, 4 corners
-                    const centerW = W * 0.5;
-                    const centerH = H * 0.5;
-                    const cx = P + (W - centerW) / 2;
-                    const cy = P + (H - centerH) / 2;
-                    const sideW = (W - centerW - gap * 2) / 2;
-                    const sideH = (H - gap) / 2;
+                    // 4 corner windows meeting in the middle, center focus window on top
+                    const sideW = W * 0.45;
+                    const sideH = H * 0.45;
+                    const centerW = W * 0.6;
+                    const centerH = H * 0.6;
+
                     return [
-                        { x: cx, y: cy, w: centerW, h: centerH },     // Center
-                        { x: P, y: P, w: sideW, h: sideH },           // Top Left
-                        { x: P + W - sideW, y: P, w: sideW, h: sideH }, // Top Right
-                        { x: P, y: P + sideH + gap, w: sideW, h: sideH }, // Bot Left
-                        { x: P + W - sideW, y: P + sideH + gap, w: sideW, h: sideH } // Bot Right
+                        { x: P, y: P, w: sideW, h: sideH, sourceIdx: 1 },           // Top Left
+                        { x: P + W - sideW, y: P, w: sideW, h: sideH, sourceIdx: 2 }, // Top Right
+                        { x: P, y: P + H - sideH, w: sideW, h: sideH, sourceIdx: 3 }, // Bot Left
+                        { x: P + W - sideW, y: P + H - sideH, w: sideW, h: sideH, sourceIdx: 4 }, // Bot Right
+                        { x: P + (W - centerW) / 2, y: P + (H - centerH) / 2, w: centerW, h: centerH, sourceIdx: 0 } // Center Focus (FRONT)
                     ];
                 }
 
@@ -578,6 +1038,50 @@ class BentoMintEditor {
                         { x: P + colW + gap, y: P, w: colW, h: H },
                         { x: P + colW * 2 + gap * 2, y: P, w: colW, h: H }
                     ];
+                }
+
+                case 'stack-focus': {
+                    const centerW = W * 0.5;
+                    const sideW = W * 0.35;
+                    const centerH = H * 0.75;
+                    const sideH = H * 0.55;
+                    const sideOverlap = sideW * 0.45; // Adjusted overlap for balanced look
+
+                    return [
+                        { x: P + (W - centerW) / 2 - (sideW - sideOverlap), y: P + (H - sideH) / 2, w: sideW, h: sideH, sourceIdx: 1 }, // Left (Back)
+                        { x: P + (W - centerW) / 2 + (centerW - sideOverlap), y: P + (H - sideH) / 2, w: sideW, h: sideH, sourceIdx: 2 }, // Right (Back)
+                        { x: P + (W - centerW) / 2, y: P + (H - centerH) / 2, w: centerW, h: centerH, sourceIdx: 0 } // Center (Front)
+                    ];
+                }
+
+                case 'overlap-stack': {
+                    const winW = W * 0.7;
+                    const winH = H * 0.7;
+                    return [
+                        { x: P + W - winW, y: P + H - winH, w: winW, h: winH, sourceIdx: 1 }, // Back
+                        { x: P, y: P, w: winW, h: winH, sourceIdx: 0 } // Front
+                    ];
+                }
+
+                case 'overlap-stack-2': {
+                    const winW = W * 0.7;
+                    const winH = H * 0.7;
+                    return [
+                        { x: P, y: P, w: winW, h: winH, sourceIdx: 1 }, // Back
+                        { x: P + W - winW, y: P + H - winH, w: winW, h: winH, sourceIdx: 0 } // Front
+                    ];
+                }
+
+                case 'split-70-30': {
+                    const lw = W * 0.7 - gap / 2;
+                    const rw = W * 0.3 - gap / 2;
+                    return [{ x: P, y: P, w: lw, h: H }, { x: P + lw + gap, y: P, w: rw, h: H }];
+                }
+
+                case 'split-30-70': {
+                    const lw = W * 0.3 - gap / 2;
+                    const rw = W * 0.7 - gap / 2;
+                    return [{ x: P, y: P, w: lw, h: H }, { x: P + lw + gap, y: P, w: rw, h: H }];
                 }
 
                 case 'grid-mosaic': {
@@ -593,12 +1097,55 @@ class BentoMintEditor {
                     ];
                 }
 
+                case 'cascade-three': {
+                    const winW = W * 0.65, winH = H * 0.65;
+                    const step = Math.min(W, H) * 0.12;
+                    return [
+                        { x: P + step * 2, y: P + step * 2, w: winW, h: winH, sourceIdx: 2 }, // Back
+                        { x: P + step, y: P + step, w: winW, h: winH, sourceIdx: 1 },        // Mid
+                        { x: P, y: P, w: winW, h: winH, sourceIdx: 0 }                      // Front
+                    ];
+                }
+
+                case 'floating-card': {
+                    const cardW = W * 0.5, cardH = H * 0.5;
+                    return [
+                        { x: P, y: P, w: W, h: H, sourceIdx: 1 }, // Background
+                        { x: P + (W - cardW) / 2, y: P + (H - cardH) / 2, w: cardW, h: cardH, sourceIdx: 0 } // Floating Card
+                    ];
+                }
+
+                case 'side-peek': {
+                    const mainW = W * 0.85, mainH = H * 0.9;
+                    const peekW = W * 0.35, peekH = H * 0.8;
+                    return [
+                        { x: P, y: P + (H - peekH) / 2, w: peekW, h: peekH, sourceIdx: 1 }, // Peek (Back)
+                        { x: P + W - mainW, y: P + (H - mainH) / 2, w: mainW, h: mainH, sourceIdx: 0 } // Main (Front)
+                    ];
+                }
+
                 default:
                     return [{ x: P, y: P, w: W, h: H }];
             }
         };
 
-        const slots = getSlots();
+        const rawSlots = getSlots();
+        const slots = rawSlots.map((s, idx) => {
+            const combinedId = `0-${idx}`;
+            const sc = this.state.slotScales[combinedId] || 1.0;
+            if (sc === 1.0) return s;
+
+            // Scale from center
+            const newW = s.w * sc;
+            const newH = s.h * sc;
+            return {
+                ...s,
+                x: s.x + (s.w - newW) / 2,
+                y: s.y + (s.h - newH) / 2,
+                w: newW,
+                h: newH
+            };
+        });
         const headerH = this.getHeaderHeight();
         const scaledPadding = padding;
 
@@ -617,24 +1164,36 @@ class BentoMintEditor {
                 ]);
             } else {
                 const chunks = Math.ceil(scaledH / maxContentH);
-                const sourceSliceH = maxContentH / imgScale;
                 for (let i = 0; i < chunks; i++) {
-                    const sy = i * sourceSliceH;
-                    let sh = sourceSliceH;
-                    if (sy + sh > imgH) sh = imgH - sy;
-                    const visualH = sh * imgScale;
+                    const sy = Math.floor(i * (imgH / chunks));
+                    const nextSy = Math.floor((i + 1) * (imgH / chunks));
+                    const sh = nextSy - sy;
+
+                    const visualH = sh * (availW / imgW);
                     slides.push([
-                        { sx: 0, sy: sy, sw: imgW, sh: sh, dx: scaledPadding, dy: scaledPadding, dw: availW, dh: visualH + headerH }
+                        { sx: 0, sy: sy, sw: imgW, sh: sh, dx: Math.round(scaledPadding), dy: Math.round(scaledPadding), dw: Math.round(availW), dh: Math.round(visualH + headerH) }
                     ]);
                 }
             }
         } else {
             // ─── ASPECT-CORRECT SLOT FILLING ────────────────────────
             const slideOps = [];
-            let currentSourceY = 0;
+
+            // Pre-calculate natural source Y positions for all slots
+            const sourceYMap = [];
+            let tempY = 0;
+            for (let i = 0; i < slots.length; i++) {
+                const s = slots[i];
+                const sH = Math.max(1, s.h - headerH);
+                sourceYMap.push(tempY);
+                tempY += (imgW / (s.w / sH));
+            }
 
             for (let slotIdx = 0; slotIdx < slots.length; slotIdx++) {
                 const slot = slots[slotIdx];
+                const sourceIdx = slot.sourceIdx !== undefined ? slot.sourceIdx : slotIdx;
+                const naturalSourceY = sourceYMap[sourceIdx] || 0;
+
                 const contentW = slot.w;
                 const contentH = Math.max(1, slot.h - headerH);
                 const slotAspect = contentW / contentH;
@@ -644,14 +1203,13 @@ class BentoMintEditor {
                 let sh = sw / slotAspect;
 
                 // 2. Apply Custom Zoom
-                // Since this block is for non-scroll layouts, it's usually 1 slide (index 0)
                 const combinedIndex = `0-${slotIdx}`;
                 const z = this.state.slotZooms[combinedIndex] || 1.0;
                 sw /= z;
                 sh /= z;
 
-                // 3. Calculate Default Position (sequential stacking)
-                let sy = currentSourceY;
+                // 3. Calculate Default Position
+                let sy = naturalSourceY;
                 let sx = (imgW - sw) / 2;
 
                 // 4. Apply Custom Offsets
@@ -660,11 +1218,16 @@ class BentoMintEditor {
                 sx += offX;
                 sy += offY;
 
-                // 5. Clamp to prevent empty borders
-                sx = Math.max(0, Math.min(imgW - sw, sx));
-                sy = Math.max(0, Math.min(imgH - sh, sy));
+                // 5. Hard clamp to prevent scrolling past image boundaries
+                const clampedSx = Math.max(0, Math.min(imgW - sw, sx));
+                const clampedSy = Math.max(0, Math.min(imgH - sh, sy));
 
-                currentSourceY += (imgW / slotAspect);
+                // Synchronize state offsets with clamped values to prevent "dead zones" when dragging
+                if (sx !== clampedSx) this.state.slotXOffsets[combinedIndex] = clampedSx - (imgW - sw) / 2;
+                if (sy !== clampedSy) this.state.slotYOffsets[combinedIndex] = clampedSy - naturalSourceY;
+
+                sx = clampedSx;
+                sy = clampedSy;
 
                 slideOps.push({
                     id: combinedIndex,
@@ -692,6 +1255,21 @@ class BentoMintEditor {
             });
             this.createSlide(index, OUT_W, OUT_H, ops, img, 1);
         });
+
+        // Sync Reset Scaling button visibility
+        const resetBtn = document.getElementById('resetScaling');
+        if (resetBtn) {
+            resetBtn.style.display = this.state.activeAdjustmentSlot ? 'block' : 'none';
+        }
+
+        // Save progress to storage
+        this.saveState();
+    }
+
+    async saveState() {
+        // Don't save large binary images in state storage
+        const { masterImage, backgroundImage, generatedCanvases, ...serializable } = this.state;
+        chrome.storage.local.set({ 'editor_state': serializable });
     }
 
     createSlide(index, w, h, drawOps, sourceImg, resScale) {
@@ -716,36 +1294,69 @@ class BentoMintEditor {
 
             // CRITICAL: Slice canvas at this.renderScale for quality
             const slice = document.createElement('canvas');
-            slice.width = contentW * this.renderScale;
-            slice.height = contentH * this.renderScale;
+            const sW = Math.round(contentW * this.renderScale);
+            const sH = Math.round(contentH * this.renderScale);
+            slice.width = sW;
+            slice.height = sH;
             const sCtx = slice.getContext('2d');
             sCtx.imageSmoothingEnabled = true;
             sCtx.imageSmoothingQuality = 'high';
 
-            const sx = Math.min(op.sx, sourceImg.width - 1);
-            const sy = Math.min(op.sy, sourceImg.height - 1);
-            const sw = Math.min(op.sw, sourceImg.width - sx);
-            const sh = Math.min(op.sh, sourceImg.height - sy);
-
-            if (sw > 0 && sh > 0) {
-                sCtx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, contentW * this.renderScale, contentH * this.renderScale);
-                this.drawWindow(op.dx, op.dy, op.dw, op.dh, slice, ctx, op.id);
-            }
+            this.drawWrappedSource(sCtx, sourceImg, Math.round(op.sx), Math.round(op.sy), Math.round(op.sw), Math.round(op.sh), Math.round(contentW * this.renderScale), Math.round(contentH * this.renderScale));
+            this.drawWindow(Math.round(op.dx), Math.round(op.dy), Math.round(op.dw), Math.round(op.dh), slice, ctx, op.id);
         }
 
         // 3. Watermark
         if (this.state.showWatermark) {
-            ctx.save();
-            ctx.fillStyle = 'rgba(255,255,255,0.4)';
-            const fontSize = Math.round(18 * resScale);
-            ctx.font = `700 ${fontSize}px Inter, sans-serif`;
-            ctx.textAlign = 'right';
-            ctx.fillText('⚡ BentoMint', w - 30 * resScale, h - 30 * resScale);
-            ctx.restore();
+            this.drawWatermark(w, h, ctx, resScale);
         }
 
         this.container.appendChild(canvas);
         this.state.generatedCanvases.push(canvas);
+    }
+
+    drawWatermark(w, h, ctx, resScale) {
+        // Enforce watermark for FREE users
+        if (!this.state.showWatermark && this.state.userPlan !== 'free') return;
+
+        ctx.save();
+        ctx.globalAlpha = 0.49;
+        const brand = "BentoMint";
+        const fontSize = Math.round(22 * resScale);
+        ctx.font = `600 ${fontSize}px Inter, -apple-system, sans-serif`;
+
+        const brandW = ctx.measureText(brand).width;
+        const logoSize = Math.round(30 * resScale);
+        const gap = Math.round(10 * resScale);
+        const totalW = logoSize + gap + brandW;
+
+        const margin = 28 * resScale;
+        const cx = w - totalW - margin;
+        // Align logo and text vertically
+        const cy = h - logoSize - margin;
+
+        // Glow / Drop shadow
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+        ctx.shadowBlur = 12 * resScale;
+        ctx.shadowOffsetY = 2 * resScale;
+
+        // Draw logo (ICON128PNG)
+        if (this.logoImg) {
+            ctx.drawImage(this.logoImg, cx, cy, logoSize, logoSize);
+        }
+
+        // Draw brand name
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.textBaseline = 'alphabetic'; // Use alphabetic for better control with Inter
+        ctx.textAlign = 'left';
+
+        // Manual vertical centering for the text:
+        // Logo is logoSize tall. Text has fontSize. 
+        // We want the baseline of the text to be at a position that centers it.
+        // Approx: cy + logoSize/2 + fontSize/3 (v-offset for baseline)
+        ctx.fillText(brand, cx + logoSize + gap, cy + (logoSize * 0.82));
+
+        ctx.restore();
     }
 
     findSectionAt(y) {
@@ -760,7 +1371,9 @@ class BentoMintEditor {
     }
 
     drawBackground(w, h, ctx) {
-        const { background, backgroundType, backgroundImage } = this.state;
+        const { background, backgroundType, backgroundImage, backgroundOpacity = 1.0 } = this.state;
+        ctx.save();
+        ctx.globalAlpha = backgroundOpacity;
 
         if (backgroundType === 'grid') {
             // Modern dark grid background
@@ -816,6 +1429,7 @@ class BentoMintEditor {
             ctx.fillStyle = background || '#111';
             ctx.fillRect(0, 0, w, h);
         }
+        ctx.restore();
     }
 
     getHeaderHeight() {
@@ -829,7 +1443,7 @@ class BentoMintEditor {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
-        const { borderRadius, shadowIntensity, frameType, frameStyle, frameScale = 1, activeAdjustmentSlot } = this.state;
+        const { borderRadius, shadowBlur, shadowOpacity, shadowOffsetX, shadowOffsetY, frameType, frameStyle, frameScale = 1, activeAdjustmentSlot } = this.state;
         const isActive = slotId && slotId === activeAdjustmentSlot;
 
         // Shadow
@@ -838,10 +1452,13 @@ class BentoMintEditor {
             // Stronger shadow and glow for active slot
             ctx.shadowColor = 'rgba(99, 102, 241, 0.8)';
             ctx.shadowBlur = 40;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
         } else {
-            ctx.shadowColor = `rgba(0,0,0, ${shadowIntensity / 100 * 0.6})`;
-            ctx.shadowBlur = shadowIntensity * 1.2 + 20;
-            ctx.shadowOffsetY = shadowIntensity * 0.5 + 10;
+            ctx.shadowColor = `rgba(0,0,0, ${shadowOpacity})`;
+            ctx.shadowBlur = shadowBlur;
+            ctx.shadowOffsetX = shadowOffsetX;
+            ctx.shadowOffsetY = shadowOffsetY;
         }
 
         this.roundRect(ctx, x, y, w, h, borderRadius);
@@ -920,7 +1537,11 @@ class BentoMintEditor {
         this.roundRect(ctx, x, y, w, h, borderRadius);
         ctx.clip();
         if (h > headerH) {
-            ctx.drawImage(content, x, y + headerH, w, h - headerH);
+            ctx.drawImage(
+                content,
+                Math.round(x), Math.round(y + headerH),
+                Math.round(w), Math.round(h - headerH)
+            );
         }
 
         if (frameStyle === 'glass') {
@@ -947,6 +1568,49 @@ class BentoMintEditor {
             ctx.restore();
         }
 
+        // 5. Draw Resize Handles if active (PRO only)
+        if (isActive && this.state.userPlan === 'pro') {
+            this.drawResizeHandle(ctx, x, y, w, h, 'br');
+            this.drawResizeHandle(ctx, x, y, w, h, 'bl');
+            this.drawResizeHandle(ctx, x, y, w, h, 'tr');
+            this.drawResizeHandle(ctx, x, y, w, h, 'tl');
+        }
+
+        ctx.restore();
+    }
+
+    drawResizeHandle(ctx, x, y, w, h, corner) {
+        ctx.save();
+        const size = 22;
+
+        switch (corner) {
+            case 'tl': ctx.translate(x, y); ctx.rotate(Math.PI); break;
+            case 'tr': ctx.translate(x + w, y); ctx.rotate(-Math.PI / 2); break;
+            case 'bl': ctx.translate(x, y + h); ctx.rotate(Math.PI / 2); break;
+            case 'br': ctx.translate(x + w, y + h); break;
+        }
+
+        // Triangular handle corner
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-size, 0);
+        ctx.lineTo(0, -size);
+        ctx.closePath();
+
+        ctx.fillStyle = '#6366f1';
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+
+        // Grip lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-6, -3); ctx.lineTo(-3, -6);
+        ctx.moveTo(-11, -3); ctx.lineTo(-3, -11);
+        ctx.moveTo(-16, -3); ctx.lineTo(-3, -16);
+        ctx.stroke();
+
         ctx.restore();
     }
 
@@ -968,8 +1632,16 @@ class BentoMintEditor {
     }
 
     exportImage() {
-        const { exportFormat, exportResolution } = this.state;
-        const exportScale = exportResolution === '4x' ? 2 : 1;
+        const { exportFormat, exportResolution, userPlan } = this.state;
+
+        // Final guard for Pro features
+        let finalRes = exportResolution;
+        if (userPlan === 'free' && finalRes !== '1x' && finalRes !== '0.5x') {
+            this.showUpgradeModal();
+            return;
+        }
+
+        const exportScale = (finalRes === '2x' || finalRes === '4k') ? 2 : 1;
         const now = new Date().toISOString().slice(0, 19).replace(/:/g, "-");
         const ext = exportFormat === 'jpeg' ? 'jpg' : 'png';
         const mimeType = exportFormat === 'jpeg' ? 'image/jpeg' : 'image/png';
@@ -1031,7 +1703,20 @@ class BentoMintEditor {
         const headerH = this.getHeaderHeight() * exportScale;
 
         // Recompute slots at export scale
-        const slots = this._getSlotsForDimensions(layout, P, W, H, gap);
+        const rawSlots = this._getSlotsForDimensions(layout, P, W, H, gap);
+        const slots = rawSlots.map((s, idx) => {
+            const sc = this.state.slotScales[`0-${idx}`] || 1.0;
+            if (sc === 1.0) return s;
+            const newW = s.w * sc;
+            const newH = s.h * sc;
+            return {
+                ...s,
+                x: s.x + (s.w - newW) / 2,
+                y: s.y + (s.h - newH) / 2,
+                w: newW,
+                h: newH
+            };
+        });
 
         // Recompute slide ops
         let slides = [];
@@ -1057,12 +1742,24 @@ class BentoMintEditor {
                 }
             }
         } else {
+            // ─── ASPECT-CORRECT SLOT FILLING ────────────────────────
             const slideOps = [];
-            let currentSourceY = 0;
-            const headerH = this.getHeaderHeight() * exportScale;
+
+            // Pre-calculate natural source Y positions for all slots
+            const sourceYMap = [];
+            let tempY = 0;
+            for (let i = 0; i < slots.length; i++) {
+                const s = slots[i];
+                const sH = Math.max(1, (s.h - headerH) / exportScale); // logical height
+                sourceYMap.push(tempY);
+                tempY += (imgW / (s.w / sH));
+            }
 
             for (let slotIdx = 0; slotIdx < slots.length; slotIdx++) {
                 const slot = slots[slotIdx];
+                const sourceIdx = slot.sourceIdx !== undefined ? slot.sourceIdx : slotIdx;
+                const naturalSourceY = sourceYMap[sourceIdx] || 0;
+
                 const contentW = slot.w;
                 const contentH = Math.max(1, slot.h - headerH);
                 const slotAspect = contentW / contentH;
@@ -1078,7 +1775,7 @@ class BentoMintEditor {
                 sh /= z;
 
                 // 3. Calculate Default Position
-                let sy = currentSourceY;
+                let sy = naturalSourceY;
                 let sx = (imgW - sw) / 2;
 
                 // 4. Apply Custom Offsets
@@ -1090,8 +1787,6 @@ class BentoMintEditor {
                 // 5. Clamp to prevent empty borders
                 sx = Math.max(0, Math.min(imgW - sw, sx));
                 sy = Math.max(0, Math.min(imgH - sh, sy));
-
-                currentSourceY += (imgW / slotAspect);
 
                 slideOps.push({
                     id: combinedIndex,
@@ -1134,13 +1829,7 @@ class BentoMintEditor {
             }
 
             if (this.state.showWatermark) {
-                ctx.save();
-                ctx.fillStyle = 'rgba(255,255,255,0.4)';
-                const fontSize = Math.round(18 * exportScale);
-                ctx.font = `700 ${fontSize}px Inter, sans-serif`;
-                ctx.textAlign = 'right';
-                ctx.fillText('⚡ BentoMint', OUT_W - 30 * exportScale, OUT_H - 30 * exportScale);
-                ctx.restore();
+                this.drawWatermark(OUT_W, OUT_H, ctx, exportScale);
             }
 
             exportCanvases.push(canvas);
@@ -1159,9 +1848,35 @@ class BentoMintEditor {
             case 'right-focus': { const rw = W * 0.6 - gap / 2, lw = W * 0.4 - gap / 2, lh = (H - gap) / 2; return [{ x: P + lw + gap, y: P, w: rw, h: H }, { x: P, y: P, w: lw, h: lh }, { x: P, y: P + lh + gap, w: lw, h: lh }]; }
             case 'bento-mixed': { const topH = H * 0.55 - gap / 2, botH = H * 0.45 - gap / 2, tlW = W * 0.6 - gap / 2, trW = W * 0.4 - gap / 2; return [{ x: P, y: P, w: tlW, h: topH }, { x: P + tlW + gap, y: P, w: trW, h: topH }, { x: P, y: P + topH + gap, w: W, h: botH }]; }
             case 'hero-grid': { const topH = H * 0.6 - gap / 2, botH = H * 0.4 - gap / 2, colW = (W - gap * 2) / 3; return [{ x: P, y: P, w: W, h: topH }, { x: P, y: P + topH + gap, w: colW, h: botH }, { x: P + colW + gap, y: P + topH + gap, w: colW, h: botH }, { x: P + colW * 2 + gap * 2, y: P + topH + gap, w: colW, h: botH }]; }
-            case 'center-focus': { const cW = W * 0.5, cH = H * 0.5, cx = P + (W - cW) / 2, cy = P + (H - cH) / 2, sW = (W - cW - gap * 2) / 2, sH = (H - gap) / 2; return [{ x: cx, y: cy, w: cW, h: cH }, { x: P, y: P, w: sW, h: sH }, { x: P + W - sW, y: P, w: sW, h: sH }, { x: P, y: P + sH + gap, w: sW, h: sH }, { x: P + W - sW, y: P + sH + gap, w: sW, h: sH }]; }
-            case 'triple-cols': { const colW = (W - gap * 2) / 3; return [{ x: P, y: P, w: colW, h: H }, { x: P + colW + gap, y: P, w: colW, h: H }, { x: P + colW * 2 + gap * 2, y: P, w: colW, h: H }]; }
+            case 'center-focus': {
+                const sW = W * 0.45, sH = H * 0.45, cW = W * 0.6, cH = H * 0.6;
+                return [
+                    { x: P, y: P, w: sW, h: sH },
+                    { x: P + W - sW, y: P, w: sW, h: sH },
+                    { x: P, y: P + H - sH, w: sW, h: sH },
+                    { x: P + W - sW, y: P + H - sH, w: sW, h: sH },
+                    { x: P + (W - cW) / 2, y: P + (H - cH) / 2, w: cW, h: cH }
+                ];
+            }
+            case 'stack-focus': {
+                const cW = W * 0.5, sW = W * 0.35, cH = H * 0.75, sH = H * 0.55, oL = sW * 0.45;
+                return [
+                    { x: P + (W - cW) / 2 - (sW - oL), y: P + (H - sH) / 2, w: sW, h: sH },
+                    { x: P + (W - cW) / 2 + (cW - oL), y: P + (H - sH) / 2, w: sW, h: sH },
+                    { x: P + (W - cW) / 2, y: P + (H - cH) / 2, w: cW, h: cH }
+                ];
+            }
+            case 'overlap-stack': { const wW = W * 0.7, wH = H * 0.7; return [{ x: P + W - wW, y: P + H - wH, w: wW, h: wH }, { x: P, y: P, w: wW, h: wH }]; }
+            case 'overlap-stack-2': { const wW = W * 0.7, wH = H * 0.7; return [{ x: P, y: P, w: wW, h: wH }, { x: P + W - wW, y: P + H - wH, w: wW, h: wH }]; }
+            case 'split-70-30': { const lw = W * 0.7 - gap / 2, rw = W * 0.3 - gap / 2; return [{ x: P, y: P, w: lw, h: H }, { x: P + lw + gap, y: P, w: rw, h: H }]; }
+            case 'split-30-70': { const lw = W * 0.3 - gap / 2, rw = W * 0.7 - gap / 2; return [{ x: P, y: P, w: lw, h: H }, { x: P + lw + gap, y: P, w: rw, h: H }]; }
             case 'grid-mosaic': { const lw = W * 0.55 - gap / 2, rw = W * 0.45 - gap / 2, rh = (H - gap * 2) / 3; return [{ x: P, y: P, w: lw, h: H }, { x: P + lw + gap, y: P, w: rw, h: rh }, { x: P + lw + gap, y: P + rh + gap, w: rw, h: rh }, { x: P + lw + gap, y: P + rh * 2 + gap * 2, w: rw, h: rh }]; }
+            case 'cascade-three': {
+                const wW = W * 0.65, wH = H * 0.65, s = Math.min(W, H) * 0.12;
+                return [{ x: P + s * 2, y: P + s * 2, w: wW, h: wH }, { x: P + s, y: P + s, w: wW, h: wH }, { x: P, y: P, w: wW, h: wH }];
+            }
+            case 'floating-card': { const cW = W * 0.5, cH = H * 0.5; return [{ x: P, y: P, w: W, h: H }, { x: P + (W - cW) / 2, y: P + (H - cH) / 2, w: cW, h: cH }]; }
+            case 'side-peek': { const mW = W * 0.85, mH = H * 0.9, pW = W * 0.35, pH = H * 0.8; return [{ x: P, y: P + (H - pH) / 2, w: pW, h: pH }, { x: P + W - mW, y: P + (H - mH) / 2, w: mW, h: mH }]; }
             default: return [{ x: P, y: P, w: W, h: H }];
         }
     }
@@ -1190,7 +1905,9 @@ class BentoMintEditor {
         const layouts = [
             'single', 'scroll', 'double-h', 'double-v', 'grid-2x2',
             'left-focus', 'right-focus', 'bento-mixed', 'hero-grid',
-            'center-focus', 'triple-cols', 'grid-mosaic'
+            'center-focus', 'triple-cols', 'stack-focus', 'overlap-stack',
+            'overlap-stack-2', 'split-70-30', 'split-30-70', 'grid-mosaic',
+            'cascade-three', 'floating-card', 'side-peek'
         ];
 
         layouts.forEach(layout => {
@@ -1205,21 +1922,71 @@ class BentoMintEditor {
 
             const btn = document.querySelector(`.layout-grid .grid-btn[data-layout="${layout}"]`);
             if (btn) {
-                if (totalSourceH > imgH + 5) { // Small buffer for rounding
-                    btn.classList.add('layout-disabled');
-                    btn.setAttribute('title', 'Page too short for this layout');
-                } else {
-                    btn.classList.remove('layout-disabled');
-                    const defaultTitles = {
-                        'single': 'Single', 'double-h': 'Split Horizontal', 'double-v': 'Split Vertical',
-                        'grid-2x2': 'Grid 2×2', 'left-focus': 'Bento Left', 'right-focus': 'Bento Right',
-                        'bento-mixed': 'Bento Mixed', 'hero-grid': 'Hero + Grid', 'center-focus': 'Center Focus',
-                        'triple-cols': 'Triple Columns', 'grid-mosaic': 'Mosaic'
-                    };
-                    if (defaultTitles[layout]) btn.setAttribute('title', defaultTitles[layout]);
-                }
+                // Remove disabling — we now repeat the image if it's too short
+                btn.classList.remove('layout-disabled');
+                const defaultTitles = {
+                    'single': 'Single', 'double-h': 'Split Horizontal', 'double-v': 'Split Vertical',
+                    'grid-2x2': 'Grid 2×2', 'left-focus': 'Bento Left', 'right-focus': 'Bento Right',
+                    'bento-mixed': 'Bento Mixed', 'hero-grid': 'Hero + Grid', 'center-focus': 'Center Focus',
+                    'triple-cols': 'Triple Columns', 'stack-focus': 'Stack Focus',
+                    'overlap-stack': 'Overlap Stack', 'overlap-stack-2': 'Overlap Stack 2',
+                    'split-70-30': 'Split 70/30', 'split-30-70': 'Split 30/70',
+                    'grid-mosaic': 'Mosaic', 'cascade-three': 'Cascade Three',
+                    'floating-card': 'Floating Card', 'side-peek': 'Side Peek'
+                };
+                if (defaultTitles[layout]) btn.setAttribute('title', defaultTitles[layout]);
             }
         });
+    }
+
+    drawWrappedSource(ctx, img, sx, sy, sw, sh, dw, dh) {
+        const imgW = img.width;
+        const imgH = img.height;
+
+        let startX = sx % imgW;
+        if (startX < 0) startX += imgW;
+        let startY = sy % imgH;
+        if (startY < 0) startY += imgH;
+
+        const scaleX = dw / sw;
+        const scaleY = dh / sh;
+
+        let remainingY = sh;
+        let targetY = 0;
+        let currentSy = startY;
+
+        while (remainingY > 0) {
+            let chunkH = Math.min(remainingY, imgH - currentSy);
+            // Calculate NEXT integer position to find integer height of current tile
+            let nextTargetY = Math.round(targetY + chunkH * scaleY);
+            let drawChunkH = nextTargetY - Math.round(targetY);
+
+            let remainingX = sw;
+            let targetX = 0;
+            let currentSx = startX;
+
+            while (remainingX > 0) {
+                let chunkW = Math.min(remainingX, imgW - currentSx);
+                let nextTargetX = Math.round(targetX + chunkW * scaleX);
+                let drawChunkW = nextTargetX - Math.round(targetX);
+
+                if (drawChunkW > 0 && drawChunkH > 0) {
+                    ctx.drawImage(
+                        img,
+                        currentSx, currentSy, chunkW, chunkH,
+                        Math.round(targetX), Math.round(targetY), drawChunkW, drawChunkH
+                    );
+                }
+
+                remainingX -= chunkW;
+                targetX += chunkW * scaleX;
+                currentSx = 0;
+            }
+
+            remainingY -= chunkH;
+            targetY += chunkH * scaleY;
+            currentSy = 0;
+        }
     }
 }
 

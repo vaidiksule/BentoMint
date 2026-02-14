@@ -29,7 +29,7 @@ async function updateAuthUI() {
             </div>
         `;
 
-        // Fetch User Plan
+        // Check User Plan
         const { data: profile } = await sb.from('profiles').select('plan_type').eq('id', user.id).single();
         const plan = profile?.plan_type || 'free';
 
@@ -41,9 +41,11 @@ async function updateAuthUI() {
         }
         if (btnPro) {
             if (plan === 'pro') {
-                btnPro.innerText = "Current Plan (Lifetime)";
+                btnPro.innerText = "Current Plan";
                 btnPro.disabled = true;
-                btnPro.onclick = null;
+                btnPro.style.opacity = "0.7";
+                btnPro.style.cursor = "default";
+                btnPro.removeAttribute('onclick');
             } else {
                 btnPro.innerText = "Unlock Lifetime Access";
                 btnPro.disabled = false;
@@ -53,7 +55,6 @@ async function updateAuthUI() {
         // Initialize icons for the dropdown
         if (typeof lucide !== 'undefined') lucide.createIcons();
 
-
         const trigger = document.getElementById("user-profile-trigger");
         const dropdown = document.getElementById("auth-dropdown");
 
@@ -62,10 +63,13 @@ async function updateAuthUI() {
             dropdown.classList.toggle("show");
         };
 
-        document.getElementById("btn-signout").onclick = (e) => {
-            e.stopPropagation();
-            signOut();
-        };
+        const signOutBtn = document.getElementById("btn-signout");
+        if (signOutBtn) {
+            signOutBtn.onclick = (e) => {
+                e.stopPropagation();
+                signOut();
+            };
+        }
 
         // Static listener for closing dropdowns
         if (!window._authDropdownListenerAdded) {
@@ -81,7 +85,7 @@ async function updateAuthUI() {
         `;
         document.getElementById("btn-signin").onclick = signInWithGoogle;
 
-        // Reset Pricing Buttons
+        // Reset pricing buttons for logged out state
         if (btnFree) {
             btnFree.innerText = "Sign In to Start";
             btnFree.disabled = false;
@@ -90,7 +94,7 @@ async function updateAuthUI() {
         if (btnPro) {
             btnPro.innerText = "Unlock Lifetime Access";
             btnPro.disabled = false;
-            btnPro.onclick = initiateCheckout;
+            btnPro.setAttribute('onclick', 'initiateCheckout()');
         }
     }
 }
@@ -159,11 +163,11 @@ async function initiateCheckout() {
         return;
     }
 
-    // Use the direct Polar.sh checkout link with your product ID
-    const POLAR_CHECKOUT_URL = "https://polar.sh/checkout/8bcad3d1-656b-4617-bfa2-e5eb204676cb";
+    // Use the direct Polar.sh buy link with your product ID
+    const PRODUCT_ID = "8bcad3d1-656b-4617-bfa2-e5eb204676cb";
+    const checkoutUrl = new URL(`https://buy.polar.sh/${PRODUCT_ID}`);
 
     // Pass the user's email to Polar so the webhook can match it
-    const checkoutUrl = new URL(POLAR_CHECKOUT_URL);
     checkoutUrl.searchParams.set('customer_email', session.user.email);
 
     window.location.href = checkoutUrl.toString();
