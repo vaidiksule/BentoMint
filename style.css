@@ -698,6 +698,17 @@ footer p {
     font-size: 13px;
 }
 
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
 @media (max-width: 900px) {
     .navbar {
         min-width: auto;

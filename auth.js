@@ -155,20 +155,32 @@ document.addEventListener('click', (e) => {
 
 // Polar.sh Integration
 async function initiateCheckout() {
-    const { data: { session } } = await sb.auth.getSession();
+    try {
+        const { data: { session } } = await sb.auth.getSession();
 
-    if (!session) {
-        alert("Please sign in first so we can link your purchase to your account.");
-        signInWithGoogle();
-        return;
+        if (!session) {
+            alert("Please sign in first so we can link your purchase to your account.");
+            signInWithGoogle();
+            return;
+        }
+
+        // NOTE: This ID should be your 'Checkout Link' ID from Polar dashboard
+        // If you are using a Product ID, the URL might be different.
+        const POLAR_CHECKOUT_ID = "8bcad3d1-656b-4617-bfa2-e5eb204676cb";
+
+        // Using buy.polar.sh which is the standard for one-click checkout links
+        const checkoutUrl = new URL(`https://buy.polar.sh/${POLAR_CHECKOUT_ID}`);
+
+        // Prefill email and pass User ID as reference_id for the webhook
+        if (session.user.email) {
+            checkoutUrl.searchParams.set('customer_email', session.user.email);
+        }
+        checkoutUrl.searchParams.set('reference_id', session.user.id);
+
+        console.log("Redirecting to: ", checkoutUrl.toString());
+        window.location.href = checkoutUrl.toString();
+    } catch (err) {
+        console.error("Checkout failed:", err);
+        alert("Proceeding to checkout... (if popup blocked, check your browser bar)");
     }
-
-    // Use the direct Polar.sh buy link with your product ID
-    const PRODUCT_ID = "8bcad3d1-656b-4617-bfa2-e5eb204676cb";
-    const checkoutUrl = new URL(`https://buy.polar.sh/${PRODUCT_ID}`);
-
-    // Pass the user's email to Polar so the webhook can match it
-    checkoutUrl.searchParams.set('customer_email', session.user.email);
-
-    window.location.href = checkoutUrl.toString();
 }

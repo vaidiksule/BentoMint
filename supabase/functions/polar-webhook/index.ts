@@ -57,30 +57,44 @@ Deno.serve(async (req: Request) => {
 
         // Handle both 'order.created' and 'checkout.session.completed' events
         if (type === 'order.created' || type === 'checkout.session.completed') {
-            const email = data.customer_email || data.email
-            if (!email) throw new Error('No email found in payload')
+            const email = data.customer_email || data.email || data.customer?.email
+            const userId = data.reference_id || data.metadata?.user_id
 
-            console.log(`Processing Pro upgrade for: ${email}`)
-
-            // 1. Find user by email using Supabase Auth Admin API
-            const { data: { user }, error: userError } = await supabase.auth.admin.getUserByEmail(email)
-
-            if (userError) {
-                console.error(`Error finding user ${email}:`, userError.message)
-                // We return 200 anyway so Polar doesn't keep retrying for a user that might not exist yet
-                return new Response(JSON.stringify({ error: 'User not found' }), { status: 200 })
+            if (!email && !userId) {
+                throw new Error('No email or user identifier found in payload')
             }
 
-            if (user) {
+            console.log(`Processing Pro upgrade for: ${userId || email}`)
+
+            // 1. Identify user (either by ID if reference_id was passed, or by email)
+            let userToUpgrade = null
+
+            if (userId) {
+                // If we have the reference_id, it's the exact Supabase User ID
+                userToUpgrade = { id: userId }
+            } else if (email) {
+                // Fallback to searching by email if reference_id is missing
+                const { data: { user }, error: userError } = await supabase.auth.admin.getUserByEmail(email)
+                if (userError) {
+                    console.error(`Error finding user by email ${email}:`, userError.message)
+                } else {
+                    userToUpgrade = user
+                }
+            }
+
+            if (userToUpgrade) {
                 const { error: updateError } = await supabase
                     .from('profiles')
-                    .update({ plan_type: 'pro', updated_at: new Date().toISOString() })
-                    .eq('id', user.id)
+                    .update({
+                        plan_type: 'pro',
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', userToUpgrade.id)
 
                 if (updateError) throw updateError
-                console.log(`Successfully upgraded ${email} to Pro`)
+                console.log(`Successfully upgraded user ${userToUpgrade.id} to Pro`)
             } else {
-                console.log(`No user found with email ${email}`)
+                console.log(`Could not identify user to upgrade (Email: ${email}, ID: ${userId})`)
             }
         }
 

@@ -28,7 +28,7 @@
     "content_scripts": [
         {
             "matches": [
-                "<all_urls>"
+                "https://bentomint.dev/*"
             ],
             "js": [
                 "scripts/content.js"
