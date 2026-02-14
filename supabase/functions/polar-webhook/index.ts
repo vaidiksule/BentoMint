@@ -80,25 +80,51 @@ Deno.serve(async (req: Request) => {
             console.log(`Found Identity -> UserID: ${userId || 'None'}, Email: ${email || 'None'}`)
 
             let targetUser = null
-            if (userId) {
+            if (userId && userId.length > 20) {
                 targetUser = { id: userId }
+                console.log(`Identified via UserID: ${userId}`)
             } else if (email) {
                 console.log(`Searching for user by email: ${email}`)
-                const { data: { user } } = await supabase.auth.admin.getUserByEmail(email)
-                targetUser = user
+
+                // Be defensive about the admin client
+                if (supabase.auth.admin) {
+                    try {
+                        const { data, error: userError } = await supabase.auth.admin.listUsers()
+                        if (!userError && data.users) {
+                            const found = data.users.find(u => u.email?.toLowerCase() === email.toLowerCase())
+                            if (found) {
+                                targetUser = found
+                                console.log(`Found user via listUsers: ${found.id}`)
+                            }
+                        } else if (userError) {
+                            console.error('listUsers error:', userError.message)
+                        }
+                    } catch (e: any) {
+                        console.error('Search exception:', e.message)
+                    }
+                } else {
+                    console.error('CRITICAL: supabase.auth.admin is missing!')
+                }
             }
 
             if (targetUser) {
                 const { error: updateError } = await supabase
                     .from('profiles')
-                    .update({ plan_type: 'pro', updated_at: new Date().toISOString() })
+                    .update({
+                        plan_type: 'pro',
+                        updated_at: new Date().toISOString()
+                    })
                     .eq('id', targetUser.id)
 
-                if (updateError) throw updateError
+                if (updateError) {
+                    console.error('Update profile error:', updateError.message)
+                    throw updateError
+                }
+
                 console.log(`✅ SUCCESS: Upgraded ${targetUser.id} to PRO`)
-                return new Response(JSON.stringify({ success: true }), { status: 200 })
+                return new Response(JSON.stringify({ success: true, upgraded: targetUser.id }), { status: 200 })
             } else {
-                console.warn('Could not find user in Supabase.')
+                console.warn('COULD NOT IDENTIFY USER IN DATABASE.')
             }
         }
         return new Response(JSON.stringify({ received: true }), { status: 200 })
