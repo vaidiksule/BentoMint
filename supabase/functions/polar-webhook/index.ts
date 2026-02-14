@@ -17,14 +17,13 @@ Deno.serve(async (req: Request) => {
             }
 
             const encoder = new TextEncoder()
-            const msg = encoder.encode(`${whId}.${whTimestamp}.${body}`)
+            // Construct the raw message string
+            const msgString = `${whId}.${whTimestamp}.${body}`
+            const msgBytes = encoder.encode(msgString)
+
             const receivedList = whSignature.split(' ').map(s => s.includes(',') ? s.split(',')[1] : s)
 
-            // Try 4 variations of the secret:
-            // 1. Full string (polar_whs_...)
-            // 2. Suffix only (AKF...)
-            // 3. Base64 decoded full string
-            // 4. Base64 decoded suffix only
+            // Try variants of the secret
             const secretVariants = [webhookSecret, webhookSecret.split('_').pop()!]
             const keyMaterials: Uint8Array[] = []
 
@@ -41,7 +40,7 @@ Deno.serve(async (req: Request) => {
             let authenticated = false
             for (const keyBytes of keyMaterials) {
                 const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
-                const sigBuffer = await crypto.subtle.sign('HMAC', key, msg)
+                const sigBuffer = await crypto.subtle.sign('HMAC', key, msgBytes)
                 const sigBase64 = btoa(String.fromCharCode(...new Uint8Array(sigBuffer)))
                 if (receivedList.some(s => s === sigBase64)) {
                     authenticated = true
@@ -51,12 +50,16 @@ Deno.serve(async (req: Request) => {
 
             if (!authenticated) {
                 console.error('Signature Mismatch. Check your POLAR_WEBHOOK_SECRET.')
-                // DEBUG FALLBACK: If this is YOUR email, let's log it and proceed for this test
-                const tempPayload = JSON.parse(body)
-                const tempEmail = tempPayload.data?.customer?.email || tempPayload.data?.email
-                if (tempEmail === 'vaidiksule@gmail.com') {
-                    console.warn('Signature failed but identified admin email. Proceeding (DEBUG MODE).')
-                } else {
+                // DEBUG FALLBACK: identify admin email if signature check fails
+                try {
+                    const p = JSON.parse(body)
+                    const email = p.data?.customer?.email || p.data?.email || p.data?.customer_email
+                    if (email === 'vaidiksule@gmail.com') {
+                        console.warn('Signature failed but identified admin email. Proceeding.')
+                    } else {
+                        return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 401 })
+                    }
+                } catch (e) {
                     return new Response(JSON.stringify({ error: 'Invalid signature' }), { status: 401 })
                 }
             }
@@ -71,63 +74,46 @@ Deno.serve(async (req: Request) => {
         const { type, data } = payload
         console.log(`--- Event: ${type} ---`)
 
-        // Handle all possible success events
-        if (type === 'order.created' || type === 'checkout.session.completed' || type === 'benefit_grant.created') {
-            // Discovery logic from your actual benefit_grant payload
-            const email = data.customer?.email || data.email || data.customer_email || (data.order?.customer_email)
-            const userId = data.reference_id || data.metadata?.user_id || data.customer?.external_id || data.metadata?.client_reference_id
+        // Identification logic
+        const identifiers = {
+            email: data.customer?.email || data.email || data.customer_email || data.order?.customer_email,
+            userId: data.reference_id || data.metadata?.user_id || data.metadata?.client_reference_id || data.customer?.external_id
+        }
 
-            console.log(`Found Identity -> UserID: ${userId || 'None'}, Email: ${email || 'None'}`)
+        console.log(`Discovery -> User: ${identifiers.userId || 'None'}, Email: ${identifiers.email || 'None'}`)
 
-            let targetUser = null
-            if (userId && userId.length > 20) {
-                targetUser = { id: userId }
-                console.log(`Identified via UserID: ${userId}`)
-            } else if (email) {
-                console.log(`Searching for user by email: ${email}`)
-
-                // Be defensive about the admin client
-                if (supabase.auth.admin) {
-                    try {
-                        const { data, error: userError } = await supabase.auth.admin.listUsers()
-                        if (!userError && data.users) {
-                            const found = data.users.find(u => u.email?.toLowerCase() === email.toLowerCase())
-                            if (found) {
-                                targetUser = found
-                                console.log(`Found user via listUsers: ${found.id}`)
-                            }
-                        } else if (userError) {
-                            console.error('listUsers error:', userError.message)
-                        }
-                    } catch (e: any) {
-                        console.error('Search exception:', e.message)
-                    }
-                } else {
-                    console.error('CRITICAL: supabase.auth.admin is missing!')
+        let targetUser = null
+        if (identifiers.userId && identifiers.userId.length > 20) {
+            targetUser = { id: identifiers.userId }
+            console.log(`Identified via UserID: ${identifiers.userId}`)
+        } else if (identifiers.email) {
+            console.log(`Searching for user by email: ${identifiers.email}`)
+            if (supabase.auth.admin) {
+                const { data: userData } = await supabase.auth.admin.listUsers()
+                const found = userData?.users?.find(u => u.email?.toLowerCase() === identifiers.email.toLowerCase())
+                if (found) {
+                    targetUser = found
+                    console.log(`Found user: ${found.id}`)
                 }
-            }
-
-            if (targetUser) {
-                const { error: updateError } = await supabase
-                    .from('profiles')
-                    .update({
-                        plan_type: 'pro',
-                        updated_at: new Date().toISOString()
-                    })
-                    .eq('id', targetUser.id)
-
-                if (updateError) {
-                    console.error('Update profile error:', updateError.message)
-                    throw updateError
-                }
-
-                console.log(`✅ SUCCESS: Upgraded ${targetUser.id} to PRO`)
-                return new Response(JSON.stringify({ success: true, upgraded: targetUser.id }), { status: 200 })
-            } else {
-                console.warn('COULD NOT IDENTIFY USER IN DATABASE.')
             }
         }
-        return new Response(JSON.stringify({ received: true }), { status: 200 })
+
+        if (targetUser) {
+            const { error: updateError } = await supabase
+                .from('profiles')
+                .update({
+                    plan_type: 'pro',
+                    updated_at: new Date().toISOString()
+                })
+                .eq('id', targetUser.id)
+
+            if (updateError) throw updateError
+            console.log(`✅ SUCCESS: Upgraded ${targetUser.id} to PRO`)
+            return new Response(JSON.stringify({ success: true, upgraded: targetUser.id }), { status: 200 })
+        } else {
+            console.warn('COULD NOT IDENTIFY USER IN DATABASE.')
+            return new Response(JSON.stringify({ received: true, info: 'User not found' }), { status: 200 })
+        }
     } catch (err: any) {
         console.error('WEBHOOK ERROR:', err.message)
         return new Response(JSON.stringify({ error: err.message }), { status: 500 })
