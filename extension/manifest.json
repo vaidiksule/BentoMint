@@ -11,7 +11,7 @@
         "unlimitedStorage"
     ],
     "host_permissions": [
-        "<all_urls>"
+        "https://bentomint.dev/*"
     ],
     "action": {
         "default_popup": "popup/popup.html",
@@ -42,22 +42,6 @@
         "48": "icons/icon48.png",
         "128": "icons/icon128.png"
     },
-    "web_accessible_resources": [
-        {
-            "resources": [
-                "editor/editor.html",
-                "editor/editor.css",
-                "scripts/api.js",
-                "scripts/auth.js",
-                "scripts/vendor/lucide.min.js",
-                "editor/editor.js",
-                "assets/backgrounds/*"
-            ],
-            "matches": [
-                "<all_urls>"
-            ]
-        }
-    ],
     "content_security_policy": {
         "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' https://uzslnyfrezqxnqtlwbpn.supabase.co"
     }

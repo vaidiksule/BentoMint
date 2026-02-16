@@ -17,71 +17,125 @@
     <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
     <script src="auth.js" defer></script>
     <style>
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(to bottom, rgba(3, 3, 3, 0.8), rgba(3, 3, 3, 0.9)),
+                url('assets/images/bg-cosmos.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(20px);
+            opacity: 0.6;
+        }
+
+        /* Content Styles */
         .privacy-content {
             max-width: 800px;
-            margin: 120px auto 80px;
-            padding: 0 24px;
-            line-height: 1.6;
-            color: #a1a1aa;
+            margin: 160px auto 100px;
+            padding: 0 5%;
+            line-height: 1.7;
+            color: #d4d4d8;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .privacy-content h1 {
-            font-size: 40px;
+            font-size: 48px;
+            font-weight: 700;
             color: white;
             margin-bottom: 24px;
-            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
         }
 
         .privacy-content h2 {
-            color: white;
-            margin-top: 40px;
-            margin-bottom: 16px;
             font-size: 24px;
+            font-weight: 600;
+            color: white;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
         }
 
         .privacy-content p {
-            margin-bottom: 16px;
+            margin-bottom: 24px;
+            font-size: 16px;
+            color: #d4d4d8;
         }
 
         .privacy-content ul {
-            margin-bottom: 16px;
-            padding-left: 20px;
+            margin-bottom: 32px;
+            padding-left: 24px;
+            list-style: none;
         }
 
         .privacy-content li {
-            margin-bottom: 8px;
+            margin-bottom: 16px;
+            position: relative;
+            padding-left: 8px;
+        }
+
+        .privacy-content li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: -16px;
+            font-weight: bold;
+        }
+
+        .privacy-content strong {
+            color: white;
+            font-weight: 600;
         }
 
         .last-updated {
+            display: inline-block;
             font-size: 14px;
-            color: #6366f1;
-            margin-bottom: 40px;
-            display: block;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+            padding: 6px 12px;
+            border-radius: 100px;
+            margin-bottom: 48px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            font-weight: 500;
         }
     </style>
 </head>
 
 <body>
-    <div class="circles">
-        <div class="circle circle-1"></div>
-        <div class="circle circle-2"></div>
-        <div class="circle circle-3"></div>
-    </div>
+    <div class="bg-fixed"></div>
 
-    <nav>
-        <div class="nav-content">
-            <a href="/" class="logo" style="text-decoration: none;">
+    <nav class="navbar-wrapper">
+        <div class="navbar">
+            <div class="logo">
                 <i data-lucide="layout-panel-left"></i>
                 <span>BentoMint</span>
-            </a>
+            </div>
             <div class="nav-links">
-                <a href="/#features">Features</a>
-                <a href="/#pricing">Pricing</a>
-                <div id="auth-buttons">
-                    <button class="btn-primary btn-signin-trigger">Sign In</button>
+                <a href="https://bentomint.dev/">Home</a>
+            </div>
+            <div class="nav-actions">
+                <div id="auth-section" class="auth-ui">
+                    <!-- Loaded via auth.js -->
+                    <button id="btn-signin" class="btn-ghost">Sign In</button>
                 </div>
             </div>
         </div>
@@ -127,7 +181,7 @@
             within the application or contact us for assistance.</p>
 
         <h2>6. Contact Us</h2>
-        <p>If you have any questions regarding this Privacy Policy, you can contact us at privacy@bentomint.com.</p>
+        <p>If you have any questions regarding this Privacy Policy, you can contact us at vaidiksule@gmail.com.</p>
     </main>
 
     <footer>
