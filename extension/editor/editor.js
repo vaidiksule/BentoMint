@@ -1331,7 +1331,7 @@ class BentoMintEditor {
             sCtx.imageSmoothingQuality = 'high';
 
             this.drawWrappedSource(sCtx, sourceImg, Math.round(op.sx), Math.round(op.sy), Math.round(op.sw), Math.round(op.sh), Math.round(contentW * this.renderScale), Math.round(contentH * this.renderScale));
-            this.drawWindow(Math.round(op.dx), Math.round(op.dy), Math.round(op.dw), Math.round(op.dh), slice, ctx, op.id);
+            this.drawWindow(Math.round(op.dx), Math.round(op.dy), Math.round(op.dw), Math.round(op.dh), slice, ctx, op.id, 1);
         }
 
         // 3. Watermark
@@ -1467,29 +1467,34 @@ class BentoMintEditor {
         return baseH * (frameScale || 1);
     }
 
-    drawWindow(x, y, w, h, content, ctx, slotId = null) {
+    drawWindow(x, y, w, h, content, ctx, slotId = null, styleScale = 1) {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
 
         const { borderRadius, shadowBlur, shadowOpacity, shadowOffsetX, shadowOffsetY, frameType, frameStyle, frameScale = 1, activeAdjustmentSlot } = this.state;
         const isActive = slotId && slotId === activeAdjustmentSlot;
 
+        const scaledBR = borderRadius * styleScale;
+        const scaledBlur = shadowBlur * styleScale;
+        const scaledOffX = shadowOffsetX * styleScale;
+        const scaledOffY = shadowOffsetY * styleScale;
+
         // Shadow
         ctx.save();
         if (isActive) {
             // Stronger shadow and glow for active slot
             ctx.shadowColor = 'rgba(99, 102, 241, 0.8)';
-            ctx.shadowBlur = 40;
+            ctx.shadowBlur = 40 * styleScale;
             ctx.shadowOffsetX = 0;
             ctx.shadowOffsetY = 0;
         } else {
             ctx.shadowColor = `rgba(0,0,0, ${shadowOpacity})`;
-            ctx.shadowBlur = shadowBlur;
-            ctx.shadowOffsetX = shadowOffsetX;
-            ctx.shadowOffsetY = shadowOffsetY;
+            ctx.shadowBlur = scaledBlur;
+            ctx.shadowOffsetX = scaledOffX;
+            ctx.shadowOffsetY = scaledOffY;
         }
 
-        this.roundRect(ctx, x, y, w, h, borderRadius);
+        this.roundRect(ctx, x, y, w, h, scaledBR);
         ctx.fillStyle = '#1e1e1e';
         ctx.fill();
         ctx.restore();
@@ -1497,9 +1502,9 @@ class BentoMintEditor {
         // Active Border
         if (isActive) {
             ctx.save();
-            this.roundRect(ctx, x, y, w, h, borderRadius);
+            this.roundRect(ctx, x, y, w, h, scaledBR);
             ctx.strokeStyle = '#6366f1';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 4 * styleScale;
             ctx.stroke();
             ctx.restore();
         }
@@ -1508,28 +1513,28 @@ class BentoMintEditor {
         if (frameStyle === 'glow' && !isActive) {
             ctx.save();
             ctx.shadowColor = 'rgba(99, 102, 241, 0.5)';
-            ctx.shadowBlur = 40;
-            this.roundRect(ctx, x, y, w, h, borderRadius);
+            ctx.shadowBlur = 40 * styleScale;
+            this.roundRect(ctx, x, y, w, h, scaledBR);
             ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 3 * styleScale;
             ctx.stroke();
             ctx.restore();
         }
 
         // Container Fill (Background for the whole window)
         ctx.save();
-        this.roundRect(ctx, x, y, w, h, borderRadius);
+        this.roundRect(ctx, x, y, w, h, scaledBR);
         ctx.clip();
         ctx.fillStyle = (frameType !== 'none' && frameType.includes('dark')) ? '#1e1e1e' : '#fff';
         ctx.fillRect(x, y, w, h);
         ctx.restore();
 
         // Header
-        const headerH = this.getHeaderHeight();
+        const headerH = this.getHeaderHeight() * styleScale;
         if (headerH > 0) {
             ctx.save();
             // Use full window path for clipping to ensure top corners match perfectly
-            this.roundRect(ctx, x, y, w, h, borderRadius);
+            this.roundRect(ctx, x, y, w, h, scaledBR);
             ctx.clip();
 
             // Draw Header Background
@@ -1538,11 +1543,11 @@ class BentoMintEditor {
 
             // Subtle separator line
             ctx.fillStyle = (frameType.includes('dark')) ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)';
-            ctx.fillRect(x, y + headerH - 1, w, 1);
+            ctx.fillRect(x, y + headerH - (1 * styleScale), w, 1 * styleScale);
 
-            const dotSize = 8 * frameScale;
-            const dotGap = 30 * frameScale;
-            const startX = x + (20 * frameScale);
+            const dotSize = 8 * frameScale * styleScale;
+            const dotGap = 30 * frameScale * styleScale;
+            const startX = x + (20 * frameScale * styleScale);
             const midY = y + headerH / 2;
 
             if (frameType.includes('safari')) {
@@ -1562,7 +1567,7 @@ class BentoMintEditor {
 
         // Content
         ctx.save();
-        this.roundRect(ctx, x, y, w, h, borderRadius);
+        this.roundRect(ctx, x, y, w, h, scaledBR);
         ctx.clip();
         if (h > headerH) {
             ctx.drawImage(
@@ -1573,9 +1578,9 @@ class BentoMintEditor {
         }
 
         if (frameStyle === 'glass') {
-            this.roundRect(ctx, x, y, w, h, borderRadius);
+            this.roundRect(ctx, x, y, w, h, scaledBR);
             ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2 * styleScale;
             ctx.stroke();
             const grad = ctx.createLinearGradient(x, y, x + w, y + h);
             grad.addColorStop(0, 'rgba(255,255,255,0.1)');
@@ -1587,11 +1592,11 @@ class BentoMintEditor {
         // --- Unified Outer Stroke ---
         if (frameType !== 'none' || frameStyle !== 'flat') {
             ctx.save();
-            this.roundRect(ctx, x, y, w, h, borderRadius);
+            this.roundRect(ctx, x, y, w, h, scaledBR);
             ctx.strokeStyle = (frameType.includes('dark') || frameStyle === 'glow')
                 ? 'rgba(255,255,255,0.12)'
                 : 'rgba(0,0,0,0.08)';
-            ctx.lineWidth = 1;
+            ctx.lineWidth = 1 * styleScale;
             ctx.stroke();
             ctx.restore();
         }
@@ -1774,11 +1779,9 @@ class BentoMintEditor {
             const slideOps = [];
 
             // Pre-calculate natural source Y positions for all slots
-            const sourceYMap = [];
-            let tempY = 0;
             for (let i = 0; i < slots.length; i++) {
                 const s = slots[i];
-                const sH = Math.max(1, (s.h - headerH) / exportScale); // logical height
+                const sH = Math.max(1, s.h - headerH);
                 sourceYMap.push(tempY);
                 tempY += (imgW / (s.w / sH));
             }
@@ -1852,7 +1855,7 @@ class BentoMintEditor {
                 const sh = Math.min(op.sh, img.height - sy);
                 if (sw > 0 && sh > 0) {
                     sCtx.drawImage(img, sx, sy, sw, sh, 0, 0, contentW * this.renderScale, contentH * this.renderScale);
-                    this.drawWindow(op.dx, op.dy, op.dw, op.dh, slice, ctx);
+                    this.drawWindow(op.dx, op.dy, op.dw, op.dh, slice, ctx, null, exportScale);
                 }
             }
 
