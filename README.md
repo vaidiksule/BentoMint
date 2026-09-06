@@ -1,5 +1,8 @@
 # PromoShot (BentoMint) Extension
 
+[![AI Searchable — AI crawler access badge for bentomint.dev](https://amisearchable.cc/badge/bentomint.dev)](https://amisearchable.cc/report/bentomint.dev)
+
+
 Run scalable, production-grade promo image generation directly from your browser.
 
 ## 🚀 Getting Started
