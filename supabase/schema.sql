@@ -12,9 +12,8 @@ create policy "Users can view own profile"
   on public.profiles for select 
   using (auth.uid() = id);
 
-create policy "Users can update own profile" 
-  on public.profiles for update 
-  using (auth.uid() = id);
+-- No update policy on purpose: only the payment webhook (service role) may change plan_type.
+revoke insert, update, delete, truncate on public.profiles from anon, authenticated;
 
 -- 3. Trigger to create a profile entry on signup
 create function public.handle_new_user()
@@ -24,7 +23,7 @@ begin
   values (new.id, 'free');
   return new;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = '';
 
 create trigger on_auth_user_created
   after insert on auth.users

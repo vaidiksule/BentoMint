@@ -17,6 +17,27 @@ Made for app founders. Replies, videos and sales are not promised. Free matches 
 - [What small YouTube channels charge for a sponsored video](https://bentomint.dev/guides/youtube-sponsorship-cost-small-channels/): Published 2026 rates for sponsoring small YouTube channels, compared side by side, with a simple way to work out a fair price from recent views.
 - [Tools for finding YouTube creators, compared](https://bentomint.dev/guides/creator-finder-tools-compared/): ChannelCrawler, MeetSponsors, Nakodo, ReachLit, YouTube search and BentoMint compared by price, output and who each one suits. We make one of them.
 
+## By kind of app
+
+- [Find YouTubers to cover your Chrome extension](https://bentomint.dev/for/chrome-extensions/): Who covers Chrome extensions on YouTube, what to search for, a pitch you can copy and recent roundup videos to start from.
+- [Find YouTubers to review your AI tool](https://bentomint.dev/for/ai-tools/): How to get a small AI tool onto YouTube: which channels test tools on real tasks, what to search for, and a pitch that stands out.
+- [Find YouTubers to feature your Mac app](https://bentomint.dev/for/mac-apps/): Channels that feature new and indie Mac apps, search phrases that find them, a short pitch, and recent videos to study first.
+- [Find YouTubers to promote your mobile app](https://bentomint.dev/for/mobile-apps/): How to reach YouTubers who show iPhone and Android apps, which formats fit yours, and a pitch with the details they need to film.
+- [Find YouTubers to cover your SaaS product](https://bentomint.dev/for/saas/): Which small YouTube channels suit software sold by subscription, how to find them by workflow, and an offer that works with a small budget.
+- [Find YouTubers to cover your developer tool](https://bentomint.dev/for/developer-tools/): How to reach YouTubers who show new developer tools and open-source projects, with search phrases, a no-hype pitch and recent videos.
+
+## Blog
+
+- [Launch an app with no audience: a 7-day YouTube plan](https://bentomint.dev/blog/launch-app-with-no-audience/): A day-by-day plan for getting a new app in front of viewers through small YouTube channels, with no followers and little money.
+- [What one YouTube video can do for a small app](https://bentomint.dev/blog/what-one-youtube-video-can-do/): A real example of 3,000 downloads in three days from one video, why it is not typical, and how to work out what a smaller video might bring.
+- [Nine checks before you pay a YouTuber](https://bentomint.dev/blog/check-a-youtube-channel-before-you-pay/): A checklist for app founders: how to spot weak or suspicious channels, what to agree in writing, and how to pay with less risk.
+- [Free access, a flat fee or a share of sales?](https://bentomint.dev/blog/free-access-fee-or-commission/): Three ways to work with a small YouTuber, when each one is fair, and what it costs you if the video does badly.
+- [Startup directory lists disagree. Here’s how to use them](https://bentomint.dev/blog/startup-directory-lists-disagree/): We compared six 2026 startup directory lists. They disagree on basic facts such as whether Indie Hackers passes link value. What to do instead.
+
+## Free tool
+
+- [YouTube sponsorship calculator](https://bentomint.dev/tools/youtube-sponsorship-calculator/): a fair price from recent views
+
 ## Also from BentoMint
 
 - [Screenshot extension for Chrome](https://bentomint.dev/screenshots/): full-page screenshots in framed split layouts, free or $39 once

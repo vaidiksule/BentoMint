@@ -217,3 +217,482 @@ Details come from each company’s own site, checked on December 25, 2026. They 
 
 Choose something else if you need results in the next few minutes, want someone to contact creators for you, or plan to sponsor videos every month.
 
+## Find YouTubers to cover your Chrome extension
+
+Source: https://bentomint.dev/for/chrome-extensions/
+
+Roundup channels are the best start for a Chrome extension. One viewer can install it in seconds, so a ten-second mention can work. Look for “best Chrome extensions for” plus your exact user, not general tech channels.
+
+### Channels that fit
+
+- Role roundups. “Extensions for designers”, “for marketers” or “for students”. Fewer views, but the viewers are your users.
+- Daily-use videos. A creator showing their own browser setup. You need to be useful enough to stay installed.
+- Browser tips channels. Good for wide appeal, but viewers often want free tools only.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- best chrome extensions for [your user]
+- [rival extension] review
+- chrome extensions I use every day
+- [the job it does] chrome extension
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [Top 5 Chrome Extensions Every Digital Marketer Must Have](https://www.youtube.com/watch?v=boxc-O2E4VA), posted August 16, 2026
+- [Top 5 Chrome Extensions for Privacy and Productivity (2026)](https://www.youtube.com/watch?v=Q3KxvILKLQs), posted April 6, 2026
+- [Best Browser Extensions for Productivity in 2026](https://www.youtube.com/watch?v=X46Pfb69Ows), posted March 31, 2026
+- [Best Chrome Extensions for Productivity for 2026](https://www.youtube.com/watch?v=uImGTEyd2Uw), posted December 29, 2025
+
+### What to offer
+
+Free Pro access for the creator, plus a discount code for viewers. Most extensions are cheap, so a flat fee is hard to earn back.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], in your extensions video you showed [rival or similar tool]. I made [extension], which does [one thing it can’t]. It installs in one click and needs no account. Want a Pro code to try it before your next roundup?
+
+### The mistake to avoid
+
+Say which permissions your extension asks for and why. Creators get blamed when an extension they showed looks unsafe.
+
+### Questions
+
+**Does a new extension with few users have a chance?**
+
+Yes, if it does one thing better than what they already showed. Say plainly that it is new. Do not hide your user count if they ask.
+
+**Should I send a store link or a demo?**
+
+Both. Send the Chrome Web Store link and a silent demo of under a minute, so they can judge it without installing.
+
+## Find YouTubers to review your AI tool
+
+Source: https://bentomint.dev/for/ai-tools/
+
+Creators who cover AI tools hear from many founders. Skip channels that read out feature lists. Look for ones that test tools on a real task, and offer a task where your tool beats ChatGPT.
+
+### Channels that fit
+
+- Task testers. Videos titled “I tested” or “ranked”. They compare tools on the same job, which is fair to small products.
+- One-trade channels. Accountants, estate agents or teachers showing AI for their own work. Less crowded than AI news.
+- Workflow builders. They connect several tools, so yours only has to win one step.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- I tested AI tools for [your user]
+- best AI tools for [trade]
+- [rival] vs
+- [task] with AI tutorial
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [7 Free AI Tools Every Small Business Should Use in 2026](https://www.youtube.com/watch?v=JBFRcVO-dxY), posted November 29, 2026
+- [7 AI Tools for Small Business in 2026: Tested & Ranked](https://www.youtube.com/watch?v=uTjf6hUU6u4), posted October 8, 2026
+- [I Tested 10 AI Tools for Work: Only 5 Are Worth Using](https://www.youtube.com/watch?v=6cvcpgcpDdk), posted September 5, 2026
+- [I Tested 25 AI Tools: These 7 Are Actually Worth Using in 2026](https://www.youtube.com/watch?v=NEUfqmb1cSk), posted August 31, 2026
+- [3 AI Tools Worth Paying For in 2026 (and What to Skip)](https://www.youtube.com/watch?v=V8SqrilyL_A), posted August 21, 2026
+
+### What to offer
+
+Enough free credits to finish a whole video, with no card needed. Running out halfway through is an easy way to lose the slot.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], in [video] you tested [tools] on [task]. [App] does only that task. On [example input] it gave [honest result]. I can send the same input so you can repeat it. Would you put it up against the others?
+
+### The mistake to avoid
+
+Test your claim before you send it. If the creator repeats your example and gets a worse result, that becomes the video.
+
+### Questions
+
+**How do I stand out from other AI tools?**
+
+Name one task and show a before and after. “AI assistant for everything” gives a creator nothing to film.
+
+**Is it a problem if my tool uses another company’s model?**
+
+Not by itself. Say what you add on top, because viewers will ask in the comments.
+
+## Find YouTubers to feature your Mac app
+
+Source: https://bentomint.dev/for/mac-apps/
+
+Mac app roundups are friendly to indie developers. Some creators look for apps on GitHub and Reddit themselves. Send a good-looking app that solves one annoyance, with a free licence and a clear price.
+
+### Channels that fit
+
+- Monthly and yearly roundups. They need new apps on a schedule, so timing matters. Write a few weeks before the month or year ends.
+- Open-source finders. Best for free apps with public code.
+- Setup and desk channels. They show menu bar tools and utilities as part of a daily routine.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- best new mac apps [month]
+- mac apps you’re not using
+- open source mac apps
+- [rival app] alternative mac
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [Ten Best New Apps of 2026: The Mostly Mac List](https://www.youtube.com/watch?v=1qpdgUdP2Mc), posted December 20, 2026
+- [The Best Mac Apps You’re Not Using Yet](https://www.youtube.com/watch?v=L5vO7ErJNG0), posted December 13, 2026
+- [15 Viral Mac Apps: Keep or Delete? (macOS 27)](https://www.youtube.com/watch?v=PADDYR5zG4M), posted November 9, 2026
+- [Best Free Open Source Mac Apps in 2026](https://www.youtube.com/watch?v=m6u4Dt0yfQ8), posted September 8, 2026
+- [10 Free Mac Apps You’ll Actually Use](https://www.youtube.com/watch?v=c6FS8s4qYec), posted August 31, 2026
+
+### What to offer
+
+A lifetime licence, plus a few extra ones to give away to viewers.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], I watched your [month] Mac apps video. I make [app], a small Mac app that [one job]. It costs [price], once. Here’s a licence and a 30-second clip. Would it suit your next list?
+
+### The mistake to avoid
+
+Read the description first. Some lists say they take no sponsors. For those, send the app and never mention money.
+
+### Questions
+
+**Do I need to be on the Mac App Store?**
+
+No. Say how people install it, and whether it is signed and notarized by Apple, so viewers do not meet a warning screen.
+
+**Can a paid app get into a “free apps” video?**
+
+Only if it has a free version that works by itself. Otherwise, look for “best Mac apps” lists that show prices.
+
+## Find YouTubers to promote your mobile app
+
+Source: https://bentomint.dev/for/mobile-apps/
+
+Android has many monthly “hidden gem” roundups, and most want apps few people know. For iPhone, search by the job your app does. Send a promo code and a screen recording, because filming a phone takes effort.
+
+### Channels that fit
+
+- Hidden gem roundups. Made for unknown apps. Viewers expect to try several.
+- Open-source Android channels. Strong fit if your code is public.
+- Hobby and habit channels. Running, study or budgeting creators whose viewers have the problem your app solves.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- hidden gem android apps [month]
+- apps you need to try [year]
+- [habit or hobby] app review
+- best app for [job] iphone
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [Stop Using Boring Apps: 8 Hidden Android Gems (December 2026)](https://www.youtube.com/watch?v=wb4UvpZQTRw), posted December 6, 2026
+- [20 Open-Source Android Apps You NEED to Try in 2026](https://www.youtube.com/watch?v=b4K6i3ie6zc), posted November 15, 2026
+- [7 OPEN-SOURCE Android Apps You NEED to Try in 2026](https://www.youtube.com/watch?v=bDY_dVNx5dI), posted November 4, 2026
+- [7 Useful Android APPS You NEED to Try in 2026](https://www.youtube.com/watch?v=nAwUJp6NbaE), posted September 18, 2026
+
+### What to offer
+
+Promo codes for the creator and some for viewers. If you charge a subscription, give a full year.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], your [month] apps video had several apps I’d never seen. I make [app], which [one job]. It’s on [stores], with [ads or no ads]. I can send a promo code and clean screen recordings to use. Is it right for your next list?
+
+### The mistake to avoid
+
+Many “best apps” searches return games. Check that the channel shows apps like yours before you write.
+
+### Questions
+
+**Can one video really move downloads?**
+
+It can. The maker of Taskito, a to-do app, [wrote that one video brought 3,000 downloads in three days](https://taskito.io/dev/growing-your-app-as-an-indie-developer/). That was a well-known creator, so treat it as a good result, not a normal one.
+
+**Should I pick channels in other languages?**
+
+Yes, if your app is translated. There is often less competition for the creator’s attention.
+
+## Find YouTubers to cover your SaaS product
+
+Source: https://bentomint.dev/for/saas/
+
+For SaaS, small channels that teach a job usually fit better than big business channels. Find the person who shows how to do the work your product speeds up, and offer to be the tool in their next tutorial.
+
+### Channels that fit
+
+- “My stack” videos. Founders and freelancers listing what they pay for. Being on the list is a recommendation.
+- Tutorial channels. They teach one workflow, such as invoicing or cold email. Your product becomes a step.
+- Comparison channels. “X vs Y” videos reach people who are ready to choose.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- how I run my [type of business] tools
+- [rival] alternatives
+- [rival] vs [rival]
+- how to [workflow] step by step
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [The AI Stack I’d Use to Run a One-Person SaaS in 2026](https://www.youtube.com/watch?v=v-AkmjJNxZo), posted August 3, 2026
+- [The Startup Finance Tools I Use as a Founder (2026)](https://www.youtube.com/watch?v=kTMQJDHpV_k), posted January 14, 2026
+
+### What to offer
+
+A long free account plus a share of sales. Subscriptions bring in money each month, so you can afford to share more than a one-time product can.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], in [video] you did [workflow] with [tools]. [Product] replaces the part where you [annoying step]. I can set up a free account with your example already loaded. Would you try it in your next tutorial? I also pay [percent]% for a year on sales from your link.
+
+### The mistake to avoid
+
+Give each creator their own link. Without it, you cannot tell which video brought the sign-ups that turn into customers weeks later.
+
+### Questions
+
+**How many views do I need?**
+
+Work backwards from a sale. If a customer is worth $200 to you, a video with 800 of the right viewers can pay off. Our [calculator](https://bentomint.dev/tools/youtube-sponsorship-calculator/) does the sums.
+
+**Is YouTube better than LinkedIn for SaaS?**
+
+They do different jobs. A YouTube tutorial can keep bringing people from search for a long time, while a post fades quickly.
+
+## Find YouTubers to cover your developer tool
+
+Source: https://bentomint.dev/for/developer-tools/
+
+Developers distrust ads, so lead with something they can run. Look for creators who show new repositories each week. Send the install command, an honest limit and a link to the code or docs.
+
+### Channels that fit
+
+- New tool roundups. Weekly or monthly lists of tools and repositories. They need a steady supply.
+- Stack and setup videos. Editor, terminal and command-line setups. Good for small utilities.
+- Build-along channels. They make a project from start to finish, so your tool gets real use on screen.
+
+### What to type into YouTube
+
+Replace the words in brackets, then filter by upload date.
+
+- new developer tools this week
+- github repos you should know
+- [editor] extensions [year]
+- build [project] with [your stack]
+
+### Recent videos to start from
+
+We found these with a web search on December 25, 2026. We have not checked their views, and they have no link to BentoMint. Look at each channel’s latest videos before you write.
+
+- [Top 10 Developer Productivity Tools Every Coder Needs (2026)](https://www.youtube.com/watch?v=a6s373hfAQA), posted October 27, 2026
+- [Top 4 Developer Tools You’ve Never Heard Of (But Should Be Using)](https://www.youtube.com/watch?v=w2BjCx4NMK0), posted October 26, 2026
+- [These 8 GitHub Tools Will Change How You Code in 2026](https://www.youtube.com/watch?v=Ob9KYL6g6t4), posted October 2, 2026
+- [5 New Developer Tools Worth Trying This Week](https://www.youtube.com/watch?v=KlAE3S9Fe0I), posted September 14, 2026
+- [Best VS Code Extensions for Developers in 2026](https://www.youtube.com/watch?v=h8ku5eWMJHA), posted April 5, 2026
+
+### What to offer
+
+Usually nothing but access and quick answers. If the tool is free, offer to fix any problem they hit while filming.
+
+### A pitch to copy
+
+Template:
+
+Hi [name], you covered [tool] in [video]. I built [tool], which [does one thing]. Install: [one command]. It’s [licence], and it doesn’t do [honest limit] yet. If you try it and something breaks, tell me and I’ll fix it.
+
+### The mistake to avoid
+
+Try your install command on a clean machine first. A failed install on camera is hard to come back from.
+
+### Questions
+
+**Does my tool have to be open source?**
+
+No, but say so early if it is not. Closed tools do better with a generous free version.
+
+**Do stars on GitHub matter?**
+
+They help a creator trust it. A clear README with a short demo matters more when you are new.
+
+## Launch an app with no audience: a 7-day YouTube plan
+
+Source: https://bentomint.dev/blog/launch-app-with-no-audience/
+
+You do not need followers to launch. You need a few people who already have the right viewers. This plan takes about an hour a day and costs nothing until you choose to pay a creator.
+
+### Day 1: Write one sentence
+
+Finish this: “[App] helps [person] do [job] without [annoyance].” If you need the word “and”, you have two products. Use this sentence in every pitch.
+
+### Day 2: Find 30 channels
+
+Search for your closest rival, then for the job your app does. Save every channel with a matching video. Do not judge them yet.
+
+### Day 3: Cut the list to 10
+
+Remove channels that have not posted this month, and ones whose recent videos have almost no views. In [our own test](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/), four of seven channels failed here.
+
+### Day 4: Make a one-minute demo
+
+Record your screen. Show the problem, then the app fixing it. No music, no logo intro. Creators use it to decide, and some will use the footage.
+
+### Day 5: Send five pitches
+
+Write each one yourself and name the video that made you write. [These templates](https://bentomint.dev/guides/youtube-creator-outreach-templates/) will save time. Sending five first lets you fix a weak pitch before you use up the whole list.
+
+### Day 6: Get ready for visitors
+
+Give each creator their own link. Check that your page explains the app on a phone within a few seconds. Set up a discount code if you promised one.
+
+### Day 7: Send the other five
+
+Change whatever people misunderstood. If nobody has replied yet, shorten the email. Follow up once, about a week after each pitch, then leave it.
+
+### What to expect
+
+Some creators will never reply, and some will ask for money. One yes from the right channel is a good first week. If you get none from ten careful pitches, change the pitch or the type of channel before you send more.
+
+## What one YouTube video can do for a small app
+
+Source: https://bentomint.dev/blog/what-one-youtube-video-can-do/
+
+One video can matter a lot, but the famous stories are the best cases. Here is a real one, what makes it unusual, and a way to estimate what a smaller channel could bring you.
+
+### The good story
+
+The maker of Taskito, a to-do app, shared what happened when a well-known Spanish YouTuber covered it. The app got [3,000 downloads in three days](https://taskito.io/dev/growing-your-app-as-an-indie-developer/), and he says many of those people became paying customers. Articles in Spanish blogs followed.
+
+He also says he did not arrange it. That is common in these stories: the app was good enough to be found.
+
+### The other side
+
+Game developer Richard Fu tried inviting YouTubers himself. He found it [not very efficient, because most wanted payment](https://www.richardfu.net/how-to-acquire-users-with-0-budget-for-indie-developers/). Both posts are several years old, and prices and habits have changed since.
+
+### Estimate your own result
+
+Use numbers you can defend, and start low. For a small channel you might try:
+
+- 2,000 people watch
+- 1 in 100 clicks your link, so 20 visitors
+- 1 in 10 visitors signs up, so 2 new users
+These rates are examples, not averages. A tutorial that uses your app all the way through can do far better than a ten-second mention. Put your own figures into [the calculator](https://bentomint.dev/tools/youtube-sponsorship-calculator/).
+
+### What this means for a new app
+
+Two users from one video sounds poor. Ten small videos bring more than that, because each one can also show up in search for months, and you learn which kind of viewer actually buys. That is why we suggest several small channels before one expensive one.
+
+## Nine checks before you pay a YouTuber
+
+Source: https://bentomint.dev/blog/check-a-youtube-channel-before-you-pay/
+
+Never pay from a subscriber count. Check recent views, comments and past sponsors first, then agree on the video, the date and the link in writing. These nine checks take about ten minutes.
+
+### Before you talk money
+
+- Recent views are steady. Look at the last ten videos. One hit and nine quiet videos means the hit is not what you are buying.
+- Views fit the comments. Tens of thousands of views with no comments, or only “nice video”, deserves a question.
+- Comments are about the topic. People asking how to do something are the viewers you want.
+- Past sponsors came back. The same sponsor in several videos suggests it worked for them.
+- Not every video is an ad. Viewers stop listening when each week brings a new “favourite” app.
+- Viewers live where you sell. Ask for a screenshot of the top countries from YouTube Studio.
+
+### Before you send money
+
+- Agree on the shape. A full video, a segment or a mention? Roughly how long, and how early in the video?
+- Agree on the link and the date. Your link belongs in the first lines of the description. Set a publish date and what happens if it slips.
+- Agree on honesty. They say it is sponsored, and they are free to mention what they do not like. In the US, [the FTC expects clear disclosure](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking).
+
+### Pay with less risk
+
+For a first deal, offer half when you agree and half when the video is live. Start with one video, not a package. If the creator asks for everything upfront and you have never worked together, keep the amount to what you can afford to lose.
+
+For a sense of price, see [what small channels charge](https://bentomint.dev/guides/youtube-sponsorship-cost-small-channels/).
+
+## Free access, a flat fee or a share of sales?
+
+Source: https://bentomint.dev/blog/free-access-fee-or-commission/
+
+Offer free access when the creator already enjoys testing tools. Pay a flat fee when the match is strong and they run sponsors. Offer a share of sales on top, not instead, unless both of you accept the risk.
+
+| Offer | You risk | They risk | Use it when |
+|---|---|---|---|
+| Free access | Almost nothing | Their time | They make tool roundups and your app is easy to try |
+| Flat fee | The whole fee | Little | Recent views are steady and viewers match your buyers |
+| Share of sales | Little | Earning nothing | Your price is high enough to make each sale worth it |
+| Small fee plus a share | Part of the fee | Part of their income | You both want it to work and neither is sure |
+
+### Do the sums on a share first
+
+Say your app costs $9 and you offer 30%. The creator earns $2.70 a sale, so 10 sales make $27. That is not worth a day of filming. At $99, the same 10 sales make $297, and the offer is worth reading.
+
+If your price is low, offer free access or a small fee and be open about why.
+
+### What free access should include
+
+Everything, for long enough to matter. A 14-day trial is not a gift. Give a full year or a lifetime account, with no card, and answer their questions the same day.
+
+### What not to offer
+
+Do not offer “exposure”, and do not ask for approval over their opinion. You can ask them to fix a factual mistake. You cannot ask them to like it.
+
+## Startup directory lists disagree. Here’s how to use them
+
+Source: https://bentomint.dev/blog/startup-directory-lists-disagree/
+
+Lists of startup directories promise strong links, but they often contradict each other. Pick ten sites your buyers really visit, write each listing by hand, and check the link yourself.
+
+### One site, conflicting answers
+
+We compared how six 2026 lists describe Indie Hackers. DR means Domain Rating, a score from the SEO tool Ahrefs. A “nofollow” link asks search engines not to count it.
+
+| List | DR shown | Link type shown |
+|---|---|---|
+| [directree](https://www.directree.io/blog/where-to-submit-saas-2026) | 81 | Mixed, mostly dofollow |
+| [Needle](https://useneedle.net/blog/best-startup-launch-directories-saas-ranked) | 81 | Dofollow |
+| [PostYourStartup](https://postyourstartup.com/directories) | 81 | Nofollow |
+| [backlinks.fyi](https://backlinks.fyi/directories/free) | 82 | Nofollow |
+| [BacklinkBot](https://backlinkbot.ai/blog/startup-directories) | 79 | Nofollow |
+| [StartupDirectorySubmit](https://www.startupdirectorysubmit.com/guides/free-startup-directories) | 64 | Nofollow |
+
+Checked on December 25, 2026. Sites change their links, so some of these may simply be out of date. That is the point: do not plan around them.
+
+### What to do instead
+
+- Choose for people first. Would your buyer browse this site? If not, skip it, whatever its score.
+- Write each listing yourself. Pasting the same text into 200 sites gives you 200 pages nobody reads.
+- Space them out. Launch sites need you there to answer questions on the day.
+- Check the link. Open your live listing, view the page source and look for “nofollow” next to your address.
+- Be wary of paid bundles. Google treats [links made mainly to change rankings as spam](https://developers.google.com/search/docs/essentials/spam-policies).
+
+### A better use of the same hour
+
+One useful video, article or free tool that others want to mention can bring visitors as well as a link. Ask a [small creator who already covers apps like yours](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/) before you fill in your fortieth form.
+

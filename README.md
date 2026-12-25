@@ -1,4 +1,16 @@
-# PromoShot (BentoMint) Extension
+# BentoMint
+
+**[bentomint.dev](https://bentomint.dev/)** finds small YouTube creators who already cover apps like yours, checks that their channels are active, and writes a pitch for each one. Your first 3 matches are free.
+
+- [How to find small YouTubers to promote your app](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/)
+- [YouTube sponsorship calculator](https://bentomint.dev/tools/youtube-sponsorship-calculator/), free
+- [Blog](https://bentomint.dev/blog/)
+
+This repository holds the website (built with `python3 tools/build_site.py`) and the [BentoMint screenshot extension for Chrome](https://bentomint.dev/screenshots/), described below.
+
+---
+
+## BentoMint screenshot extension
 
 Run scalable, production-grade promo image generation directly from your browser.
 

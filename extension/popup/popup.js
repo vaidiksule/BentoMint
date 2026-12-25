@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (authBtn) {
             authBtn.addEventListener('click', () => {
                 console.log("Redirecting to login...");
-                chrome.tabs.create({ url: 'https://bentomint.dev' });
+                chrome.tabs.create({ url: 'https://bentomint.dev/screenshots/' });
             });
         }
 

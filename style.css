@@ -738,3 +738,7 @@ footer p {
         transform: none;
     }
 }
+/* Keep the menu from touching the sign-in button on medium screens */
+@media (min-width: 769px) and (max-width: 1250px) {
+    .navbar { width: 100%; }
+}

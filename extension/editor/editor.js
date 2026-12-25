@@ -311,7 +311,7 @@ class BentoMintEditor {
         const closeModal = document.getElementById('closeModal');
         const upgradeSubmitBtn = document.getElementById('upgradeSubmitBtn');
 
-        if (upgradeLink) upgradeLink.onclick = () => chrome.tabs.create({ url: 'https://bentomint.dev/#pricing' });
+        if (upgradeLink) upgradeLink.onclick = () => chrome.tabs.create({ url: 'https://bentomint.dev/screenshots/#pricing' });
         if (closeModal) closeModal.onclick = () => upgradeModal.classList.remove('active');
         if (upgradeModal) {
             upgradeModal.addEventListener('click', (e) => {
@@ -323,7 +323,7 @@ class BentoMintEditor {
         if (upgradeSubmitBtn) {
             upgradeSubmitBtn.addEventListener('click', () => {
                 console.log("Redirecting to pricing...");
-                chrome.tabs.create({ url: 'https://bentomint.dev/#pricing' });
+                chrome.tabs.create({ url: 'https://bentomint.dev/screenshots/#pricing' });
             });
         }
 
