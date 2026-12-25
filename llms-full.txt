@@ -1,0 +1,219 @@
+# BentoMint: full text
+
+> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $49, paid once, with no subscription or account.
+
+Updated December 25, 2026. Source: https://bentomint.dev/
+
+## Price
+
+- 3 matches: free
+- 25 matches: $49, paid once. Each has the channel link, the video that shows the match, when they last posted and a written pitch.
+
+## Questions
+
+### What does BentoMint do?
+
+BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. You paste your app link and get 3 matches free. A list of 25 costs $49, paid once.
+
+### Why small creators?
+
+They cover narrow topics, so more of their viewers may care about an app like yours. They are also easier to reach than big channels.
+
+### What do you check?
+
+When the channel last posted, how many people watch its recent videos, and which video shows that it covers apps like yours. Channels that fail do not go on your list.
+
+### Do you contact the creators for me?
+
+No. You send the pitches from your own email or account, as they are or edited.
+
+### Will they say yes?
+
+Some will not reply, and some will ask for a fee. We cannot promise replies, videos or sales. That is why you see 3 matches before you pay anything.
+
+### How is this different from a creator database?
+
+A database gives you search filters and usually a monthly bill. BentoMint gives you a finished list for one app, for one payment, with no account to manage. If you run campaigns every month, a database may suit you better.
+
+### How long does it take?
+
+We email your 3 free matches within 2 working days.
+
+### Where did the BentoMint screenshot extension go?
+
+It is still here. The Chrome extension, its sign-in and its pricing are at bentomint.dev/screenshots.
+
+## How to find small YouTubers to promote your app
+
+Source: https://bentomint.dev/guides/find-youtubers-to-promote-your-app/
+
+Search YouTube for your closest rival’s name and for the job your app does. Open each channel, sort by latest, and keep only channels that posted this month, still get views, and have shown a tool like yours. Then write to them about that exact video.
+
+### 1. Search for the job, not for “app reviewers”
+
+General review channels cover everything, so few of their viewers need your app. Search for these instead:
+
+- Your closest rival’s name, plus “review” or “tutorial”
+- The job your app does, such as “website screenshot mockup”
+- “Best tools for” plus your customer, such as “best Chrome extensions for web designers”
+Use the upload date filter to see this year’s videos first.
+
+### 2. Check when they last posted
+
+Open the channel, go to Videos and look at Latest. A great video from three years ago tells you nothing about today. If there is nothing from the last month or two, move on.
+
+### 3. Look at recent views, not subscribers
+
+Read the view counts on the last ten videos. A channel with 2,000 subscribers and 800 views a video beats one with 20,000 subscribers and 100 views. Ignore one viral hit.
+
+### 4. Find proof that they show tools
+
+Look for a video about a product like yours. A link or discount code in the description suggests they may accept deals.
+
+### 5. Write to them about one video
+
+Name the video. Say what your app does in one line. Ask one question. Our [pitch templates](https://bentomint.dev/guides/youtube-creator-outreach-templates/) are free to copy.
+
+### A real example: seven channels, three worth an email
+
+We did this for our own screenshot extension on December 25, 2026. All seven channels had made a video about a similar tool or about Chrome extensions. Only three passed.
+
+| Subscribers | Last video | Views on recent videos | Result |
+|---|---|---|---|
+| 186,000 | 1 day ago | 7,800 and 14,000 | Kept |
+| 32,300 | 1 day ago | About 400 to 20,000 | Kept |
+| 8,980 | 3 days ago | 84 and 155 | Kept, for a very close topic match |
+| 16,900 | Over a year ago | Not checked | Dropped |
+| 1,880 | Over a year ago | Not checked | Dropped |
+| 1,690 | Same day | 2 to 38 | Dropped |
+| 177 | Same day | 0 to 40 | Dropped |
+
+Seven channels is a small test, so do not treat it as an average. It does show why a quick search is not enough: one of the dropped channels had almost 17,000 subscribers.
+
+## YouTube creator outreach templates for app founders
+
+Source: https://bentomint.dev/guides/youtube-creator-outreach-templates/
+
+A good pitch names one of the creator’s videos, says what your app does in one line, and asks one question. Keep it under 100 words. Send it from your own address, one creator at a time.
+
+### 1. First email, free access
+
+Use this for channels that show tools but rarely run ads.
+
+Template:
+
+Subject: your video on [topic]
+
+Hi [name], your video on [exact video] is close to what I make. I built [app], which [one line on what it does].
+
+Would you try it on [something they do in their videos]? I can give you full access for free. If it doesn’t earn a place in your workflow, tell me why.
+
+### 2. Asking for a paid video
+
+Use this when you see sponsor links or discount codes in their descriptions.
+
+Template:
+
+Subject: sponsoring a video on [app]
+
+Hi [name], I saw you covered [similar tool] in [video]. I make [app], which [one line].
+
+Do you take sponsors at our size, and what do you charge for a short segment? I can send a one-minute demo first, so you can say no quickly.
+
+### 3. A spot in a roundup
+
+Use this for “best tools” channels.
+
+Template:
+
+Subject: for your next tools video
+
+Hi [name], you’ve made [number] videos on [topic]. [App] does one thing they don’t: [difference].
+
+Could it fit your next roundup? I can send access and three screenshots you’re free to use.
+
+### 4. A share of sales
+
+Use this when you cannot pay upfront. Be honest about your size.
+
+Template:
+
+Subject: [percent]% on every sale from your viewers
+
+Hi [name], [app] is new, so I can’t match a big sponsor. I can give you [percent]% of every sale from your link, and your viewers get [discount].
+
+Is that something you’d consider, or do you only work for a flat fee?
+
+### 5. One follow-up
+
+Send it once, about a week later. Then stop.
+
+Template:
+
+Hi [name], one last note about [app]. If it isn’t right for your channel, no reply needed. If it is, I’ll set up your access today.
+
+### Ask them to disclose it
+
+If you give a creator money or free access, their viewers need to know. The US Federal Trade Commission says a [company that sends influencers a free product should ask them to disclose it clearly](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking). Rules differ by country, so check yours. Put it in your first agreement.
+
+## What small YouTube channels charge for a sponsored video
+
+Source: https://bentomint.dev/guides/youtube-sponsorship-cost-small-channels/
+
+Published 2026 guides put most channels under 10,000 subscribers at about $50 to $500 for a sponsored segment, and channels from 10,000 to 100,000 at about $200 to $5,000. One agency quotes much higher minimums. Views matter more than subscribers.
+
+### Published rates compared
+
+| Source | Smaller channels | Mid-size channels |
+|---|---|---|
+| [Sponsorships.ai](https://sponsorships.ai/blog/how-much-do-youtube-sponsorships-pay) | $50 to $500 (1,000 to 10,000 subscribers) | $200 to $5,000 (10,000 to 100,000) |
+| [GetSponsored](https://getsponsored.io/blog/youtube-sponsorship-small-channels) | $50 to $500 (1,000 to 10,000 subscribers) | $500 to $3,000 (10,000 to 50,000) |
+| [Adopter Media](https://adopter.media/youtube-sponsorship-guide/), an agency | $1,000 to $1,500 minimum (5,000 to 15,000 views a video) | $1,000 to $2,500 (15,000 to 50,000 views a video) |
+
+These are the publishers’ own estimates, checked on December 25, 2026. They do not agree, and real quotes vary by topic, so treat them as a starting point.
+
+### Work out a fair price from views
+
+One 2026 round-up of rate guides puts prices at about [$10 to $50 per 1,000 views](https://tubemind.io/blog/how-much-do-youtubers-get-paid-for-sponsorships), with finance and software brands often paying more.
+
+- Write down the views on the creator’s last ten videos.
+- Take the middle number, not the average, so one hit does not mislead you.
+- Divide by 1,000 and multiply by a rate you can accept.
+For example, a channel with a middle number of 4,000 views at $30 per 1,000 comes to $120.
+
+### Start with free access
+
+Some deals with very small channels are product only. Offer access first and ask what they charge. Pay when the match is strong.
+
+### Check that it could pay for itself
+
+Say a video costs $200 and your app earns $40 a sale. You need five sales to break even. If 4,000 people watch and 1 in 100 click, that is 40 visitors, and 5 of those 40 would have to buy. Run your own numbers before you agree.
+
+## Tools for finding YouTube creators, compared
+
+Source: https://bentomint.dev/guides/creator-finder-tools-compared/
+
+For one launch, start with YouTube search or a free trial. For campaigns every month, a tool such as ChannelCrawler or MeetSponsors makes more sense. BentoMint suits founders who want one finished list and no subscription. We make BentoMint, so weigh this page accordingly.
+
+| Option | Price | What you get | Best for |
+|---|---|---|---|
+| YouTube search | Free | Every channel, little filtering. You do [the checks](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/). | Time but no budget |
+| [MeetSponsors](https://meetsponsors.com/small-player) | 3 matches free, then $31 a month | Matches from your link in minutes, estimated prices and a written email. Needs a Google sign-in. | New matches every week, fast |
+| [ChannelCrawler](https://channelcrawler.com/) | From $99 a month, or $59 a month paid yearly | Searchable database with creator emails and exports | Teams running many campaigns |
+| [Nakodo](https://nakodo.app/for/saas) | Free plan, paid plans above it | Finds creators, emails them and follows up for you | Handing over the outreach |
+| [ReachLit](https://www.reachlit.com/blog/find-youtube-creators-without-influencer-database) | Free trial, see its site for plans | Finds and scores creators, then sends campaigns from your Gmail | Regular outreach from your own inbox |
+| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $49 once | A checked list for one app with a pitch for each creator, sent by email. Not instant: the free matches take up to 2 working days. | One launch, one payment |
+
+Details come from each company’s own site, checked on December 25, 2026. They change, so confirm before you buy.
+
+### What to ask before you pay for any of them
+
+- Does it show when each channel last posted?
+- Does it show recent views, or only subscribers?
+- Does it name the video that proves the match?
+- Can you stop paying as soon as you have your list?
+
+### When BentoMint is the wrong choice
+
+Choose something else if you need results in the next few minutes, want someone to contact creators for you, or plan to sponsor videos every month.
+

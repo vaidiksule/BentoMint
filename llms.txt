@@ -1,30 +1,26 @@
-# bentomint.dev
+# BentoMint
 
-> Three separate products by Vaidik Sule: Smallshout, which finds small YouTube creators for apps, TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $49, paid once, with no subscription or account.
 
-## Smallshout
+Made for app founders. Replies, videos and sales are not promised. Free matches are emailed within 2 working days. BentoMint does not contact creators for the customer.
 
-- [Smallshout](https://bentomint.dev/creators/): paste an app link and get small YouTube creators who already cover similar apps, with a pitch written for each. 3 matches are free. 25 cost $49, paid once. Replies, videos and sales are not promised.
+## Main pages
 
-## TruckAuditCheck
+- [Get 3 free matches](https://bentomint.dev/): what it does, a real sample, price and questions
+- [Terms](https://bentomint.dev/terms/)
+- [Privacy policy](https://bentomint.dev/privacy/)
 
-Free, no sign-up, for US interstate freight carriers with 1 to 3 trucks. Not affiliated with FMCSA. Not legal advice.
+## Guides
 
-- [Free audit check](https://bentomint.dev/truck-audit/): short questions, then a to-do list with links to federal rules
-- [Safety audit checklist](https://bentomint.dev/truck-audit/checklist/): Every paper to gather, with the rule behind it.
-- [The 16 automatic failures](https://bentomint.dev/truck-audit/automatic-failures/): What fails an audit on the spot, in plain words.
-- [What happens if you fail](https://bentomint.dev/truck-audit/failed-audit/): Your deadline, and how a corrective action plan works.
-- [Drug testing for owner-operators](https://bentomint.dev/truck-audit/owner-operator-drug-testing/): Why one driver needs a consortium, and what to keep.
-- [Driver qualification file](https://bentomint.dev/truck-audit/driver-qualification-file/): What goes in the folder, even when the driver is you.
-- [About and sources](https://bentomint.dev/truck-audit/about/)
+- [How to find small YouTubers to promote your app](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/): A free method for finding small YouTube creators who already cover apps like yours, with the checks that remove dead channels and a real seven-channel example.
+- [YouTube creator outreach templates for app founders](https://bentomint.dev/guides/youtube-creator-outreach-templates/): Five short pitch templates for asking YouTube creators to cover your app: first email, paid video, roundup spot, share of sales and follow-up.
+- [What small YouTube channels charge for a sponsored video](https://bentomint.dev/guides/youtube-sponsorship-cost-small-channels/): Published 2026 rates for sponsoring small YouTube channels, compared side by side, with a simple way to work out a fair price from recent views.
+- [Tools for finding YouTube creators, compared](https://bentomint.dev/guides/creator-finder-tools-compared/): ChannelCrawler, MeetSponsors, Nakodo, ReachLit, YouTube search and BentoMint compared by price, output and who each one suits. We make one of them.
 
-Key facts, checked December 25, 2026:
+## Also from BentoMint
 
-- Freight carriers are audited within 12 months of starting operations (FMCSA).
-- 16 violations cause automatic failure (49 CFR 385.321). For 14, one occurrence is enough. For hours records and annual inspections the threshold is 51% of records checked.
-- After a failed audit, most freight carriers have 60 days to correct the problems. Passenger and placarded hazmat carriers have 45.
-- An owner-operator who needs a CDL and is not leased to another carrier must join a consortium for random testing.
+- [Screenshot extension for Chrome](https://bentomint.dev/screenshots/): full-page screenshots in framed split layouts, free or $39 once
 
-## BentoMint
+## Full text
 
-- [BentoMint](https://bentomint.dev/): screenshot extension for Chrome
+- [llms-full.txt](https://bentomint.dev/llms-full.txt)
