@@ -1,6 +1,6 @@
 # BentoMint
 
-> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $49, paid once, with no subscription or account.
+> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $9, paid once, with no subscription or account.
 
 Made for app founders. Replies, videos and sales are not promised. Free matches are emailed within 2 working days. BentoMint does not contact creators for the customer.
 

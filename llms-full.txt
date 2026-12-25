@@ -1,19 +1,19 @@
 # BentoMint: full text
 
-> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $49, paid once, with no subscription or account.
+> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $9, paid once, with no subscription or account.
 
 Updated December 25, 2026. Source: https://bentomint.dev/
 
 ## Price
 
 - 3 matches: free
-- 25 matches: $49, paid once. Each has the channel link, the video that shows the match, when they last posted and a written pitch.
+- 25 matches: $9, paid once. Each has the channel link, the video that shows the match, when they last posted and a written pitch.
 
 ## Questions
 
 ### What does BentoMint do?
 
-BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. You paste your app link and get 3 matches free. A list of 25 costs $49, paid once.
+BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. You paste your app link and get 3 matches free. A list of 25 costs $9, paid once.
 
 ### Why small creators?
 
@@ -202,7 +202,7 @@ For one launch, start with YouTube search or a free trial. For campaigns every m
 | [ChannelCrawler](https://channelcrawler.com/) | From $99 a month, or $59 a month paid yearly | Searchable database with creator emails and exports | Teams running many campaigns |
 | [Nakodo](https://nakodo.app/for/saas) | Free plan, paid plans above it | Finds creators, emails them and follows up for you | Handing over the outreach |
 | [ReachLit](https://www.reachlit.com/blog/find-youtube-creators-without-influencer-database) | Free trial, see its site for plans | Finds and scores creators, then sends campaigns from your Gmail | Regular outreach from your own inbox |
-| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $49 once | A checked list for one app with a pitch for each creator, sent by email. Not instant: the free matches take up to 2 working days. | One launch, one payment |
+| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $9 once | A checked list for one app with a pitch for each creator, sent by email. Not instant: the free matches take up to 2 working days. | One launch, one payment |
 
 Details come from each company’s own site, checked on December 25, 2026. They change, so confirm before you buy.
 
