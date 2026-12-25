@@ -1,0 +1,26 @@
+# bentomint.dev
+
+> Two separate products by Vaidik Sule: TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+
+## TruckAuditCheck
+
+Free, no sign-up, for US interstate freight carriers with 1 to 3 trucks. Not affiliated with FMCSA. Not legal advice.
+
+- [Free audit check](https://bentomint.dev/truck-audit/): short questions, then a to-do list with links to federal rules
+- [Safety audit checklist](https://bentomint.dev/truck-audit/checklist/): Every paper to gather, with the rule behind it.
+- [The 16 automatic failures](https://bentomint.dev/truck-audit/automatic-failures/): What fails an audit on the spot, in plain words.
+- [What happens if you fail](https://bentomint.dev/truck-audit/failed-audit/): Your deadline, and how a corrective action plan works.
+- [Drug testing for owner-operators](https://bentomint.dev/truck-audit/owner-operator-drug-testing/): Why one driver needs a consortium, and what to keep.
+- [Driver qualification file](https://bentomint.dev/truck-audit/driver-qualification-file/): What goes in the folder, even when the driver is you.
+- [About and sources](https://bentomint.dev/truck-audit/about/)
+
+Key facts, checked December 25, 2026:
+
+- Freight carriers are audited within 12 months of starting operations (FMCSA).
+- 16 violations cause automatic failure (49 CFR 385.321). For 14, one occurrence is enough. For hours records and annual inspections the threshold is 51% of records checked.
+- After a failed audit, most freight carriers have 60 days to correct the problems. Passenger and placarded hazmat carriers have 45.
+- An owner-operator who needs a CDL and is not leased to another carrier must join a consortium for random testing.
+
+## BentoMint
+
+- [BentoMint](https://bentomint.dev/): screenshot extension for Chrome
