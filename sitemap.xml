@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bentomint.dev/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bentomint.dev/privacy.html</loc><lastmod>2026-02-17</lastmod></url>
+  <url><loc>https://bentomint.dev/creators/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bentomint.dev/creators/privacy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bentomint.dev/creators/terms/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bentomint.dev/truck-audit/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bentomint.dev/truck-audit/checklist/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://bentomint.dev/truck-audit/automatic-failures/</loc><lastmod>2026-12-25</lastmod></url>

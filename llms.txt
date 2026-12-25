@@ -1,6 +1,10 @@
 # bentomint.dev
 
-> Two separate products by Vaidik Sule: TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+> Three separate products by Vaidik Sule: Smallshout, which finds small YouTube creators for apps, TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+
+## Smallshout
+
+- [Smallshout](https://bentomint.dev/creators/): paste an app link and get small YouTube creators who already cover similar apps, with a pitch written for each. 3 matches are free. 25 cost $49, paid once. Replies, videos and sales are not promised.
 
 ## TruckAuditCheck
 

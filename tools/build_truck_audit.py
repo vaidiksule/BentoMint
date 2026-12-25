@@ -118,11 +118,15 @@ plain('terms','Terms of use','Terms of Use | '+NAME,'The terms for using TruckAu
 <h2>Contact</h2><p>Questions or corrections: <a href="mailto:{MAIL}">{MAIL}</a>.</p>''')
 (OUT/'icon.svg').write_text(LOGO.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'))
 slugs=['']+[g[0] for g in GUIDES]+['about','privacy','terms']
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in [('https://bentomint.dev/',D),('https://bentomint.dev/privacy.html','2026-02-17')]+[(B+(s+'/' if s else ''),D) for s in slugs])+'</urlset>\n'
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in [('https://bentomint.dev/',D),('https://bentomint.dev/privacy.html','2026-02-17')]+[('https://bentomint.dev/creators/'+x,'2026-12-25') for x in ('','privacy/','terms/')]+[(B+(s+'/' if s else ''),D) for s in slugs])+'</urlset>\n'
 (ROOT/'sitemap.xml').write_text(sm)
 (ROOT/'llms.txt').write_text(f'''# bentomint.dev
 
-> Two separate products by Vaidik Sule: TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+> Three separate products by Vaidik Sule: Smallshout, which finds small YouTube creators for apps, TruckAuditCheck, a free readiness check for the FMCSA new entrant safety audit, and BentoMint, a Chrome extension for full-page screenshots.
+
+## Smallshout
+
+- [Smallshout](https://bentomint.dev/creators/): paste an app link and get small YouTube creators who already cover similar apps, with a pitch written for each. 3 matches are free. 25 cost $49, paid once. Replies, videos and sales are not promised.
 
 ## TruckAuditCheck
 
