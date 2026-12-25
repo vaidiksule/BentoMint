@@ -1,6 +1,8 @@
 (()=>{
 const box=document.getElementById('check'),rep=document.getElementById('report');if(!box)return;
 const L=s=>`https://www.ecfr.gov/current/title-49/section-${s}`;
+// public key: it can only add rows to truck_signups, never read them
+const DB='https://uzslnyfrezqxnqtlwbpn.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6c2xueWZyZXpxeG5xdGx3YnBuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA4MjI2MjcsImV4cCI6MjA4NjM5ODYyN30.QQU-lbEvkmvMrSEzhnGp4vDRRrMuCTCxixrJMA6Ongs';
 const yn=[['y','Yes'],['n','No'],['u','Not sure']];
 // scope questions decide what applies; item questions produce a ready / missing / check result
 const Q=[
@@ -53,8 +55,16 @@ function done(){
  const src=x=>(x.r.map(r=>`<a href="${L(r)}" rel="noopener">49 CFR ${r}</a>`).concat(x.src?[`<a href="${x.src[0]}" rel="noopener">${x.src[1]}</a>`]:[])).join(', ');
  const unsure=[a.inter=='u'&&'whether you count as interstate',a.heavy=='u'&&'your truck\u2019s weight rating',a.cdl=='u'&&'whether you need a CDL'].filter(Boolean);
  const row=x=>`<div class="item"><span class="tag ${x.s=='k'?'k':x.fail?'f':'g'}">${x.s=='k'?'You said this is ready':(x.s=='n'?'Missing':'Not confirmed')+(x.fail?', linked to an automatic-failure rule':'')}</span><h3>${x.t}</h3><p>${val(x.s=='k'?x.k:x.fix)}</p><p class="soft">Rule: ${src(x)}</p></div>`;
- rep.innerHTML=`<div class="in"><h2 tabindex="-1">Your audit to-do list</h2><div class="score"><b>${ok.length} of ${it.length}</b><p>items ready, based on your answers. ${gap.length?`${gap.length} still ${gap.length==1?'needs':'need'} work${f?`. ${f==gap.length?(f==1?'It is':'All are'):f+(f==1?' is':' are')} linked to a rule that can fail an audit automatically`:''}.`:'Now check that each paper is current and easy to find.'}</p></div>${unsure.length?`<div class="item"><span class="tag g">Check first</span><p>You were not sure about ${unsure.join(' and ')}. Call FMCSA at 1-800-832-5660, because the answer changes which rules apply.</p></div>`:''}${gap.map(row).join('')}${ok.map(row).join('')}<div class="acts"><button class="btn" type="button" id="pr">Print or save as PDF</button><button class="btn alt" type="button" id="re">Start again</button></div><p class="soft" style="margin-top:22px;max-width:70ch">This list repeats your own answers against published rules. It is not legal advice, does not mean you are compliant and does not predict your audit result. It does not cover every rule.</p></div>`;
+ rep.innerHTML=`<div class="in"><h2 tabindex="-1">Your audit to-do list</h2><div class="score"><b>${ok.length} of ${it.length}</b><p>items ready, based on your answers. ${gap.length?`${gap.length} still ${gap.length==1?'needs':'need'} work${f?`. ${f==gap.length?(f==1?'It is':'All are'):f+(f==1?' is':' are')} linked to a rule that can fail an audit automatically`:''}.`:'Now check that each paper is current and easy to find.'}</p></div>${unsure.length?`<div class="item"><span class="tag g">Check first</span><p>You were not sure about ${unsure.join(' and ')}. Call FMCSA at 1-800-832-5660, because the answer changes which rules apply.</p></div>`:''}${gap.map(row).join('')}${ok.map(row).join('')}<form class="item" id="su"><h3>Want the full audit binder when it is ready?</h3><p>We are making a one-time-purchase binder with ready-made forms for each item. Leave your email and we will tell you when it is out. No other emails.</p><div class="sign"><label for="em">Email</label><input id="em" name="email" type="email" required maxlength="254" autocomplete="email"><button class="btn" type="submit">Tell me</button></div><p class="soft" id="sm" role="status">Only your email is saved, not your answers. <a href="privacy/">Privacy policy</a></p></form><div class="acts"><button class="btn" type="button" id="pr">Print or save as PDF</button><button class="btn alt" type="button" id="re">Start again</button></div><p class="soft" style="margin-top:22px;max-width:70ch">This list repeats your own answers against published rules. It is not legal advice, does not mean you are compliant and does not predict your audit result. It does not cover every rule.</p></div>`;
  rep.hidden=false;
+ document.getElementById('su').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('button'),m=document.getElementById('sm');b.disabled=true;
+  try{
+   const r=await fetch(DB+'/rest/v1/truck_signups',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:f.email.value.trim(),source:'audit-check'})});
+   if(!r.ok)throw 0;
+   f.querySelector('.sign').remove();m.textContent='Thanks. We will email you once, when the binder is ready.';
+  }catch{b.disabled=false;m.textContent='That did not save. Check your email address and connection, then try again.'}
+ };
  box.innerHTML=`<h2>${ok.length} of ${it.length} items ready</h2><p class="hint">${gap.length?`You have ${gap.length} ${gap.length==1?'thing':'things'} to work on.`:'Nice work. Double-check the dates on every paper.'}</p><div class="acts"><a class="btn" href="#report">See my to-do list</a></div><button class="back" type="button">Change my last answer</button>`;
  box.querySelector('.back').onclick=()=>{delete a[path.pop()];rep.hidden=true;show(1)};
  document.getElementById('pr').onclick=()=>print();
