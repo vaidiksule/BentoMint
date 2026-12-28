@@ -1,12 +1,12 @@
 # BentoMint
 
-> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $9, paid once, with no subscription or account.
+> BentoMint gets apps covered by small YouTube creators. It finds the creators, checks their channels, writes to them, agrees the price with the founder’s approval and follows up until the video is live. It costs $200 per video, plus the creator’s own fee. If no creator agrees within 30 days, that $200 is refunded.
 
-Made for app founders. Replies, videos and sales are not promised. Free matches are emailed within 2 working days. BentoMint does not contact creators for the customer.
+Made for app founders. Views and sales are not promised. The founder approves every creator and price, and pays the creator directly. Videos are disclosed as sponsored.
 
 ## Main pages
 
-- [Get 3 free matches](https://bentomint.dev/): what it does, a real sample, price and questions
+- [Start a campaign](https://bentomint.dev/): what it does, the 60-day timeline, real sample pitches, price and questions
 - [Terms](https://bentomint.dev/terms/)
 - [Privacy policy](https://bentomint.dev/privacy/)
 

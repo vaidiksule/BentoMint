@@ -1,43 +1,48 @@
 # BentoMint: full text
 
-> BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. 3 matches are free. A list of 25 costs $9, paid once, with no subscription or account.
+> BentoMint gets apps covered by small YouTube creators. It finds the creators, checks their channels, writes to them, agrees the price with the founder’s approval and follows up until the video is live. It costs $200 per video, plus the creator’s own fee. If no creator agrees within 30 days, that $200 is refunded.
 
 Updated December 25, 2026. Source: https://bentomint.dev/
 
 ## Price
 
-- 3 matches: free
-- 25 matches: $9, paid once. Each has the channel link, the video that shows the match, when they last posted and a written pitch.
+- BentoMint’s fee: $200 per video, paid once
+- The creator’s fee: set by the creator, approved by the founder and paid directly to the creator
+- Refund: that $200 back if no creator agrees within 30 days, or if the video is not live within 60 days
 
 ## Questions
 
-### What does BentoMint do?
+### What do I get for $200?
 
-BentoMint finds small YouTube creators who already cover apps like yours, checks that each channel is active, and writes a pitch for each creator. You paste your app link and get 3 matches free. A list of 25 costs $9, paid once.
+One video about your product, handled from start to finish. We find the creators, check their channels, write to them, agree the price and date with your approval, and follow up until the video is live.
 
-### Why small creators?
+### Does the $200 include the creator’s payment?
 
-They cover narrow topics, so more of their viewers may care about an app like yours. They are also easier to reach than big channels.
+No. The $200 is our fee. The creator sets their own price, and you pay them directly once you approve it. Some small creators work for free access, and some charge more than $1,000. You set the most you want to pay before we write to anyone.
 
-### What do you check?
+### What if nobody says yes?
 
-When the channel last posted, how many people watch its recent videos, and which video shows that it covers apps like yours. Channels that fail do not go on your list.
+If no creator has agreed within 30 days of your payment, we refund the $200 for that video. If a video is not live within 60 days, we refund that $200 too.
 
-### Do you contact the creators for me?
+### Do I choose the creator?
 
-No. You send the pitches from your own email or account, as they are or edited.
+Yes. You see each creator’s channel, recent views and price before anything is agreed. Nothing goes ahead without your approval.
 
-### Will they say yes?
+### Do you promise views or sales?
 
-Some will not reply, and some will ask for a fee. We cannot promise replies, videos or sales. That is why you see 3 matches before you pay anything.
+No, and be careful with anyone who does. We show you a channel’s recent views before you decide, but how a video performs depends on the creator, the audience and your product.
 
-### How is this different from a creator database?
+### Will the video say it is sponsored?
 
-A database gives you search filters and usually a monthly bill. BentoMint gives you a finished list for one app, for one payment, with no account to manage. If you run campaigns every month, a database may suit you better.
+Yes. Creators must tell viewers when they were paid or given free access. They also keep their own opinion, so we never ask for a positive review.
 
-### How long does it take?
+### What do you need from me?
 
-We email your 3 free matches within 2 working days.
+A link to your product and your budget. Docs, a demo or a list of features help too. Before filming, the creator will need access and quick answers to their questions.
+
+### Which products suit this?
+
+Apps, AI tools, extensions, SaaS and developer tools that people can try straight away. It makes most sense if a customer is worth about $50 or more to you, because a small video may bring only a few.
 
 ### Where did the BentoMint screenshot extension go?
 
@@ -193,7 +198,7 @@ Say a video costs $200 and your app earns $40 a sale. You need five sales to bre
 
 Source: https://bentomint.dev/guides/creator-finder-tools-compared/
 
-For one launch, start with YouTube search or a free trial. For campaigns every month, a tool such as ChannelCrawler or MeetSponsors makes more sense. BentoMint suits founders who want one finished list and no subscription. We make BentoMint, so weigh this page accordingly.
+For one launch, start with YouTube search or a free trial. For campaigns every month, a tool such as ChannelCrawler or MeetSponsors makes more sense. BentoMint suits founders who want a finished video and no subscription. We make BentoMint, so weigh this page accordingly.
 
 | Option | Price | What you get | Best for |
 |---|---|---|---|
@@ -202,9 +207,9 @@ For one launch, start with YouTube search or a free trial. For campaigns every m
 | [ChannelCrawler](https://channelcrawler.com/) | From $99 a month, or $59 a month paid yearly | Searchable database with creator emails and exports | Teams running many campaigns |
 | [Nakodo](https://nakodo.app/for/saas) | Free plan, paid plans above it | Finds creators, emails them and follows up for you | Handing over the outreach |
 | [ReachLit](https://www.reachlit.com/blog/find-youtube-creators-without-influencer-database) | Free trial, see its site for plans | Finds and scores creators, then sends campaigns from your Gmail | Regular outreach from your own inbox |
-| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $9 once | A checked list for one app with a pitch for each creator. Not instant: the free matches take up to 2 working days. | One launch, one payment |
+| [BentoMint](https://bentomint.dev/) | $200 per video, plus the creator’s fee | We find the creator, agree the price with your approval and see the video through. $200 back if nobody agrees within 30 days. | One launch, done for you |
 
-Details come from each company’s own site, checked on December 25, 2026. They change, so confirm before you buy.
+Details come from each company’s own site, checked on December 25, 2026. They change, so confirm before you buy. We updated our own row on December 29, 2026.
 
 ### What to ask before you pay for any of them
 
@@ -215,7 +220,7 @@ Details come from each company’s own site, checked on December 25, 2026. They 
 
 ### When BentoMint is the wrong choice
 
-Choose something else if you want someone to contact creators for you, or plan to sponsor videos every month.
+Choose something else if you want a list to work through yourself, or you plan to run many sponsored videos every month. The free guides here will also help you do it by hand.
 
 ## Find YouTubers to cover your Chrome extension
 
