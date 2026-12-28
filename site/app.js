@@ -6,19 +6,42 @@ const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;let step=1,app
 const show=n=>{step=n;steps.forEach(s=>s.hidden=+s.dataset.step!==n);msg.textContent=''};
 const parse=v=>{v=v.trim();if(!v||/\s/.test(v)||v.length>290)return null;try{const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);return /^https?:$/.test(u.protocol)&&/^([a-z0-9-]+\.)+[a-z][a-z0-9-]+$/i.test(u.hostname)&&!u.username?u:null}catch{return null}};
 const fail=(t,el)=>{msg.textContent=t;el&&el.focus()};
-const toForm=e=>{e&&e.preventDefault();scrollTo({top:0,behavior:quiet?'auto':'smooth'});(step===1?$('#url'):step===2?$('#email'):steps[2]).focus({preventScroll:true})};
+const toForm=e=>{e&&e.preventDefault();scrollTo({top:0,behavior:quiet?'auto':'smooth'});(step===1?$('#url'):step===2?$('#email'):steps.find(x=>+x.dataset.step===step)).focus({preventScroll:true})};
 $('#back').onclick=()=>{show(1);world&&world.reset();$('#url').focus()};document.querySelectorAll('main .btn,header .btn').forEach(b=>b.onclick=toForm);if(location.hash==='#url')toForm();
 f.oninput=()=>{msg.textContent=''};
 f.onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(step===1){const u=parse($('#url').value);if(!u)return fail('Enter your app’s web address, like yourapp.com.',$('#url'));
-  app=u.href.replace(/\/$/,'');$('#appname').textContent=$('#doneapp').textContent=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname:'');show(2);world&&world.hint();$('#who').focus({preventScroll:true});return}
+  app=u.href.replace(/\/$/,'');$('#appname').textContent=u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname:'');document.getElementById('results').hidden=true;show(2);world&&world.hint();$('#who').focus({preventScroll:true});return}
  if(step!==2)return;
- const m=$('#email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||m.length>254)return fail('Enter an email address so we can send your matches.',$('#email'));
- busy=true;msg.textContent='';const b=$('#send');b.disabled=true;b.textContent='Saving your request';
- try{const r=await fetch(DB+'/rest/v1/creator_requests',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({app_url:app,audience:$('#who').value.trim(),email:m})});
-  if(!r.ok)throw 0;$('#donemail').textContent=m;show(3);world&&world.launch();steps[2].focus({preventScroll:true})}
- catch{fail('Your request was not saved. Check your connection and press the button again.')}
- finally{busy=false;b.disabled=false;b.textContent='Send me 3 free matches'}};
+ const m=$('#email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||m.length>254)return fail('Enter your email address, like you@yourapp.com.',$('#email'));
+ busy=true;msg.textContent='';const ask={app_url:app,audience:$('#who').value.trim(),email:m};let saved=false,stop='';
+ log.textContent='';show(4);steps.find(x=>x.dataset.step==='4').focus({preventScroll:true});line('Starting your search');
+ try{
+  const r=await fetch(DB+'/functions/v1/match',{method:'POST',headers:HEAD,body:JSON.stringify(ask)});
+  if(!r.ok){const e=(await r.json().catch(()=>({}))).error;saved=e==='day_limit';if(e==='person_limit')stop='You have used today’s free searches. Try again tomorrow.';else if(r.status===400)stop=e;if(!saved)throw 0}
+  else{let buf='',end=null;const rd=r.body.getReader(),dec=new TextDecoder();
+   for(;;){const{done,value}=await rd.read();buf+=done?dec.decode():dec.decode(value,{stream:true});const rows=buf.split('\n');buf=done?'':rows.pop();for(const t of rows){if(!t.trim())continue;const x=JSON.parse(t);if(x.step)line(x.step);else end=x}if(done)break}
+   if(end&&end.done&&end.creators.length){finish();world&&world.launch();setTimeout(()=>results(end),quiet?0:1500);done('Your matches are ready','They are just below. Check each channel before you write.');return}
+   if(end&&end.error&&end.error!=='failed'){stop=end.error;throw 0}
+   if(end)saved=true;else throw 0}
+ }catch{
+  if(stop){show(/link|page/i.test(stop)?1:2);busy=false;return fail(stop,/link|page/i.test(stop)?$('#url'):null)}
+  if(!saved)try{saved=(await fetch(DB+'/rest/v1/creator_requests',{method:'POST',headers:{...HEAD,Prefer:'return=minimal'},body:JSON.stringify(ask)})).ok}catch{}
+ }finally{busy=false}
+ if(saved)done('We’ll find these by hand','The instant search could not finish this one. We’ll email your matches to '+m+' within 2 working days.');
+ else{show(2);fail('Your request was not saved. Check your connection and press the button again.')}};
+const HEAD={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},log=$('#log');
+const finish=()=>log.querySelectorAll('li').forEach(l=>l.className='ok'),line=t=>{finish();const l=document.createElement('li');l.textContent=t;log.append(l)};
+const done=(h,t)=>{$('#donehead').textContent=h;$('#donetext').textContent=t;show(3);steps.find(x=>x.dataset.step==='3').focus({preventScroll:true})};
+// ---- results: everything from the server is added as text, never as HTML
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},link=(u,x)=>{const a=el('a','',x);if(/^https:\/\/www\.youtube\.com\//.test(u))a.href=u;a.target='_blank';a.rel='noopener';return a};
+const num=n=>n>=1000?(n/1000).toFixed(n<10000?1:0).replace('.0','')+(n>=1e6?'':'K'):String(n),ago=d=>{const n=Math.floor((Date.now()-Date.parse(d))/864e5);return n<1?'today':n===1?'yesterday':n<45?n+' days ago':Math.round(n/30)+' months ago'};
+const results=x=>{const s=document.getElementById('results'),list=s.querySelector('.picks'),n=x.creators.length;s.querySelector('#rh').textContent=(n===1?'1 creator':n+' creators')+' for '+x.app.name;s.querySelector('.rsub').textContent=x.app.what;list.textContent='';
+ for(const c of x.creators){const li=el('li','letter'),h=el('h3');h.append(link(c.url,c.name));li.append(h,el('p','meta',(c.subs===null?'Subscribers hidden':num(c.subs)+' subscribers')+'. Last video '+ago(c.last)+'.'),el('p','why',c.why));
+  const v=el('p','proof');v.append('Matching video: ',link(c.video.url,c.video.title));li.append(v,el('p','proof','Views on recent videos: '+c.views.map(k=>k.toLocaleString('en-US')).join(', ')));
+  const note=el('div','note');for(const t of c.pitch.split(/\n+/))if(t.trim())note.append(el('p','',t.trim()));const b=el('button','copy','Copy pitch');b.type='button';b.onclick=async()=>{try{await navigator.clipboard.writeText(c.pitch);b.textContent='Copied'}catch{const g=getSelection();g.selectAllChildren(note);b.textContent='Selected. Press copy.'}setTimeout(()=>b.textContent='Copy pitch',2500)};li.append(note,b);list.append(li)}
+ const f=document.getElementById('full');f.disabled=false;f.textContent='I want all 25';f.onclick=async()=>{f.disabled=true;f.textContent='Saving';try{const r=await fetch(DB+'/functions/v1/match',{method:'POST',headers:HEAD,body:JSON.stringify({action:'full',token:x.token})});if(!r.ok)throw 0;f.textContent='Saved. We’ll email you.'}catch{f.disabled=false;f.textContent='Not saved. Try again'}};
+ s.hidden=false;measure();sync();scrollTo({top:s.offsetTop-90,behavior:quiet?'auto':'smooth'});s.focus({preventScroll:true})};
 // signed in to the screenshot extension: say where it went
 try{if(localStorage.getItem('sb-uzslnyfrezqxnqtlwbpn-auth-token'))document.querySelectorAll('.ext').forEach(a=>a.textContent='Open screenshot extension')}catch{}
 const menu=document.getElementById('menu');menu.onclick=e=>{if(e.target.closest('a'))menu.hidePopover?.()};
