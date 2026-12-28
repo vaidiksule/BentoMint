@@ -38,7 +38,7 @@ f.onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||m.length>254)return fail('Enter your email address, like you@yourapp.com.',q('#email'));
  if(PREVIEW)return done('Preview only.','This copy runs on your computer, so nothing was sent. On the live site, the campaign is saved and this screen confirms it.');
  busy=true;const s=q('#send'),label=s.textContent;s.disabled=true;s.textContent='Sending';let ok=false;
- try{ok=(await post('campaign_requests',{app_url:app,email:m,videos:n,creator_budget:b,about,docs})).ok}catch{}
+ try{ok=(await post('campaigns',{app_url:app,email:m,videos:n,creator_budget:b,about,docs})).ok}catch{}
  busy=false;s.disabled=false;s.textContent=label;
  ok?done('Got it!',`We’ll look at your product and email ${m} within 2 working days. If we can help, you’ll get a payment link then.`):fail('Your campaign was not saved. Check your connection and press the button again.')};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
