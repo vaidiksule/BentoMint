@@ -28,6 +28,10 @@ If no creator has agreed within 30 days of your payment, we refund the $200 for 
 
 Yes. You see each creator’s channel, recent views and price before anything is agreed. Nothing goes ahead without your approval.
 
+### Can I follow my campaign?
+
+Yes. Sign in with Google at bentomint.dev/app, using the email you sent your campaign with. You can see each step, approve creators and prices, and message us there.
+
 ### Do you promise views or sales?
 
 No, and be careful with anyone who does. We show you a channel’s recent views before you decide, but how a video performs depends on the creator, the audience and your product.

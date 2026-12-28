@@ -28,7 +28,7 @@ $$('[data-start]').forEach(b=>b.onclick=e=>{e.preventDefault();start()});$('#bk'
 $('.xb',dlg).onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};q('#back').onclick=()=>{show(1);q('#url').value=app.replace(/^https:\/\//,'');q('#url').focus()};$$('.again',f).forEach(b=>b.onclick=()=>dlg.close());
 if(location.hash==='#url')start();
 f.oninput=()=>{msg.textContent=''};
-const done=(h,t)=>{q('#donehead').textContent=h;q('#donetext').textContent=t;show(3);focusStep(3);if(!still)q('.tick').animate([{transform:'scale(.2) rotate(-25deg)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],560)};
+const done=(h,t)=>{q('#godash').hidden=PREVIEW;q('#donehead').textContent=h;q('#donetext').textContent=t;show(3);focusStep(3);if(!still)q('.tick').animate([{transform:'scale(.2) rotate(-25deg)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],560)};
 const post=(t,b)=>fetch(DB+'/rest/v1/'+t,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});
 f.onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(step===1){const u=parse(q('#url').value);return u?take(u):fail(BAD,q('#url'))}
@@ -40,7 +40,7 @@ f.onsubmit=async e=>{e.preventDefault();if(busy)return;
  busy=true;const s=q('#send'),label=s.textContent;s.disabled=true;s.textContent='Sending';let ok=false;
  try{ok=(await post('campaigns',{app_url:app,email:m,videos:n,creator_budget:b,about,docs})).ok}catch{}
  busy=false;s.disabled=false;s.textContent=label;
- ok?done('Got it!',`We’ll look at your product and email ${m} within 2 working days. If we can help, you’ll get a payment link then.`):fail('Your campaign was not saved. Check your connection and press the button again.')};
+ ok?done('Got it!',`We’ll look at your product and email ${m} within 2 working days. If that’s a Google account, you can follow your campaign in the dashboard.`):fail('Your campaign was not saved. Check your connection and press the button again.')};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 
 // ================= hero: words rise, the sun comes up, birds bring letters out of the valley
