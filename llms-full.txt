@@ -37,7 +37,7 @@ A database gives you search filters and usually a monthly bill. BentoMint gives 
 
 ### How long does it take?
 
-Usually under a minute. Your 3 free matches appear on the page. If the search is busy or finds nothing good enough, we look by hand and email you within 2 working days.
+We email your 3 free matches within 2 working days.
 
 ### Where did the BentoMint screenshot extension go?
 
@@ -202,7 +202,7 @@ For one launch, start with YouTube search or a free trial. For campaigns every m
 | [ChannelCrawler](https://channelcrawler.com/) | From $99 a month, or $59 a month paid yearly | Searchable database with creator emails and exports | Teams running many campaigns |
 | [Nakodo](https://nakodo.app/for/saas) | Free plan, paid plans above it | Finds creators, emails them and follows up for you | Handing over the outreach |
 | [ReachLit](https://www.reachlit.com/blog/find-youtube-creators-without-influencer-database) | Free trial, see its site for plans | Finds and scores creators, then sends campaigns from your Gmail | Regular outreach from your own inbox |
-| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $9 once | A checked list for one app with a pitch for each creator. The 3 free matches usually appear in about a minute. | One launch, one payment |
+| [BentoMint](https://bentomint.dev/) | 3 matches free, 25 for $9 once | A checked list for one app with a pitch for each creator. Not instant: the free matches take up to 2 working days. | One launch, one payment |
 
 Details come from each company’s own site, checked on December 25, 2026. They change, so confirm before you buy.
 

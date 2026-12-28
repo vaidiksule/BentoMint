@@ -110,7 +110,7 @@ function sky_(t){const x=clamp(t)*3,i=Math.min(2,Math.floor(x)),f=x-i,a=pal[i],b
 // ---- camera
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const near=(i,side)=>{const h=houses[i],q=V(side*(small?3.6:5.4),2.9,small?15.5:11.5).applyAxisAngle(V(0,1,0),h.a).add(V(h.x,h.y,h.z));q.y=Math.max(q.y,H(q.x,q.z)+2.2);return[q,V(h.x,h.y+2.1,h.z)]};
-const K=[{p:V(0,14.5,69),l:V(0,12.6,0),t:0,s:[0,small?-.04:-.1]},{p:V(-9,7.2,50),l:V(0,6.6,-6),t:.36,s:[0,small?-.12:-.2]},...trio.map((i,k)=>{const[p,l]=near(i,k%2?1:-1);return{p,l,t:.6+k*.02,s:small?[0,.27]:[k%2?-.2:.2,0]}}),{p:V(11,24,63),l:V(0,6.5,-6),t:.68,s:[0,small?-.14:-.17]},{p:V(-6,11,64),l:V(2,14,0),t:1,s:[0,small?0:-.08]}];
+const K=[{p:V(0,14.5,69),l:V(0,12.6,0),t:0,s:[0,small?-.13:-.24]},{p:V(-9,7.2,50),l:V(0,6.6,-6),t:.36,s:[0,small?-.12:-.2]},...trio.map((i,k)=>{const[p,l]=near(i,k%2?1:-1);return{p,l,t:.6+k*.02,s:small?[0,.27]:[k%2?-.2:.2,0]}}),{p:V(11,24,63),l:V(0,6.5,-6),t:.68,s:[0,small?-.14:-.17]},{p:V(-6,11,64),l:V(2,14,0),t:1,s:[0,small?0:-.08]}];
 let W=0,Hh=0,cur=0,lead=0,goal=0,mx=0,my=0,cx=0,cy=0,q=0,all=0,mode='idle',dpr=Math.min(devicePixelRatio||1,small?1.6:1.75),clock=performance.now(),slow=12,run=true;
 function size(){W=canvas.clientWidth;Hh=canvas.clientHeight;ren.setPixelRatio(dpr);ren.setSize(W,Hh,false);cam.aspect=W/Hh;cam.fov=cam.aspect<.8?54:cam.aspect<1.3?44:38;const px=Hh*dpr/Math.tan(cam.fov*Math.PI/360);gm.uniforms.px.value=sm.uniforms.px.value=fm.uniforms.px.value=px}
 size();addEventListener('resize',size);if(!still&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});

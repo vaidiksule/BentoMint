@@ -21,8 +21,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-Google Sans Flex (site/gsf-round.woff2 is a subset with the weight and roundness axes)
-Copyright 2015 The Google Sans Flex Authors (https://github.com/googlefonts/googlesans-flex)
+Mona Sans (site/mona.woff2 is a subset with the weight and width axes)
+Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans), with Reserved Font Name "Mona"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
