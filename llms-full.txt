@@ -2,7 +2,7 @@
 
 > BentoMint gets apps covered by small YouTube creators. It finds the creators, checks their channels, writes to them, agrees the price with the founder’s approval and follows up until the video is live. It costs $200 per video, plus the creator’s own fee. If no creator agrees within 30 days, that $200 is refunded.
 
-Updated December 25, 2026. Source: https://bentomint.dev/
+Updated December 29, 2026. Source: https://bentomint.dev/
 
 ## Price
 
@@ -180,6 +180,10 @@ Published 2026 guides put most channels under 10,000 subscribers at about $50 to
 | [Adopter Media](https://adopter.media/youtube-sponsorship-guide/), an agency | $1,000 to $1,500 minimum (5,000 to 15,000 views a video) | $1,000 to $2,500 (15,000 to 50,000 views a video) |
 
 These are the publishers’ own estimates, checked on December 25, 2026. They do not agree, and real quotes vary by topic, so treat them as a starting point.
+
+### What agreed deals say
+
+Kolect publishes what its own clients agreed with creators. For tech channels on YouTube, [the middle fee was $500](https://www.kolect.ai/guides/influencer-marketing-for-saas), half of deals fell between $300 and $1,000, and the cost was about $45 per 1,000 views. We [compare that with the guides here](https://bentomint.dev/blog/what-tech-youtubers-really-get-paid/).
 
 ### Work out a fair price from views
 
@@ -550,6 +554,297 @@ No, but say so early if it is not. Closed tools do better with a generous free v
 **Do stars on GitHub matter?**
 
 They help a creator trust it. A clear README with a short demo matters more when you are new.
+
+## YouTube influencer marketing for startups, done for you
+
+Source: https://bentomint.dev/youtube-influencer-marketing-for-startups/
+
+BentoMint gets startups covered by small YouTube creators for $200 per video, plus the creator’s own fee. There is no retainer. You approve the creator and the price, and if nobody agrees within 30 days, that $200 comes back.
+
+### What we do for each video
+
+- Read your site and docs, and tell you if YouTube looks like a poor fit.
+- Find channels that already show products like yours, and drop the ones that are quiet or barely watched.
+- Show you each channel with its recent views, so you choose who we write to.
+- Write to them about one of their own videos, and agree a price and date you approve.
+- Follow up until the video is live, with your link and a clear sponsorship notice.
+You can watch every step in your dashboard. [Look around a sample one](https://bentomint.dev/app/?demo), no sign-in needed.
+
+### What it costs next to the alternatives
+
+Say you want one video and the creator charges $500.
+
+| Route | What you pay on top of the creator | Total for one $500 video | Best for |
+|---|---|---|---|
+| Do it yourself | Nothing but your time | $500 | Founders with a free week. Our [guide](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/) shows how. |
+| BentoMint | $200 per video | $700 | One to five videos, handled for you |
+| Agency on a retainer | $3,000 to $25,000 a month, plus 15% to 30% of creator fees | $3,575 or more | Brands running many creators every month |
+
+Agency figures are from [Sponsorships.ai’s September 2026 fee guide](https://sponsorships.ai/blog/influencer-marketing-agency-fees). The total uses the lowest numbers in that range. An agency does far more than place one video, so this compares price, not value.
+
+### When you should not hire us
+
+- A new customer is worth less than about $50 to you. A small video may not earn its cost back.
+- People cannot try your product straight away, for example because it needs a sales call.
+- You want guaranteed views or a guaranteed good review. Nobody can honestly sell you either.
+- You plan to run ten or more creators a month. An agency or in-house hire will suit you better.
+
+### Questions
+
+**How much does YouTube influencer marketing cost for a startup?**
+
+With BentoMint it is $200 per video plus the creator’s fee. In Kolect’s own client data, the middle agreed fee for a tech YouTuber was $500, with half of deals between $300 and $1,000. Some very small channels work for free access.
+
+**Do small YouTubers work for early startups?**
+
+Yes, if the product suits what they already show. Small tech channels often need something new to test. Expect many to ignore or decline your pitch, which is why we write to several.
+
+**How long does it take?**
+
+We aim for a creator’s yes within 30 days and a live video within 60. If either date is missed, you can have that video’s $200 back.
+
+**Do you only work with SaaS?**
+
+No. We also take on AI tools, browser extensions, mobile apps, Mac apps and developer tools.
+
+**Do I pay the creator through you?**
+
+No. You pay them directly after you approve the price. We never hold that money.
+
+## About BentoMint
+
+Source: https://bentomint.dev/about/
+
+BentoMint is a small, independent product that helps app founders get covered by small YouTube creators. It costs $200 per video, and you approve every creator and every price.
+
+### Where it came from
+
+BentoMint started as a [Chrome extension for screenshots](https://bentomint.dev/screenshots/), and it is still on the [Chrome Web Store](https://chromewebstore.google.com/detail/bentomint/gimkmdoeajpplcejoafjecdjeckdkkjh). In December 2026 we looked for YouTubers who might cover it. We checked seven channels that seemed right. Three were worth an email. The rest had stopped posting or had almost no viewers.
+
+That checking is slow, and most founders skip it. So we turned it into a service.
+
+### How we choose a channel
+
+- They posted recently, not just once last year.
+- Their last few videos get steady views. We ignore one viral hit.
+- They have already shown a product like yours.
+- Their viewers ask real questions in the comments.
+The full method is [free to read](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/), with the seven channels and our verdict on each.
+
+### What we won’t do
+
+- Promise views, sign-ups or sales.
+- Ask a creator for a positive review.
+- Run a video that hides the sponsorship.
+- Show logos or quotes from people who are not our customers.
+
+### We’re new
+
+We opened creator campaigns in December 2026, so we have no customer results to show yet. When we do, we will publish them here with the founder’s permission, including the ones that did badly. Until then, look at the [sample dashboard](https://bentomint.dev/app/?demo), our [three real pitches](https://bentomint.dev/#sample) and the [refund terms](https://bentomint.dev/terms/), and decide from those.
+
+## What tech YouTubers really get paid for a sponsored video
+
+Source: https://bentomint.dev/blog/what-tech-youtubers-really-get-paid/
+
+In agreed deals published by Kolect, the middle fee for a tech YouTuber was $500, and half of deals fell between $300 and $1,000. That works out at about $45 per 1,000 views.
+
+### Real deals, not guesses
+
+Most price guides are estimates. [Kolect’s SaaS guide](https://www.kolect.ai/guides/influencer-marketing-for-saas) is more useful, because it reports fees its own clients agreed with creators between August 2025 and October 2026.
+
+| Deals | Middle fee | Half of deals fell between | Per 1,000 views |
+|---|---|---|---|
+| Tech, YouTube | $500 | $300 and $1,000 | $45.27 |
+| Business, YouTube | $600 | $350 and $1,000 | $46.69 |
+| Tech, Instagram | $400 | $250 and $604 | $14.52 |
+| Tech, TikTok | $480 | $190 and $675 | $58.17 |
+
+Read it with care. Kolect sells creator campaigns, these are only its clients, and it does not say how many deals sit behind each row.
+
+### Why some guides look cheaper
+
+One 2026 round-up puts sponsorships at [$10 to $50 per 1,000 views](https://tubemind.io/blog/how-much-do-youtubers-get-paid-for-sponsorships). At 4,000 views that is $40 to $200. Yet few creators will plan, film and edit a segment for $40. Small channels tend to have a minimum, so the price per view looks high when the audience is small.
+
+### What to offer
+
+- Take the middle view count from their last ten videos.
+- Multiply by $45 and divide by 1,000. That is your anchor.
+- If it comes to less than about $100, offer free access and ask what they would need on top.
+- If they quote over $1,000, ask what is included. A full video is worth more than a mention.
+Example: 6,000 views at $45 per 1,000 is $270. A quote of $300 is fair. A quote of $900 needs a reason. The [free calculator](https://bentomint.dev/tools/youtube-sponsorship-calculator/) does this for you.
+
+### What the price should include
+
+Before you say yes, agree the length, where in the video it appears, your link in the first lines of the description, the publish date and a spoken sponsorship notice. Our [one-page brief](https://bentomint.dev/blog/youtube-sponsorship-brief-template/) covers all of it.
+
+### Questions
+
+**How much should I pay a YouTuber with 10,000 subscribers?**
+
+Ignore the subscriber count and use recent views. At about $45 per 1,000 views, a channel that gets 4,000 views a video comes to $180. Many creators have a minimum, so expect quotes from free access up to a few hundred dollars.
+
+**Is a flat fee better than paying per view?**
+
+For a small channel, yes. It is simple, and the creator is paid for the work. Paying per view means tracking numbers for months.
+
+## A one-page YouTube sponsorship brief you can copy
+
+Source: https://bentomint.dev/blog/youtube-sponsorship-brief-template/
+
+A good sponsorship brief fits on one page. It says what the app does, the one thing to show, what must be said about the sponsorship, the date, the price and the link. It does not tell the creator what to think.
+
+### Copy this brief
+
+Template:
+
+The product: [App] helps [who] do [job]. Try it here: [link]. Your account: [login or code].
+
+Show this: [One action, start to finish]. For example, “turn a messy page into a finished screenshot in one click”.
+
+Good to know: [Three facts, such as price, free plan and what it works on].
+
+Please don’t say: [Anything untrue or not built yet].
+
+Your opinion is yours. Say what you like and what you don’t. We won’t ask you to change it. We will only ask you to fix a factual mistake.
+
+Sponsorship notice: Say near the start that [App] sponsored this video, show it on screen, and tick YouTube’s paid promotion box.
+
+Length and place: About [2] minutes, in the first [half] of the video.
+
+Link: [tracked link], in the first two lines of the description and the pinned comment.
+
+Date: Live by [date]. If that slips, tell us by [date].
+
+Payment: $[amount]. Half when we agree, half when it is live.
+
+### Why each line is there
+
+- One action. Five features become a list that viewers forget. One finished job is easy to film and easy to remember.
+- What not to say. Creators sometimes read your roadmap and call it finished. Stop that early.
+- Their own opinion. A small complaint makes the praise believable.
+- The tracked link. Without one you will never know if it worked. Use a different link for each creator.
+- Two payments. Both sides carry some of the risk.
+
+### What to leave out
+
+Do not send a script. It sounds like an advert, and viewers of small channels notice. Do not ask to approve their opinion either. Checking facts before the video goes out is fair, and in the US the FTC [recommends that brands review posts in advance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking).
+
+### Before the brief
+
+Make sure the channel is worth it first. Use our [nine checks](https://bentomint.dev/blog/check-a-youtube-channel-before-you-pay/), then agree a price with [real deal data](https://bentomint.dev/blog/what-tech-youtubers-really-get-paid/).
+
+## How to disclose a sponsored YouTube video, for founders
+
+Source: https://bentomint.dev/blog/how-to-disclose-a-sponsored-youtube-video/
+
+If you give a YouTuber money or free access, the video should say so out loud and on screen, near the start. A line in the description is not enough. In the US, the brand is responsible as well as the creator.
+
+### What the FTC asks for
+
+The US Federal Trade Commission answers this in its [guide to endorsements](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking). In short:
+
+- Put the notice in the video itself, not only in the description.
+- If the creator both speaks about and shows your product, the notice should be both spoken and shown.
+- Place it at the start, or right before the part about you.
+- Free access counts. Payment is not the only thing that needs a notice.
+- It covers creators outside the US too, if American viewers are likely to see the video.
+
+### What YouTube asks for
+
+YouTube has its own rule. Creators must [select the paid promotion option](https://support.google.com/youtube/answer/154235?hl=en) in the video’s details, and YouTube then shows a label at the start. Its branded content policy says this [includes free products](https://support.google.com/youtube/answer/17596007?hl=en).
+
+The label alone may not be enough. The FTC says a platform’s built-in tool does not always make the relationship clear, so the creator should say it too.
+
+### Your part as the founder
+
+- Tell the creator, in writing, that they must disclose and how.
+- Watch the video when it goes live and check the notice is there.
+- If it is missing, ask them to fix it that day.
+- Never ask them to hide it, or to say something about the app that is not true.
+
+### Wording that works
+
+Template:
+
+Paid: “[App] paid me to show you this.”
+
+Free access: “[App] gave me a free account to try. They didn’t pay me.”
+
+Share of sales: “I earn money if you buy through my link.”
+
+Avoid vague words such as “partner”, “thanks to” or “affiliate link” on their own. Many viewers do not know what they mean.
+
+### Does it hurt the video?
+
+Viewers of tool channels are used to sponsors. What annoys them is finding out later. This page is general information, not legal advice, and rules differ by country, so check yours.
+
+### Questions
+
+**Do I need a disclosure if I only gave free access?**
+
+Yes. The FTC says a creator should disclose a free product, and YouTube counts it as branded content.
+
+**Is YouTube’s “includes paid promotion” label enough?**
+
+Not always. The FTC recommends that creators add their own clear notice as well.
+
+**Who is responsible, me or the creator?**
+
+Both. In the US the brand is expected to tell creators how to disclose, and to check that they do.
+
+## What an influencer agency costs when you only need one video
+
+Source: https://bentomint.dev/blog/influencer-agency-cost-for-one-video/
+
+Published 2026 guides put influencer agency retainers at about $3,000 to $25,000 a month, plus 15% to 30% on top of what creators charge. For one $500 video, the agency’s fee would be several times the creator’s.
+
+### What published guides say
+
+| Source | Monthly retainer | Cut of creator fees |
+|---|---|---|
+| [Sponsorships.ai](https://sponsorships.ai/blog/influencer-marketing-agency-fees) | $3,000 to $25,000 | 15% to 30% |
+| [Influencer Advisory](https://influenceradvisory.com/blog/influencer-marketing-agency-cost/) | $3,000 to $25,000 | 15% to 25% |
+| [InfluencerFee](https://influencerfee.com/blog/influencer-marketing-agency-cost/) | $3,000 to $30,000 | 15% to 30% |
+| [Virlia](https://virlia.com/blog/influencer-agencies) | About $3,000 to $30,000 | About a third, on average |
+
+These are the publishers’ own ranges, checked on December 29, 2026. Some agencies charge a retainer or a cut, not both. Smaller ones exist too: [Influvine](https://influvine.com/done-for-you), which works with AI products, lists plans from $1,500 a month.
+
+### The maths for one video
+
+Take a creator who charges $500, a $3,000 retainer and a 15% cut.
+
+- Creator: $500
+- Agency cut: $75
+- Retainer: $3,000
+- Total: $3,575 for one video
+With ten creators in the same month, the retainer adds $300 to each. That is why agencies suit bigger programmes.
+
+### When an agency is worth it
+
+Influencer Advisory’s rule is to hire one at [12 or more deals a quarter](https://influenceradvisory.com/blog/influencer-marketing-agency-cost/), and deal directly below that. An agency also makes sense if you need strategy, ads and reporting for a team.
+
+### Three cheaper routes
+
+- Do it yourself. It is free apart from your time. Start with [how to find channels](https://bentomint.dev/guides/find-youtubers-to-promote-your-app/) and [five pitches to copy](https://bentomint.dev/guides/youtube-creator-outreach-templates/).
+- Use a tool. You still write and negotiate. We [compared six options](https://bentomint.dev/guides/creator-finder-tools-compared/).
+- Pay per video. This is what we sell, so weigh it accordingly: [$200 per video](https://bentomint.dev/youtube-influencer-marketing-for-startups/) plus the creator’s fee, with no retainer.
+
+### Questions to ask any agency
+
+- What does the creator receive, and what do you keep?
+- Can I see each channel’s recent views before I approve it?
+- What happens if nobody agrees?
+- How do I leave?
+
+### Questions
+
+**What is the cheapest way to hire a YouTuber?**
+
+Write to small channels yourself and offer free access. It costs time instead of money, and many will say no.
+
+**Do influencer agencies take small budgets?**
+
+Some do. Published retainers mostly start at about $3,000 a month, though a few smaller agencies list less.
 
 ## Launch an app with no audience: a 7-day YouTube plan
 

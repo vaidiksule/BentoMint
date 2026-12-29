@@ -4,9 +4,20 @@
 
 Made for app founders. Views and sales are not promised. The founder approves every creator and price, and pays the creator directly. Videos are disclosed as sponsored.
 
+## Key facts
+
+- Price: $200 per video, paid once. No subscription or retainer. The creator’s fee is separate and paid directly to the creator.
+- Refund: that $200 back if no creator agrees within 30 days, or if the video is not live within 60 days.
+- Suits: SaaS, AI tools, browser extensions, mobile apps, Mac apps and developer tools.
+- Does not suit: products that need a sales call, or customers worth less than about $50.
+- Status: new. Creator campaigns opened in December 2026.
+
 ## Main pages
 
 - [Start a campaign](https://bentomint.dev/): what it does, the 60-day timeline, real sample pitches, price and questions
+- [YouTube influencer marketing for startups, done for you](https://bentomint.dev/youtube-influencer-marketing-for-startups/): We find small YouTubers for your app, agree the price and see the video through. $200 per video plus the creator’s fee, with no monthly retainer.
+- [About](https://bentomint.dev/about/): BentoMint is a small independent product that gets apps covered by YouTube creators. Where it came from, how we choose channels and what we refuse to do.
+- [Sample dashboard](https://bentomint.dev/app/?demo): a made-up campaign to click through
 - [Terms](https://bentomint.dev/terms/)
 - [Privacy policy](https://bentomint.dev/privacy/)
 
@@ -28,6 +39,10 @@ Made for app founders. Views and sales are not promised. The founder approves ev
 
 ## Blog
 
+- [What tech YouTubers really get paid for a sponsored video](https://bentomint.dev/blog/what-tech-youtubers-really-get-paid/): Agreed deals put the middle fee for a tech YouTuber at $500, or about $45 per 1,000 views. How that compares with published rate guides.
+- [A one-page YouTube sponsorship brief you can copy](https://bentomint.dev/blog/youtube-sponsorship-brief-template/): A short brief to send a YouTuber before they film: what to show, what they must say, dates, payment and the link. Copy it and fill in the brackets.
+- [How to disclose a sponsored YouTube video, for founders](https://bentomint.dev/blog/how-to-disclose-a-sponsored-youtube-video/): If you pay a YouTuber or give free access, viewers must be told. What the FTC and YouTube ask for, who is responsible, and wording you can use.
+- [What an influencer agency costs when you only need one video](https://bentomint.dev/blog/influencer-agency-cost-for-one-video/): Published agency retainers start at about $3,000 a month, plus a cut of creator fees. What that means for a startup that wants one or two YouTube videos.
 - [Launch an app with no audience: a 7-day YouTube plan](https://bentomint.dev/blog/launch-app-with-no-audience/): A day-by-day plan for getting a new app in front of viewers through small YouTube channels, with no followers and little money.
 - [What one YouTube video can do for a small app](https://bentomint.dev/blog/what-one-youtube-video-can-do/): A real example of 3,000 downloads in three days from one video, why it is not typical, and how to work out what a smaller video might bring.
 - [Nine checks before you pay a YouTuber](https://bentomint.dev/blog/check-a-youtube-channel-before-you-pay/): A checklist for app founders: how to spot weak or suspicious channels, what to agree in writing, and how to pay with less risk.
