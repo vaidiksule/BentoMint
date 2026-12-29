@@ -33,12 +33,15 @@ OG=[]
 def ogimg(slug,h1):
     if slug in('','404.html'): return B+'site/og.jpg?v=2'
     k=slug.strip('/').replace('/','--'); OG.append((k,re.sub('<[^>]+>','',h1))); return f'{B}site/og/{k}.jpg?v=1'
-# Real customers only, with their permission: tools/site/customers.json, a list of {"name","url","logo"}. The slider shows once there are three.
+# Real customers only, with their permission: tools/site/customers.json, a list of {"name","url","logo"}. Real logos come first in the slider, then open spots.
 CUST=json.loads((Path(__file__).resolve().parent/'site/customers.json').read_text())
+OPEN=['Your AI tool','Your Chrome extension','Your SaaS','Your Mac app','Your mobile app','Your developer tool']
 def customers():
-    if len(CUST)<3: return ''
-    row=''.join(f'<li><a href="{HT.escape(c["url"])}" rel="noopener">'+(f'<img src="{HT.escape(c["logo"])}" alt="{HT.escape(c["name"])}" loading="lazy">' if c.get('logo') else HT.escape(c['name']))+'</a></li>' for c in CUST)*-(-9//len(CUST)) # repeat so a short list still fills a wide screen
-    return f'<div class="mq cu2"><h3>Founders we’ve worked with</h3><div class="mv"><ul>{row}</ul><ul aria-hidden="true" inert>{row}</ul></div></div>'
+    real=''.join(f'<li><a href="{HT.escape(c["url"])}" rel="noopener">'+(f'<img src="{HT.escape(c["logo"])}" alt="{HT.escape(c["name"])}" loading="lazy">' if c.get('logo') else HT.escape(c['name']))+'</a></li>' for c in CUST)
+    # until there are plenty of real ones, the rest of the row is open spots that start a campaign
+    row=real+('' if len(CUST)>7 else ''.join(f'<li class="op"><a href="#url" data-start>{o}</a></li>' for o in OPEN))
+    h='Founders we’ve worked with' if CUST else 'Our first founders go here'
+    return f'<div class="mq cu2"><h3>{h}</h3><div class="mv"><ul>{row}</ul><ul aria-hidden="true" inert>{row}</ul></div></div>'
 FACTS=['You approve every creator','$200 back if nobody says yes','You pay creators directly','Every video says it’s sponsored','No subscription','See recent views before you decide']
 def proof():
     row=''.join(f'<li>{CK}{f}</li>' for f in FACTS)
@@ -50,7 +53,7 @@ def shell(slug,title,desc,body,ld,cls='',head='',robots='index,follow,max-snippe
 <html lang="en"{' class="home-h"' if cls=="home" else ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{head}
 <title>{title}</title><meta name="description" content="{HT.escape(desc)}"><link rel="canonical" href="{url}"><meta name="robots" content="{robots}">
 <meta property="og:type" content="{'article' if slug.startswith(('guides/','blog/')) and slug.count('/')>1 else 'website'}"><meta property="og:site_name" content="BentoMint"><meta property="og:title" content="{title}"><meta property="og:description" content="{HT.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{HT.escape(title)}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{HT.escape(desc)}"><meta name="twitter:image" content="{img}">
-<meta name="theme-color" content="#2b2f6b"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/site/icon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="/site/icon-180.png?v=3"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/site/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site/site.css?v=14"><link rel="alternate" type="application/rss+xml" title="BentoMint blog" href="/blog/feed.xml">
+<meta name="theme-color" content="#2b2f6b"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/site/icon.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="/site/icon-180.png?v=3"><link rel="manifest" href="/site.webmanifest"><link rel="preload" href="/site/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site/site.css?v=15"><link rel="alternate" type="application/rss+xml" title="BentoMint blog" href="/blog/feed.xml">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body class="{cls or 'pg2'}"><a class="skip" href="#main">Skip to content</a>
 <header class="nv{'' if cls=='home' else ' li'}"><a href="/">{MARK}BentoMint</a><nav aria-label="Main"><a href="/#how">How it works</a><a href="/#price">Price</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/app/">Sign in</a></nav><a class="go" href="/#url" data-start>Start a campaign</a></header>
 {body}
