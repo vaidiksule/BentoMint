@@ -10,11 +10,11 @@ Made for app founders. Views and sales are not promised. The founder approves ev
 - Refund: that $200 back if no creator agrees within 30 days, or if the video is not live within 60 days.
 - Suits: SaaS, AI tools, browser extensions, mobile apps, Mac apps and developer tools.
 - Does not suit: products that need a sales call, or customers worth less than about $50.
-- Status: new. Creator campaigns opened in December 2026.
+- Status: not open yet. Founders can join a free waitlist, and the price above applies when it opens.
 
 ## Main pages
 
-- [Start a campaign](https://bentomint.dev/): what it does, the 60-day timeline, real sample pitches, price and questions
+- [Join the waitlist](https://bentomint.dev/): what it does, the 60-day timeline, real sample pitches, price and questions
 - [YouTube influencer marketing for startups, done for you](https://bentomint.dev/youtube-influencer-marketing-for-startups/): We find small YouTubers for your app, agree the price and see the video through. $200 per video plus the creator’s fee, with no monthly retainer.
 - [About](https://bentomint.dev/about/): BentoMint is a small independent product that gets apps covered by YouTube creators. Where it came from, how we choose channels and what we refuse to do.
 - [Sample dashboard](https://bentomint.dev/app/?demo): a made-up campaign to click through

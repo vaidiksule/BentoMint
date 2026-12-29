@@ -12,8 +12,9 @@ try{if(localStorage.getItem('sb-uzslnyfrezqxnqtlwbpn-auth-token'))$$('.ext').for
 const BUD=[0,300,500,1000],usd=n=>'$'+n.toLocaleString('en-US'),nv=$('#nv'),nb=$('#nb'),fv=$('#fv'),fb=$('#fb'),PC=$$('.pc span'),tt=$('#tt');let shown=200,cnt=0;
 const NOTE=$('#nbn').innerHTML,FREE='Some small creators cover a product just for free access. Many will say no, so finding a yes is harder.';
 const price=v=>{const from=shown,t0=performance.now();cancelAnimationFrame(cnt);if(still||from===v){shown=v;tt.textContent=usd(v);return}const go=t=>{const x=ez(cl((t-t0)/480));shown=Math.round(from+(v-from)*x);tt.textContent=usd(shown);if(x<1)cnt=requestAnimationFrame(go)};cnt=requestAnimationFrame(go)};
-const draw=()=>{const n=+nv.value,b=BUD[+nb.value],vs=n+(n===1?' video':' videos');nv.style.setProperty('--f',(n-1)/4*100+'%');nb.style.setProperty('--f',nb.value/3*100+'%');$('#nvo').textContent=n;$('#nbo').textContent=b?usd(b):'Free';nb.setAttribute('aria-valuetext',b?'Up to '+usd(b):'Free access');PC.forEach((e,i)=>e.classList.toggle('on',i<n));price(n*200);$('#ttn').textContent=`for ${vs}, once`;$('#tl').textContent=n>1?'To the creators':'To the creator';$('#tc').textContent=b?'Up to '+usd(b*n):'Free access';$('#nbn').innerHTML=b?NOTE:FREE;fv.value=n;fb.value=b;$('#sm1').textContent=b?`${vs}. Creators are paid separately, up to ${usd(b*n)} in total.`:`${vs}. Creators get free access.`;$('#sm2').textContent=usd(n*200)};
-nv.oninput=nb.oninput=draw;fv.onchange=()=>{nv.value=fv.value;draw()};fb.onchange=()=>{nb.value=BUD.indexOf(+fb.value);draw()};draw();
+const draw=()=>{const n=+nv.value,b=BUD[+nb.value],vs=n+(n===1?' video':' videos');nv.style.setProperty('--f',(n-1)/4*100+'%');nb.style.setProperty('--f',nb.value/3*100+'%');$('#nvo').textContent=n;$('#nbo').textContent=b?usd(b):'Free';nb.setAttribute('aria-valuetext',b?'Up to '+usd(b):'Free access');PC.forEach((e,i)=>e.classList.toggle('on',i<n));price(n*200);$('#ttn').textContent=`for ${vs}, once`;$('#tl').textContent=n>1?'To the creators':'To the creator';$('#tc').textContent=b?'Up to '+usd(b*n):'Free access';$('#nbn').innerHTML=b?NOTE:FREE;if(fv){fv.value=n;fb.value=b;$('#sm1').textContent=b?`${vs}. Creators are paid separately, up to ${usd(b*n)} in total.`:`${vs}. Creators get free access.`;$('#sm2').textContent=usd(n*200)}};
+nv.oninput=nb.oninput=draw;if(fv){fv.onchange=()=>{nv.value=fv.value;draw()};fb.onchange=()=>{nb.value=BUD.indexOf(+fb.value);draw()}}draw();
+const WAIT=!fv; // no campaign fields on the page: this is the waitlist
 
 // ================= the form
 const dlg=$('#sheet'),f=$('#ask'),q=s=>$(s,f),msg=q('#msg'),steps=$$('.step',f);let step=1,app='',busy=false;
@@ -28,12 +29,19 @@ $$('[data-start]').forEach(b=>b.onclick=e=>{e.preventDefault();start()});$('#bk'
 $('.xb',dlg).onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};q('#back').onclick=()=>{show(1);q('#url').value=app.replace(/^https:\/\//,'');q('#url').focus()};$$('.again',f).forEach(b=>b.onclick=()=>dlg.close());
 if(location.hash==='#url')start();
 f.oninput=()=>{msg.textContent=''};
-const done=(h,t)=>{q('#godash').hidden=PREVIEW;q('#donehead').textContent=h;q('#donetext').textContent=t;show(3);focusStep(3);if(!still)q('.tick').animate([{transform:'scale(.2) rotate(-25deg)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],560)};
+const done=(h,t)=>{const gd=q('#godash');if(gd)gd.hidden=PREVIEW;q('#donehead').textContent=h;q('#donetext').textContent=t;show(3);focusStep(3);if(!still)q('.tick').animate([{transform:'scale(.2) rotate(-25deg)',opacity:0},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],560)};
 const post=(t,b)=>fetch(DB+'/rest/v1/'+t,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});
 f.onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(step===1){const u=parse(q('#url').value);return u?take(u):fail(BAD,q('#url'))}
  if(step!==2)return;
- const m=q('#email').value.trim(),about=q('#who').value.trim(),docs=q('#docs').value.trim(),n=+fv.value,b=+fb.value;
+ const m=q('#email').value.trim(),about=q('#who').value.trim();
+ if(WAIT){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||m.length>254)return fail('Enter your email address, like you@yourapp.com.',q('#email'));
+  if(PREVIEW)return done('Preview only.','This copy runs on your computer, so nothing was sent.');
+  busy=true;const s=q('#send'),label=s.textContent,c=window.bmSource?.()||{};s.disabled=true;s.textContent='Joining';let r=null;
+  try{r=await post('rpc/join_waitlist',{p_email:m,p_product:app,p_brief:about,p_source:c.source||'',p_referrer:c.referrer||'',p_landing:c.landing||'/'})}catch{}
+  busy=false;s.disabled=false;s.textContent=label;
+  return r?.ok?done('You’re on the list!',`We’ll email ${m} when we open. Waitlist founders get in first.`):fail('That didn’t save. Check your connection and press the button again.')}
+ const docs=q('#docs').value.trim(),n=+fv.value,b=+fb.value;
  if(about.length<3)return fail('Tell us who your product is for.',q('#who'));
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)||m.length>254)return fail('Enter your email address, like you@yourapp.com.',q('#email'));
  if(PREVIEW)return done('Preview only.','This copy runs on your computer, so nothing was sent. On the live site, the campaign is saved and this screen confirms it.');

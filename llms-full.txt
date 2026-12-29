@@ -12,6 +12,14 @@ Updated December 29, 2026. Source: https://bentomint.dev/
 
 ## Questions
 
+### When do you open?
+
+Soon. We’re testing with a small group first, and we invite people from the waitlist before anyone else.
+
+### Does joining cost anything?
+
+No. Joining is free and commits you to nothing. The price will be $200 per video, plus the creator’s own fee, and you decide then.
+
 ### What do I get for $200?
 
 One video about your product, handled from start to finish. We find the creators, check their channels, write to them, agree the price and date with your approval, and follow up until the video is live.
@@ -27,10 +35,6 @@ If no creator has agreed within 30 days of your payment, we refund the $200 for 
 ### Do I choose the creator?
 
 Yes. You see each creator’s channel, recent views and price before anything is agreed. Nothing goes ahead without your approval.
-
-### Can I follow my campaign?
-
-Yes. Sign in with Google at bentomint.dev/app, using the email you sent your campaign with. You can see each step, approve creators and prices, and message us there.
 
 ### Do you promise views or sales?
 
