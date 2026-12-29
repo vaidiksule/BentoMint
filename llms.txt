@@ -30,12 +30,12 @@ Made for app founders. Views and sales are not promised. The founder approves ev
 
 ## By kind of app
 
-- [Find YouTubers to cover your Chrome extension](https://bentomint.dev/for/chrome-extensions/): Who covers Chrome extensions on YouTube, what to search for, a pitch you can copy and recent roundup videos to start from.
+- [Find YouTubers to cover your SaaS product](https://bentomint.dev/for/saas/): Which small YouTube channels suit software sold by subscription, how to find them by workflow, and an offer that works with a small budget.
 - [Find YouTubers to review your AI tool](https://bentomint.dev/for/ai-tools/): How to get a small AI tool onto YouTube: which channels test tools on real tasks, what to search for, and a pitch that stands out.
 - [Find YouTubers to feature your Mac app](https://bentomint.dev/for/mac-apps/): Channels that feature new and indie Mac apps, search phrases that find them, a short pitch, and recent videos to study first.
-- [Find YouTubers to promote your mobile app](https://bentomint.dev/for/mobile-apps/): How to reach YouTubers who show iPhone and Android apps, which formats fit yours, and a pitch with the details they need to film.
-- [Find YouTubers to cover your SaaS product](https://bentomint.dev/for/saas/): Which small YouTube channels suit software sold by subscription, how to find them by workflow, and an offer that works with a small budget.
 - [Find YouTubers to cover your developer tool](https://bentomint.dev/for/developer-tools/): How to reach YouTubers who show new developer tools and open-source projects, with search phrases, a no-hype pitch and recent videos.
+- [Find YouTubers to promote your mobile app](https://bentomint.dev/for/mobile-apps/): How to reach YouTubers who show iPhone and Android apps, which formats fit yours, and a pitch with the details they need to film.
+- [Find YouTubers to cover your Chrome extension](https://bentomint.dev/for/chrome-extensions/): Who covers Chrome extensions on YouTube, what to search for, a pitch you can copy and recent roundup videos to start from.
 
 ## Blog
 

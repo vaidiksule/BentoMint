@@ -12,7 +12,7 @@ body=f'''<p class="lead">BentoMint gets startups covered by small YouTube creato
 faq=[('How much does YouTube influencer marketing cost for a startup?','With BentoMint it is $200 per video plus the creator’s fee. In Kolect’s own client data, the middle agreed fee for a tech YouTuber was $500, with half of deals between $300 and $1,000. Some very small channels work for free access.'),
 ('Do small YouTubers work for early startups?','Yes, if the product suits what they already show. Small tech channels often need something new to test. Expect many to ignore or decline your pitch, which is why we write to several.'),
 ('How long does it take?','We aim for a creator’s yes within 30 days and a live video within 60. If either date is missed, you can have that video’s $200 back.'),
-('Do you only work with SaaS?','No. We also take on AI tools, browser extensions, mobile apps, Mac apps and developer tools.'),
+('Do you only work with SaaS?','No. We also take on AI agents and tools, Mac apps, developer tools, mobile apps and websites.'),
 ('Do I pay the creator through you?','No. You pay them directly after you approve the price. We never hold that money.')])
 ABOUT=dict(slug='about/',h1='About BentoMint',title='About BentoMint | Who We Are and How We Work',desc='BentoMint is a small independent product that gets apps covered by YouTube creators. Where it came from, how we choose channels and what we refuse to do.',
 body='''<p class="lead">BentoMint is a small, independent product that helps app founders get covered by small YouTube creators. It costs $200 per video, and you approve every creator and every price.</p>

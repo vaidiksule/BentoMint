@@ -13,7 +13,7 @@ dict(slug='chrome-extensions',name='Chrome extensions',h1='Find YouTubers to cov
  trap='Say which permissions your extension asks for and why. Creators get blamed when an extension they showed looks unsafe.',
  videos=[('Top 5 Chrome Extensions Every Digital Marketer Must Have','boxc-O2E4VA',131),('Top 5 Chrome Extensions for Privacy and Productivity (2026)','Q3KxvILKLQs',263),('Best Browser Extensions for Productivity in 2026','X46Pfb69Ows',269),('Best Chrome Extensions for Productivity for 2026','uImGTEyd2Uw',361)],
  faq=[('Does a new extension with few users have a chance?','Yes, if it does one thing better than what they already showed. Say plainly that it is new. Do not hide your user count if they ask.'),('Should I send a store link or a demo?','Both. Send the Chrome Web Store link and a silent demo of under a minute, so they can judge it without installing.')]),
-dict(slug='ai-tools',name='AI tools',h1='Find YouTubers to review your AI tool',desc='How to get a small AI tool onto YouTube: which channels test tools on real tasks, what to search for, and a pitch that stands out.',
+dict(slug='ai-tools',name='AI tools and agents',h1='Find YouTubers to review your AI tool',desc='How to get a small AI tool onto YouTube: which channels test tools on real tasks, what to search for, and a pitch that stands out.',
  lead='Creators who cover AI tools hear from many founders. Skip channels that read out feature lists. Look for ones that test tools on a real task, and offer a task where your tool beats ChatGPT.',
  fit=[('Task testers','Videos titled “I tested” or “ranked”. They compare tools on the same job, which is fair to small products.'),('One-trade channels','Accountants, estate agents or teachers showing AI for their own work. Less crowded than AI news.'),('Workflow builders','They connect several tools, so yours only has to win one step.')],
  search=['I tested AI tools for [your user]','best AI tools for [trade]','[rival] vs','[task] with AI tutorial'],
@@ -60,6 +60,8 @@ dict(slug='developer-tools',name='Developer tools',h1='Find YouTubers to cover y
  faq=[('Does my tool have to be open source?','No, but say so early if it is not. Closed tools do better with a generous free version.'),('Do stars on GitHub matter?','They help a creator trust it. A clear README with a short demo matters more when you are new.')]),
 ]
 
+# the order founders see them in
+USES.sort(key=lambda u:['saas','ai-tools','mac-apps','developer-tools','mobile-apps','chrome-extensions'].index(u['slug']))
 BLOG=[
 dict(slug='launch-app-with-no-audience',h1='Launch an app with no audience: a 7-day YouTube plan',desc='A day-by-day plan for getting a new app in front of viewers through small YouTube channels, with no followers and little money.',blurb='One small job a day, from finding channels to following up.',body='''
 <p class="lead">You do not need followers to launch. You need a few people who already have the right viewers. This plan takes about an hour a day and costs nothing until you choose to pay a creator.</p>
